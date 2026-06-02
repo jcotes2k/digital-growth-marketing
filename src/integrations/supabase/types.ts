@@ -299,6 +299,51 @@ export type Database = {
           },
         ]
       }
+      brand_kits: {
+        Row: {
+          brand_values: string | null
+          colors: Json
+          created_at: string
+          fonts: Json
+          id: string
+          is_active: boolean
+          logo_url: string | null
+          name: string
+          target_audience: string | null
+          updated_at: string
+          user_id: string
+          voice_tone: string | null
+        }
+        Insert: {
+          brand_values?: string | null
+          colors?: Json
+          created_at?: string
+          fonts?: Json
+          id?: string
+          is_active?: boolean
+          logo_url?: string | null
+          name?: string
+          target_audience?: string | null
+          updated_at?: string
+          user_id: string
+          voice_tone?: string | null
+        }
+        Update: {
+          brand_values?: string | null
+          colors?: Json
+          created_at?: string
+          fonts?: Json
+          id?: string
+          is_active?: boolean
+          logo_url?: string | null
+          name?: string
+          target_audience?: string | null
+          updated_at?: string
+          user_id?: string
+          voice_tone?: string | null
+        }
+        Relationships: []
+      }
       canvas_scenarios: {
         Row: {
           canvas_data: Json
@@ -626,6 +671,39 @@ export type Database = {
         }
         Relationships: []
       }
+      notifications: {
+        Row: {
+          body: string | null
+          created_at: string
+          id: string
+          link: string | null
+          read_at: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          link?: string | null
+          read_at?: string | null
+          title: string
+          type?: string
+          user_id: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          link?: string | null
+          read_at?: string | null
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       payment_transactions: {
         Row: {
           amount: number
@@ -816,6 +894,7 @@ export type Database = {
           email: string
           full_name: string
           id: string
+          onboarding_completed: boolean
           updated_at: string
           user_id: string
           whatsapp: string
@@ -827,6 +906,7 @@ export type Database = {
           email: string
           full_name: string
           id?: string
+          onboarding_completed?: boolean
           updated_at?: string
           user_id: string
           whatsapp: string
@@ -838,9 +918,49 @@ export type Database = {
           email?: string
           full_name?: string
           id?: string
+          onboarding_completed?: boolean
           updated_at?: string
           user_id?: string
           whatsapp?: string
+        }
+        Relationships: []
+      }
+      public_templates: {
+        Row: {
+          category: string | null
+          created_at: string
+          data: Json
+          description: string | null
+          id: string
+          is_active: boolean
+          name: string
+          thumbnail: string | null
+          type: string
+          usage_count: number
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          data: Json
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          thumbnail?: string | null
+          type: string
+          usage_count?: number
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          data?: Json
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          thumbnail?: string | null
+          type?: string
+          usage_count?: number
         }
         Relationships: []
       }
