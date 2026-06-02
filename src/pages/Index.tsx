@@ -35,6 +35,15 @@ import AgencyDashboard from "@/components/agents/AgencyDashboard";
 import { AI_AGENTS, AGENT_TEAMS } from "@/types/ai-agents";
 import * as Icons from "lucide-react";
 import { PlatformDocumentationPDF } from "@/components/PlatformDocumentationPDF";
+import BrandKit from "@/components/BrandKit";
+import VisualPostEditor from "@/components/VisualPostEditor";
+import { TemplateMarketplace } from "@/components/TemplateMarketplace";
+import AgentWorkflowRunner from "@/components/agents/AgentWorkflowRunner";
+import { NotificationCenter } from "@/components/NotificationCenter";
+import { GlobalSearch } from "@/components/GlobalSearch";
+import { OnboardingTour } from "@/components/OnboardingTour";
+import { SmartRecommender } from "@/components/SmartRecommender";
+import { Palette, Image as ImageIcon, Workflow, Store } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -47,7 +56,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import type { SubscriptionPlan } from "@/types/user-progress";
 
-type Phase = 'menu' | 'buyer-persona' | 'business-canvas' | 'product-roadmap' | 'content-strategy' | 'intelligent-content-strategy' | 'analytics-insights' | 'content-generator' | 'editorial-calendar' | 'competitor-analyzer' | 'ai-image-bank' | 'hashtag-generator' | 'post-templates' | 'post-scheduler' | 'realtime-dashboard' | 'approval-system' | 'team-collaboration' | 'sentiment-analysis' | 'reports-roi' | 'video-script-generator' | 'podcast-generator' | 'article-generator' | 'seo-analyzer' | 'aeo-analyzer' | 'content-atomizer-basic' | 'content-atomizer-advanced' | 'virality-predictor' | 'voice-cloning' | 'content-fatigue' | 'interactive-content' | 'evergreen-recycler' | 'pre-viral-trends' | 'revenue-attribution' | 'ai-agency';
+type Phase = 'menu' | 'buyer-persona' | 'business-canvas' | 'product-roadmap' | 'content-strategy' | 'intelligent-content-strategy' | 'analytics-insights' | 'content-generator' | 'editorial-calendar' | 'competitor-analyzer' | 'ai-image-bank' | 'hashtag-generator' | 'post-templates' | 'post-scheduler' | 'realtime-dashboard' | 'approval-system' | 'team-collaboration' | 'sentiment-analysis' | 'reports-roi' | 'video-script-generator' | 'podcast-generator' | 'article-generator' | 'seo-analyzer' | 'aeo-analyzer' | 'content-atomizer-basic' | 'content-atomizer-advanced' | 'virality-predictor' | 'voice-cloning' | 'content-fatigue' | 'interactive-content' | 'evergreen-recycler' | 'pre-viral-trends' | 'revenue-attribution' | 'ai-agency' | 'brand-kit' | 'visual-editor' | 'workflows' | 'marketplace';
 
 interface PhaseCardProps {
   phaseId: string;
@@ -296,6 +305,14 @@ const Index = () => {
         return <RevenueAttribution />;
       case 'ai-agency':
         return <AgencyDashboard isUnlocked={isPhaseUnlocked('ai-agency')} initialAgentId={selectedAgentId} onBack={() => { setCurrentPhase('menu'); setSelectedAgentId(undefined); }} />;
+      case 'brand-kit':
+        return <div className="min-h-screen bg-background p-6"><div className="max-w-4xl mx-auto"><BrandKit /></div></div>;
+      case 'visual-editor':
+        return <div className="min-h-screen bg-background p-6"><div className="max-w-6xl mx-auto"><VisualPostEditor /></div></div>;
+      case 'workflows':
+        return <div className="min-h-screen bg-background p-6"><div className="max-w-5xl mx-auto"><AgentWorkflowRunner /></div></div>;
+      case 'marketplace':
+        return <div className="min-h-screen bg-background p-6"><div className="max-w-5xl mx-auto"><TemplateMarketplace /></div></div>;
       default:
         const completionPercentage = getCompletionPercentage();
 
