@@ -658,20 +658,30 @@ const Index = () => {
 
   return (
     <div>
+      <OnboardingTour />
+      {currentPhase === 'menu' && user && (
+        <div className="fixed top-0 left-0 right-0 z-40 bg-background/95 backdrop-blur-sm border-b px-4 py-2 flex justify-end items-center gap-2">
+          <GlobalSearch onSelect={goToPhase} />
+          <span data-tour="notifications"><NotificationCenter /></span>
+        </div>
+      )}
       {currentPhase !== 'menu' && (
         <div className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b px-4 py-3 flex justify-between items-center gap-4">
           <Button variant="outline" size="sm" onClick={() => setCurrentPhase('menu')}>
             ← Volver al Menú
           </Button>
-          {!isPhaseCompleted(currentPhase) && user && (
-            <Button size="sm" onClick={handleCompletePhase} className="bg-green-600 hover:bg-green-700">
-              <CheckCircle2 className="mr-2 h-4 w-4" />
-              Completado
-            </Button>
-          )}
+          <div className="flex items-center gap-2">
+            {user && <><GlobalSearch onSelect={goToPhase} /><NotificationCenter /></>}
+            {!isPhaseCompleted(currentPhase) && user && (
+              <Button size="sm" onClick={handleCompletePhase} className="bg-green-600 hover:bg-green-700">
+                <CheckCircle2 className="mr-2 h-4 w-4" />
+                Completado
+              </Button>
+            )}
+          </div>
         </div>
       )}
-      <div className={currentPhase !== 'menu' ? 'pt-16' : ''}>
+      <div className={currentPhase !== 'menu' ? 'pt-16' : user ? 'pt-12' : ''}>
         {renderPhase()}
       </div>
     </div>
