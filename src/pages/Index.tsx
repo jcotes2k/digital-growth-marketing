@@ -678,7 +678,7 @@ const Index = () => {
           </Button>
           <div className="flex items-center gap-2">
             {user && <><GlobalSearch onSelect={goToPhase} /><NotificationCenter /></>}
-            {!isPhaseCompleted(currentPhase) && user && (
+            {!isPhaseCompleted(currentPhase) && user && !['brand-kit','visual-editor','workflows','marketplace'].includes(currentPhase) && (
               <Button size="sm" onClick={handleCompletePhase} className="bg-green-600 hover:bg-green-700">
                 <CheckCircle2 className="mr-2 h-4 w-4" />
                 Completado
