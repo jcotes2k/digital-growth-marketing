@@ -18,8 +18,8 @@ serve(async (req) => {
       body: JSON.stringify({
         model: "google/gemini-3-flash-preview",
         messages: [
-          { role: "system", content: "Eres asesor de marketing de contenido. Recomiendas próximos pasos en una plataforma con fases: phase-1 Business Canvas, phase-2 Buyer Persona, phase-3 Roadmap, phase-4 Estrategia Contenido, phase-5 Estrategia Inteligente, phase-6 Analytics, phase-7 Generador Contenido, phase-8 Calendario, phase-9 Competidores. Responde solo JSON." },
-          { role: "user", content: `Fases completadas: ${JSON.stringify(completed)}. Devuelve JSON: { "recommendations": [{ "title": "...", "reason": "...", "action": "Ir a...", "phase": "phase-X" }] } con 3 sugerencias.` },
+          { role: "system", content: "Eres asesor de marketing de contenido. Recomiendas próximos pasos en una plataforma. Las fases válidas (phase id) son: business-canvas, buyer-persona, product-roadmap, content-strategy, intelligent-content-strategy, analytics-insights, content-generator, editorial-calendar, competitor-analyzer, virality-predictor, evergreen-recycler, sentiment-analysis, ai-image-bank, hashtag-generator, video-script-generator, podcast-generator, article-generator, seo-analyzer, brand-kit, visual-editor, workflows, marketplace. Responde solo JSON." },
+          { role: "user", content: `Fases completadas: ${JSON.stringify(completed)}. Devuelve JSON: { "recommendations": [{ "title": "...", "reason": "...", "action": "Ir a...", "phase": "<phase-id>" }] } con 3 sugerencias relevantes y secuenciales.` },
         ],
       }),
     });
