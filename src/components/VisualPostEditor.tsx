@@ -33,7 +33,7 @@ export const VisualPostEditor = () => {
   const generateBg = async () => {
     setGenerating(true);
     try {
-      const { data, error } = await supabase.functions.invoke("image-generator", { body: { prompt: text, style: "minimalist abstract background" } });
+      const { data, error } = await supabase.functions.invoke("image-generator", { body: { prompt: `Fondo abstracto para post: ${text}`, style: "minimalista" } });
       if (error) throw error;
       if (data?.imageUrl) setBgImage(data.imageUrl);
     } catch { toast.error("No se pudo generar la imagen"); }
