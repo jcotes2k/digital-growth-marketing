@@ -35,6 +35,15 @@ import AgencyDashboard from "@/components/agents/AgencyDashboard";
 import { AI_AGENTS, AGENT_TEAMS } from "@/types/ai-agents";
 import * as Icons from "lucide-react";
 import { PlatformDocumentationPDF } from "@/components/PlatformDocumentationPDF";
+import BrandKit from "@/components/BrandKit";
+import VisualPostEditor from "@/components/VisualPostEditor";
+import { TemplateMarketplace } from "@/components/TemplateMarketplace";
+import AgentWorkflowRunner from "@/components/agents/AgentWorkflowRunner";
+import { NotificationCenter } from "@/components/NotificationCenter";
+import { GlobalSearch } from "@/components/GlobalSearch";
+import { OnboardingTour } from "@/components/OnboardingTour";
+import { SmartRecommender } from "@/components/SmartRecommender";
+import { Palette, Image as ImageIcon, Workflow, Store } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -47,7 +56,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import type { SubscriptionPlan } from "@/types/user-progress";
 
-type Phase = 'menu' | 'buyer-persona' | 'business-canvas' | 'product-roadmap' | 'content-strategy' | 'intelligent-content-strategy' | 'analytics-insights' | 'content-generator' | 'editorial-calendar' | 'competitor-analyzer' | 'ai-image-bank' | 'hashtag-generator' | 'post-templates' | 'post-scheduler' | 'realtime-dashboard' | 'approval-system' | 'team-collaboration' | 'sentiment-analysis' | 'reports-roi' | 'video-script-generator' | 'podcast-generator' | 'article-generator' | 'seo-analyzer' | 'aeo-analyzer' | 'content-atomizer-basic' | 'content-atomizer-advanced' | 'virality-predictor' | 'voice-cloning' | 'content-fatigue' | 'interactive-content' | 'evergreen-recycler' | 'pre-viral-trends' | 'revenue-attribution' | 'ai-agency';
+type Phase = 'menu' | 'buyer-persona' | 'business-canvas' | 'product-roadmap' | 'content-strategy' | 'intelligent-content-strategy' | 'analytics-insights' | 'content-generator' | 'editorial-calendar' | 'competitor-analyzer' | 'ai-image-bank' | 'hashtag-generator' | 'post-templates' | 'post-scheduler' | 'realtime-dashboard' | 'approval-system' | 'team-collaboration' | 'sentiment-analysis' | 'reports-roi' | 'video-script-generator' | 'podcast-generator' | 'article-generator' | 'seo-analyzer' | 'aeo-analyzer' | 'content-atomizer-basic' | 'content-atomizer-advanced' | 'virality-predictor' | 'voice-cloning' | 'content-fatigue' | 'interactive-content' | 'evergreen-recycler' | 'pre-viral-trends' | 'revenue-attribution' | 'ai-agency' | 'brand-kit' | 'visual-editor' | 'workflows' | 'marketplace';
 
 interface PhaseCardProps {
   phaseId: string;
@@ -296,6 +305,14 @@ const Index = () => {
         return <RevenueAttribution />;
       case 'ai-agency':
         return <AgencyDashboard isUnlocked={isPhaseUnlocked('ai-agency')} initialAgentId={selectedAgentId} onBack={() => { setCurrentPhase('menu'); setSelectedAgentId(undefined); }} />;
+      case 'brand-kit':
+        return <div className="min-h-screen bg-background p-6"><div className="max-w-4xl mx-auto"><BrandKit /></div></div>;
+      case 'visual-editor':
+        return <div className="min-h-screen bg-background p-6"><div className="max-w-6xl mx-auto"><VisualPostEditor /></div></div>;
+      case 'workflows':
+        return <div className="min-h-screen bg-background p-6"><div className="max-w-5xl mx-auto"><AgentWorkflowRunner /></div></div>;
+      case 'marketplace':
+        return <div className="min-h-screen bg-background p-6"><div className="max-w-5xl mx-auto"><TemplateMarketplace /></div></div>;
       default:
         const completionPercentage = getCompletionPercentage();
 
@@ -378,6 +395,12 @@ const Index = () => {
                     </div>
                   </div>
                   <Progress value={completionPercentage} className="h-3" />
+                </div>
+              )}
+
+              {user && (
+                <div className="mb-6">
+                  <SmartRecommender onAction={(p) => setCurrentPhase(p as Phase)} />
                 </div>
               )}
 
@@ -605,6 +628,29 @@ const Index = () => {
                     );
                   })}
                 </div>
+
+                {/* Productividad y Extras - Disponible para todos */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-3 flex items-center gap-2" data-tour="extras">
+                    <Palette className="h-5 w-5 text-primary" />
+                    Productividad y Extras
+                    <Badge variant="outline">Incluido</Badge>
+                  </h3>
+                  <div className="grid md:grid-cols-4 gap-4">
+                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => setCurrentPhase('brand-kit')}>
+                      <CardHeader className="p-4"><CardTitle className="flex items-center gap-2 text-base"><Palette className="h-5 w-5 text-primary" />Brand Kit</CardTitle><CardDescription>Colores, fuentes y tono centralizados</CardDescription></CardHeader>
+                    </Card>
+                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => setCurrentPhase('visual-editor')}>
+                      <CardHeader className="p-4"><CardTitle className="flex items-center gap-2 text-base"><ImageIcon className="h-5 w-5 text-primary" />Editor Visual</CardTitle><CardDescription>Crea posts y expórtalos en PNG</CardDescription></CardHeader>
+                    </Card>
+                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => setCurrentPhase('workflows')}>
+                      <CardHeader className="p-4"><CardTitle className="flex items-center gap-2 text-base"><Workflow className="h-5 w-5 text-primary" />Workflows IA</CardTitle><CardDescription>Encadena agentes especializados</CardDescription></CardHeader>
+                    </Card>
+                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => setCurrentPhase('marketplace')}>
+                      <CardHeader className="p-4"><CardTitle className="flex items-center gap-2 text-base"><Store className="h-5 w-5 text-primary" />Plantillas</CardTitle><CardDescription>Marketplace de templates</CardDescription></CardHeader>
+                    </Card>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -612,22 +658,36 @@ const Index = () => {
     }
   };
 
+  const goToPhase = (phase: string) => {
+    setCurrentPhase(phase as Phase);
+  };
+
   return (
     <div>
+      <OnboardingTour />
+      {currentPhase === 'menu' && user && (
+        <div className="fixed top-0 left-0 right-0 z-40 bg-background/95 backdrop-blur-sm border-b px-4 py-2 flex justify-end items-center gap-2">
+          <GlobalSearch onSelect={goToPhase} />
+          <span data-tour="notifications"><NotificationCenter /></span>
+        </div>
+      )}
       {currentPhase !== 'menu' && (
         <div className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b px-4 py-3 flex justify-between items-center gap-4">
           <Button variant="outline" size="sm" onClick={() => setCurrentPhase('menu')}>
             ← Volver al Menú
           </Button>
-          {!isPhaseCompleted(currentPhase) && user && (
-            <Button size="sm" onClick={handleCompletePhase} className="bg-green-600 hover:bg-green-700">
-              <CheckCircle2 className="mr-2 h-4 w-4" />
-              Completado
-            </Button>
-          )}
+          <div className="flex items-center gap-2">
+            {user && <><GlobalSearch onSelect={goToPhase} /><NotificationCenter /></>}
+            {!isPhaseCompleted(currentPhase) && user && !['brand-kit','visual-editor','workflows','marketplace'].includes(currentPhase) && (
+              <Button size="sm" onClick={handleCompletePhase} className="bg-green-600 hover:bg-green-700">
+                <CheckCircle2 className="mr-2 h-4 w-4" />
+                Completado
+              </Button>
+            )}
+          </div>
         </div>
       )}
-      <div className={currentPhase !== 'menu' ? 'pt-16' : ''}>
+      <div className={currentPhase !== 'menu' ? 'pt-16' : user ? 'pt-12' : ''}>
         {renderPhase()}
       </div>
     </div>

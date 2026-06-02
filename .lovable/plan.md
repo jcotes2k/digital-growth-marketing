@@ -1,24 +1,81 @@
+## Plan: Desarrollar funcionalidades sin integraciones reales + Refactorización
 
+Voy a implementar todo lo que el informe marcó como "simulado" o "no funciona" pero que NO requiere APIs externas (Meta, LinkedIn, GA4, Shopify, ElevenLabs, etc.). Todo se hará con Lovable AI Gateway + base de datos local.
 
-## Plan: Hacer visibles los botones de subida de archivos
+### Fase 1 — Funcionalidades nuevas (sin integraciones reales)
 
-Los botones `DocumentUploadButton` ya están en el código de los 3 formularios, pero no se ven porque están al final de las barras de herramientas y se pierden visualmente. El fix es hacerlos más prominentes y asegurar que sean visibles.
+1. **Brand Kit Centralizado** (`src/components/BrandKit.tsx` + tabla `brand_kits`)
+   - Colores, tipografías, logos, tono de voz, paletas
+   - Reutilizable por generadores de contenido e imágenes
+   - Almacenamiento en Supabase + storage para logos
 
-### Cambios
+2. **Workflows multi-agente reales** (`src/components/agents/AgentWorkflowRunner.tsx`)
+   - Encadenar agentes IA: salida de uno = entrada del siguiente
+   - Templates: "Campaña completa", "Lanzamiento producto", "Análisis competencia"
+   - Estado persistente en tabla `agent_workflows`
 
-#### 1. `src/components/BusinessCanvasForm.tsx` (línea ~236)
-- Mover el `DocumentUploadButton` antes del botón "Descargar PDF" para darle más visibilidad
-- Agregar un label explícito: `label="Subir Canvas"`
+3. **Editor visual de posts** (`src/components/VisualPostEditor.tsx`)
+   - Canvas con texto + imagen generada por IA, drag-resize básico
+   - Export PNG vía html-to-image
+   - Plantillas por plataforma (IG, FB, LinkedIn)
 
-#### 2. `src/components/ProductRoadmapForm.tsx` (línea ~179)
-- Mover el `DocumentUploadButton` antes del botón "Descargar PDF"
-- Agregar label: `label="Subir Roadmap"`
+4. **Onboarding interactivo** (`src/components/OnboardingTour.tsx`)
+   - Driver.js para tour guiado de primera vez
+   - Persistir en `profiles.onboarding_completed`
 
-#### 3. `src/components/BuyerPersonaForm.tsx` (línea ~349)
-- El botón está dentro de la pantalla `select-count`, que solo se ve después de llenar company info
-- Moverlo también a la pantalla `create-personas` (header del formulario principal) para que siempre esté accesible
-- Agregar label: `label="Subir Persona"`
+5. **Búsqueda global Cmd+K** (`src/components/GlobalSearch.tsx`)
+   - cmdk ya está en shadcn, indexar herramientas y navegar
+   - Atajo de teclado, modal
 
-#### 4. `src/components/DocumentUploadButton.tsx` (línea ~132)
-- Cambiar el estilo del botón de `variant="outline" size="sm"` a algo más visible: agregar un icono de color y borde destacado para que no se confunda con los demás botones de la barra
+6. **Recomendador inteligente** (`src/components/SmartRecommender.tsx`)
+   - Edge function `smart-recommendations` con Gemini
+   - Lee progreso del usuario y sugiere próximo paso/herramienta
 
+7. **Notificaciones in-app** (`src/components/NotificationCenter.tsx` + tabla `notifications`)
+   - Campana en header, realtime via Supabase, marcar leídas
+
+8. **Marketplace de plantillas** (`src/components/TemplateMarketplace.tsx` + tabla `templates`)
+   - Plantillas de Canvas, Personas, Calendarios precargadas
+   - Botón "Usar plantilla" que clona los datos al usuario
+
+### Fase 2 — Refactorización (archivos pesados >400 líneas)
+
+Dividir en subcomponentes + hooks:
+- `Index.tsx` → extraer `<DashboardSections/>`, `<ToolGrid/>`, hook `useToolUnlock`
+- `ContentGeneratorForm.tsx` → tabs en archivos separados (`HistoryTab`, `ABTab`, `TrendsTab`)
+- `RegistrationForm.tsx` → secciones (`PersonalInfo`, `BusinessSectors`)
+- `AgentChatInterface.tsx` → extraer `MessageList`, `AgentSidebar`
+- `Admin.tsx` y subcomponentes admin → ya están bien, solo limpiar
+
+Regla: ningún componente nuevo o refactorizado supera **150 líneas**.
+
+### Fase 3 — Mejoras pequeñas
+
+- `voice-cloning`: fallback a Gemini TTS (`google/gemini-2.5-flash`) cuando no hay ELEVENLABS_API_KEY
+- `RealtimeDashboard`: marcar visualmente como "Datos simulados (demo)" en lugar de aparentar producción
+- `PreViralTrendsMonitor`: igual marcado de demo + caching de 1h en DB
+
+### Detalles técnicos
+
+**Migraciones SQL** (todas con GRANTs + RLS por `auth.uid()`):
+- `brand_kits` (user_id, colors jsonb, fonts jsonb, voice_tone, logo_url)
+- `agent_workflows` (user_id, name, steps jsonb, status, results jsonb)
+- `notifications` (user_id, title, body, read_at, link)
+- `templates` (id, type, name, data jsonb, is_public) + GRANT SELECT a anon
+
+**Nuevas edge functions:**
+- `smart-recommendations` (Gemini 3 Flash)
+- `gemini-tts` (fallback voice usando Gemini)
+- `workflow-orchestrator` (ejecuta cadena de agent-chat secuencial)
+
+**Dependencias nuevas:**
+- `driver.js` (onboarding)
+- `html-to-image` (export posts)
+
+### Lo que NO se hará (requiere integración real)
+- Publicación real en redes sociales
+- Métricas reales de GA4/Search Console
+- Webhooks reales de Shopify/Stripe (ePayco ya existe)
+- Email transaccional (requiere dominio configurado)
+
+Implementación en este mismo turno: migración SQL → edge functions → componentes nuevos → refactor de archivos pesados → integración en `Index.tsx`.
