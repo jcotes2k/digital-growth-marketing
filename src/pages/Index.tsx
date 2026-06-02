@@ -398,6 +398,12 @@ const Index = () => {
                 </div>
               )}
 
+              {user && (
+                <div className="mb-6">
+                  <SmartRecommender onAction={(p) => setCurrentPhase(p as Phase)} />
+                </div>
+              )}
+
               {/* Trial Banner for FREE users without trial */}
               {user && subscription && subscription.plan === 'free' && !subscription.trial_code && (
                 <Card className="mb-6 bg-gradient-to-r from-amber-500/10 to-yellow-500/10 border-amber-500/30 border-2">
