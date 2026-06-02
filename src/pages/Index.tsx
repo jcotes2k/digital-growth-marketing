@@ -622,11 +622,38 @@ const Index = () => {
                     );
                   })}
                 </div>
+
+                {/* Productividad y Extras - Disponible para todos */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-3 flex items-center gap-2" data-tour="extras">
+                    <Palette className="h-5 w-5 text-primary" />
+                    Productividad y Extras
+                    <Badge variant="outline">Incluido</Badge>
+                  </h3>
+                  <div className="grid md:grid-cols-4 gap-4">
+                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => setCurrentPhase('brand-kit')}>
+                      <CardHeader className="p-4"><CardTitle className="flex items-center gap-2 text-base"><Palette className="h-5 w-5 text-primary" />Brand Kit</CardTitle><CardDescription>Colores, fuentes y tono centralizados</CardDescription></CardHeader>
+                    </Card>
+                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => setCurrentPhase('visual-editor')}>
+                      <CardHeader className="p-4"><CardTitle className="flex items-center gap-2 text-base"><ImageIcon className="h-5 w-5 text-primary" />Editor Visual</CardTitle><CardDescription>Crea posts y expórtalos en PNG</CardDescription></CardHeader>
+                    </Card>
+                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => setCurrentPhase('workflows')}>
+                      <CardHeader className="p-4"><CardTitle className="flex items-center gap-2 text-base"><Workflow className="h-5 w-5 text-primary" />Workflows IA</CardTitle><CardDescription>Encadena agentes especializados</CardDescription></CardHeader>
+                    </Card>
+                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => setCurrentPhase('marketplace')}>
+                      <CardHeader className="p-4"><CardTitle className="flex items-center gap-2 text-base"><Store className="h-5 w-5 text-primary" />Plantillas</CardTitle><CardDescription>Marketplace de templates</CardDescription></CardHeader>
+                    </Card>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         );
     }
+  };
+
+  const goToPhase = (phase: string) => {
+    setCurrentPhase(phase as Phase);
   };
 
   return (
