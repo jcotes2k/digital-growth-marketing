@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Service role can update transactions" ON public.payment_transactions;
