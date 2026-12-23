@@ -4,7 +4,7 @@ import { PublicLayout } from "@/components/site/PublicLayout";
 import { Markdown } from "@/components/site/Markdown";
 import { Button } from "@/components/ui/button";
 import { usePageMeta } from "@/hooks/use-page-meta";
-import { BLOG_POSTS, getPostMeta, loadPostBody } from "@/content/blog/posts";
+import { BLOG_POSTS, getPostMeta, loadPostBody, postCover } from "@/content/blog/posts";
 import { getToolPage } from "@/content/tools";
 import { SITE_URL } from "@/lib/site";
 import NotFound from "./NotFound";
@@ -24,6 +24,7 @@ export default function BlogPost() {
           description: post.description,
           path: `/blog/${post.slug}`,
           type: "article",
+          image: `${SITE_URL}${postCover(post.slug).share}`,
           jsonLd: {
             "@context": "https://schema.org",
             "@type": "BlogPosting",
@@ -32,7 +33,7 @@ export default function BlogPost() {
             datePublished: post.date,
             inLanguage: "es",
             mainEntityOfPage: url,
-            image: `${SITE_URL}/og-image.jpg`,
+            image: `${SITE_URL}${postCover(post.slug).share}`,
             author: { "@type": "Organization", name: "AI Content Lab", url: `${SITE_URL}/` },
             publisher: { "@id": `${SITE_URL}/#organization` },
           },
@@ -63,6 +64,13 @@ export default function BlogPost() {
           <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.minutes} min de lectura · AI Content Lab
         </p>
         <p className="mt-6 text-lg text-muted-foreground">{post.description}</p>
+        <img
+          src={postCover(post.slug).share}
+          alt=""
+          width={1200}
+          height={675}
+          className="mt-8 aspect-video w-full rounded-lg bg-ink object-cover"
+        />
 
         <div className="mt-8">
           {isLoading && <p className="text-muted-foreground">Cargando artículo…</p>}

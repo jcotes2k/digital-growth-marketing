@@ -11,6 +11,8 @@ interface PageMeta {
   type?: "website" | "article";
   /** Datos estructurados propios de la página (por ejemplo, un artículo). */
   jsonLd?: Record<string, unknown>;
+  /** Dirección completa de la imagen que se muestra al compartir la página. */
+  image?: string;
 }
 
 const setAttr = (selector: string, attr: string, value: string | undefined) => {
@@ -27,7 +29,7 @@ const setAttr = (selector: string, attr: string, value: string | undefined) => {
  * Da a cada página su propio título, descripción, dirección canónica y regla de indexación.
  * Al salir de la página se restauran los valores de index.html (los de la portada).
  */
-export function usePageMeta({ title, description, path, noindex = false, type = "website", jsonLd: pageJsonLd }: PageMeta) {
+export function usePageMeta({ title, description, path, noindex = false, type = "website", jsonLd: pageJsonLd, image }: PageMeta) {
   const pageJsonLdText = pageJsonLd ? JSON.stringify(pageJsonLd) : null;
   useEffect(() => {
     const previousTitle = document.title;
@@ -41,6 +43,8 @@ export function usePageMeta({ title, description, path, noindex = false, type = 
       setAttr('meta[name="twitter:description"]', "content", description),
       setAttr('meta[name="robots"]', "content", noindex ? "noindex, nofollow" : undefined),
       setAttr('meta[property="og:type"]', "content", type),
+      setAttr('meta[property="og:image"]', "content", image),
+      setAttr('meta[name="twitter:image"]', "content", image),
     ];
 
     let pageScript: HTMLScriptElement | null = null;

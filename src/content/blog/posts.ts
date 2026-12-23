@@ -35,6 +35,9 @@ export const BLOG_POSTS: BlogPostMeta[] = [
   { slug: "analisis-de-la-competencia-en-contenido", title: "Análisis de la competencia: cómo estudiar su contenido", description: "Cómo hacer un análisis de la competencia enfocado en contenido: a quién mirar, qué anotar y cómo convertirlo en decisiones.", category: "Estrategia", minutes: 4, date: DATE },
 ];
 
+/** Portada del artículo: versión ligera para la página y versión grande para compartir. */
+export const postCover = (slug: string) => ({ src: `/blog/${slug}.webp`, share: `/blog/${slug}.jpg` });
+
 export const getPostMeta = (slug?: string) => BLOG_POSTS.find((post) => post.slug === slug);
 
 const bodies = import.meta.glob("./posts/*.md", { query: "?raw", import: "default" }) as Record<

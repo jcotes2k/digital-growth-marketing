@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { PublicLayout } from "@/components/site/PublicLayout";
 import { usePageMeta } from "@/hooks/use-page-meta";
-import { BLOG_POSTS } from "@/content/blog/posts";
+import { BLOG_POSTS, postCover } from "@/content/blog/posts";
 
 export default function Blog() {
   usePageMeta({
@@ -19,17 +19,28 @@ export default function Blog() {
           Guías prácticas sobre estrategia, producción de contenido, redes sociales e inteligencia artificial.
         </p>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {BLOG_POSTS.map((post) => (
+          {BLOG_POSTS.map((post, index) => (
             <li key={post.slug}>
               <Link
                 to={`/blog/${post.slug}`}
-                className="flex h-full flex-col rounded-lg border bg-card p-6 transition-colors hover:border-primary"
+                className="group flex h-full flex-col overflow-hidden rounded-lg border bg-card transition-colors hover:border-primary"
               >
+                <img
+                  src={postCover(post.slug).src}
+                  alt=""
+                  width={800}
+                  height={450}
+                  loading={index < 3 ? "eager" : "lazy"}
+                  decoding="async"
+                  className="aspect-video w-full bg-ink object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+                <div className="flex flex-1 flex-col p-6">
                 <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                   {post.category} · {post.minutes} min
                 </p>
                 <h2 className="mt-2 text-lg font-semibold leading-snug">{post.title}</h2>
                 <p className="mt-2 text-sm text-muted-foreground">{post.description}</p>
+                </div>
               </Link>
             </li>
           ))}

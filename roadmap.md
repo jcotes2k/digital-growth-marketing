@@ -16,5 +16,5 @@
 
 ## Identidad visual (23 dic 2026)
 - Hecho: paleta naranja/grafito/gris/dorado, logo (hexágono de tres piezas, elegido por el usuario) en encabezado, pie, menú y acceso, icono de pestaña, imagen para compartir, imágenes de los 4 planes, iconos de las 5 herramientas públicas.
-- [ ] 20 portadas del blog con el mismo estilo (siguiente fase acordada).
+- Hecho: 20 portadas del blog (`public/blog/<slug>.webp` y `.jpg`) en el listado, en cada artículo y como imagen al compartir.
 - [ ] Llevar la paleta a los colores antiguos (azules, morados, verdes) que quedan dentro de las herramientas internas (~250 usos en 60 archivos).
