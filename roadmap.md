@@ -3,5 +3,9 @@
 - [x] Bloque 1 — Seguridad: pagos ePayco verificados, sesión obligatoria en funciones, vista previa interactiva saneada, precios de comisión corregidos
 - [x] Bloque 2 — SEO/GEO/AEO (index.html, sitemap, robots, llms.txt, datos estructurados) e índices de base de datos
 - [x] Bloque 3 — Limpieza: 0 errores de lint, carga diferida, Index y generador de contenido divididos
-- [ ] Dividir el resto de componentes grandes (AIImageBankForm, PlatformDocumentationPDF, ABTestingDashboard, TeamCollaborationForm, BuyerPersonaForm, AEOAnalyzer, CompetitorAnalyzerForm, SEOAnalyzer, VariantResults)
-- [ ] Pago de prueba real con ePayco para confirmar la activación del plan (requiere al usuario)
+- [x] Límites de plan comprobados en el servidor; el usuario ya no puede cambiar su plan ni sus datos de comisión
+- [x] Portada pública con herramientas, planes, casos de uso y preguntas frecuentes (FAQPage)
+- [x] Componentes grandes divididos (imágenes, PDF, A/B, colaboración, Buyer Persona, AEO, SEO, competencia, variantes)
+- [ ] Pago y suscripción de prueba reales con ePayco para confirmar activación, renovación y comisión (requiere al usuario)
+- [ ] Probar con una cuenta gratuita real que una herramienta de pago se rechaza (no se pudo crear un usuario de prueba)
+- [ ] Integraciones externas: publicación en redes, métricas reales, voz con audio real
