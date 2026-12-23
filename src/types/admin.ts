@@ -52,7 +52,7 @@ export interface PayoutWithDetails {
   requested_at: string;
   processed_at: string | null;
   admin_notes: string | null;
-  payment_details: any;
+  payment_details: Record<string, string> | null;
   affiliate_name?: string;
   affiliate_email?: string;
   affiliate_code?: string;

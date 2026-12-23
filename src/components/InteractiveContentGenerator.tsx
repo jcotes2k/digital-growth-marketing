@@ -111,7 +111,7 @@ const InteractiveContentGenerator = () => {
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <Label>Tipo de Contenido</Label>
-            <Tabs value={contentType} onValueChange={(v) => setContentType(v as any)}>
+            <Tabs value={contentType} onValueChange={(v) => setContentType(v as 'quiz' | 'calculator' | 'survey')}>
               <TabsList className="grid w-full grid-cols-3">
                 <TabsTrigger value="quiz" className="flex items-center gap-1">
                   <HelpCircle className="h-4 w-4" />

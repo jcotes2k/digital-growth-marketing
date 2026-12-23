@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import type { User } from "@supabase/supabase-js";
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import type { 
@@ -15,7 +16,7 @@ export function useAffiliate() {
   const [payouts, setPayouts] = useState<AffiliatePayout[]>([]);
   const [stats, setStats] = useState<AffiliateStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const { toast } = useToast();
 
   const loadAffiliateData = useCallback(async () => {
@@ -131,7 +132,7 @@ export function useAffiliate() {
         description: `Tu código es: ${code}`,
       });
       return true;
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: 'Error',
         description: error.message,
@@ -170,7 +171,7 @@ export function useAffiliate() {
         description: 'Tus datos de pago han sido guardados.',
       });
       return true;
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: 'Error',
         description: error.message,
@@ -237,7 +238,7 @@ export function useAffiliate() {
         description: 'Tu solicitud de pago está siendo procesada.',
       });
       return true;
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: 'Error',
         description: error.message,
@@ -294,7 +295,6 @@ export function saveReferralCode() {
   const refCode = params.get('ref');
   if (refCode) {
     localStorage.setItem('affiliate_ref_code', refCode);
-    console.log('Referral code saved:', refCode);
   }
 }
 

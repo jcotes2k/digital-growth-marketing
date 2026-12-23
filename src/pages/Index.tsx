@@ -1,44 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { BuyerPersonaForm } from "@/components/BuyerPersonaForm";
-import { BusinessCanvasForm } from "@/components/BusinessCanvasForm";
-import { ProductRoadmapForm } from "@/components/ProductRoadmapForm";
-import { ContentStrategyForm } from "@/components/ContentStrategyForm";
-import { IntelligentContentStrategyForm } from "@/components/IntelligentContentStrategyForm";
-import { AnalyticsInsightsForm } from "@/components/AnalyticsInsightsForm";
-import { ContentGeneratorForm } from "@/components/ContentGeneratorForm";
-import { EditorialCalendarForm } from "@/components/EditorialCalendarForm";
-import { CompetitorAnalyzerForm } from "@/components/CompetitorAnalyzerForm";
-import { AIImageBankForm } from "@/components/AIImageBankForm";
-import { HashtagGeneratorForm } from "@/components/HashtagGeneratorForm";
-import { PostTemplateForm } from "@/components/PostTemplateForm";
-import PostSchedulerForm from "@/components/PostSchedulerForm";
-import RealtimeDashboard from "@/components/RealtimeDashboard";
-import ApprovalSystemForm from "@/components/ApprovalSystemForm";
-import TeamCollaborationForm from "@/components/TeamCollaborationForm";
-import { SentimentAnalysisForm } from "@/components/SentimentAnalysisForm";
-import ReportsAndROIForm from "@/components/ReportsAndROIForm";
-import { VideoScriptGenerator } from "@/components/VideoScriptGenerator";
-import { PodcastGenerator } from "@/components/PodcastGenerator";
-import { ArticleGenerator } from "@/components/ArticleGenerator";
-import { SEOAnalyzer } from "@/components/SEOAnalyzer";
-import { AEOAnalyzer } from "@/components/AEOAnalyzer";
-import ContentAtomizer from "@/components/ContentAtomizer";
-import ViralityPredictor from "@/components/ViralityPredictor";
-import VoiceCloning from "@/components/VoiceCloning";
-import ContentFatigueDetector from "@/components/ContentFatigueDetector";
-import InteractiveContentGenerator from "@/components/InteractiveContentGenerator";
-import EvergreenRecycler from "@/components/EvergreenRecycler";
-import PreViralTrendsMonitor from "@/components/PreViralTrendsMonitor";
-import RevenueAttribution from "@/components/RevenueAttribution";
-import AgencyDashboard from "@/components/agents/AgencyDashboard";
 import { AI_AGENTS, AGENT_TEAMS } from "@/types/ai-agents";
-import * as Icons from "lucide-react";
+import { getAgentIcon } from "@/lib/agent-icons";
 import { PlatformDocumentationPDF } from "@/components/PlatformDocumentationPDF";
-import BrandKit from "@/components/BrandKit";
-import VisualPostEditor from "@/components/VisualPostEditor";
-import { TemplateMarketplace } from "@/components/TemplateMarketplace";
-import AgentWorkflowRunner from "@/components/agents/AgentWorkflowRunner";
 import { NotificationCenter } from "@/components/NotificationCenter";
 import { GlobalSearch } from "@/components/GlobalSearch";
 import { OnboardingTour } from "@/components/OnboardingTour";
@@ -56,104 +20,10 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import type { SubscriptionPlan } from "@/types/user-progress";
 
-type Phase = 'menu' | 'buyer-persona' | 'business-canvas' | 'product-roadmap' | 'content-strategy' | 'intelligent-content-strategy' | 'analytics-insights' | 'content-generator' | 'editorial-calendar' | 'competitor-analyzer' | 'ai-image-bank' | 'hashtag-generator' | 'post-templates' | 'post-scheduler' | 'realtime-dashboard' | 'approval-system' | 'team-collaboration' | 'sentiment-analysis' | 'reports-roi' | 'video-script-generator' | 'podcast-generator' | 'article-generator' | 'seo-analyzer' | 'aeo-analyzer' | 'content-atomizer-basic' | 'content-atomizer-advanced' | 'virality-predictor' | 'voice-cloning' | 'content-fatigue' | 'interactive-content' | 'evergreen-recycler' | 'pre-viral-trends' | 'revenue-attribution' | 'ai-agency' | 'brand-kit' | 'visual-editor' | 'workflows' | 'marketplace';
-
-interface PhaseCardProps {
-  phaseId: string;
-  title: string;
-  description: string;
-  isUnlocked: boolean;
-  isCompleted: boolean;
-  onClick: () => void;
-  className?: string;
-  requiredPlan?: SubscriptionPlan;
-  hasRequiredPlan?: boolean;
-  isIncludedInPlan?: boolean;
-}
-
-const getPlanBadge = (plan: SubscriptionPlan) => {
-  switch (plan) {
-    case 'pro':
-      return <Badge className="bg-blue-500 text-white text-xs shrink-0"><Zap className="h-3 w-3 mr-1" />PRO</Badge>;
-    case 'premium':
-      return <Badge className="bg-purple-500 text-white text-xs shrink-0"><Crown className="h-3 w-3 mr-1" />PREMIUM</Badge>;
-    case 'gold':
-      return <Badge className="bg-gradient-to-r from-amber-500 to-yellow-500 text-white text-xs shrink-0"><Star className="h-3 w-3 mr-1" />GOLD</Badge>;
-    default:
-      return null;
-  }
-};
-
-const getPlanName = (plan: SubscriptionPlan) => {
-  switch (plan) {
-    case 'free': return 'Gratis';
-    case 'pro': return 'Pro';
-    case 'premium': return 'Premium';
-    case 'gold': return 'Gold';
-  }
-};
-
-const PhaseCard = ({ phaseId, title, description, isUnlocked, isCompleted, onClick, className = "", requiredPlan, hasRequiredPlan, isIncludedInPlan }: PhaseCardProps) => {
-  const showPlanBadge = requiredPlan && requiredPlan !== 'free';
-  const isLockedByPlan = !hasRequiredPlan && requiredPlan && requiredPlan !== 'free';
-  const isLockedByProgress = hasRequiredPlan && !isUnlocked && !isCompleted;
-  
-  // Visual states:
-  // 1. Completed: green border, checkmark
-  // 2. Unlocked: normal, clickable
-  // 3. Included in plan but locked by progress: dashed border, clock icon, "Próximamente"
-  // 4. Not in plan: grayed out, lock icon, "Upgrade"
-  
-  return (
-    <Card 
-      className={`transition-all ${
-        isCompleted 
-          ? 'border-green-500 border-2 bg-green-50/50 dark:bg-green-950/20' 
-          : isUnlocked 
-            ? 'cursor-pointer hover:shadow-lg hover:scale-[1.02]' 
-            : isLockedByProgress
-              ? 'border-dashed border-2 border-primary/50 opacity-80 bg-primary/5'
-              : 'opacity-40 cursor-not-allowed border-muted'
-      } ${className}`}
-      onClick={isUnlocked ? onClick : undefined}
-    >
-      <CardHeader className="p-4">
-        <div className="flex items-center justify-between gap-2">
-          <CardTitle className="flex items-center gap-2 text-base">
-            {isCompleted ? (
-              <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0" />
-            ) : isUnlocked ? (
-              <div className="h-5 w-5 rounded-full border-2 border-primary flex-shrink-0" />
-            ) : isLockedByProgress ? (
-              <Clock className="h-5 w-5 text-primary flex-shrink-0" />
-            ) : (
-              <Lock className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-            )}
-            <span className="line-clamp-1">{title}</span>
-          </CardTitle>
-          <div className="flex gap-1 flex-wrap justify-end">
-            {isCompleted && (
-              <Badge className="bg-green-500 text-xs shrink-0">✓</Badge>
-            )}
-            {isLockedByProgress && (
-              <Badge variant="outline" className="text-xs shrink-0 border-primary text-primary">Próximamente</Badge>
-            )}
-            {isLockedByPlan && (
-              <Badge variant="destructive" className="text-xs shrink-0">Upgrade</Badge>
-            )}
-            {showPlanBadge && requiredPlan && getPlanBadge(requiredPlan)}
-          </div>
-        </div>
-        <CardDescription className="text-sm line-clamp-2">
-          {isLockedByProgress 
-            ? "Completa las fases anteriores para desbloquear"
-            : description
-          }
-        </CardDescription>
-      </CardHeader>
-    </Card>
-  );
-};
+import { PhaseView } from "@/components/home/PhaseView";
+import { PhaseCard } from "@/components/home/PhaseCard";
+import { getPlanName } from "@/lib/plans";
+import type { Phase } from "@/types/phase";
 
 const Index = () => {
   const [currentPhase, setCurrentPhase] = useState<Phase>('menu');
@@ -238,82 +108,17 @@ const Index = () => {
   };
 
   const renderPhase = () => {
-    switch (currentPhase) {
-      case 'buyer-persona':
-        return <BuyerPersonaForm />;
-      case 'business-canvas':
-        return <BusinessCanvasForm />;
-      case 'product-roadmap':
-        return <ProductRoadmapForm />;
-      case 'content-strategy':
-        return <ContentStrategyForm />;
-      case 'intelligent-content-strategy':
-        return <IntelligentContentStrategyForm />;
-      case 'analytics-insights':
-        return <AnalyticsInsightsForm />;
-      case 'content-generator':
-        return <ContentGeneratorForm />;
-      case 'editorial-calendar':
-        return <EditorialCalendarForm />;
-      case 'competitor-analyzer':
-        return <CompetitorAnalyzerForm />;
-      case 'ai-image-bank':
-        return <AIImageBankForm />;
-      case 'hashtag-generator':
-        return <HashtagGeneratorForm />;
-      case 'post-templates':
-        return <PostTemplateForm />;
-      case 'post-scheduler':
-        return <PostSchedulerForm />;
-      case 'realtime-dashboard':
-        return <RealtimeDashboard />;
-      case 'approval-system':
-        return <ApprovalSystemForm />;
-      case 'team-collaboration':
-        return <TeamCollaborationForm />;
-      case 'sentiment-analysis':
-        return <SentimentAnalysisForm />;
-      case 'reports-roi':
-        return <ReportsAndROIForm />;
-      case 'video-script-generator':
-        return <VideoScriptGenerator />;
-      case 'podcast-generator':
-        return <PodcastGenerator />;
-      case 'article-generator':
-        return <ArticleGenerator />;
-      case 'seo-analyzer':
-        return <SEOAnalyzer />;
-      case 'aeo-analyzer':
-        return <AEOAnalyzer />;
-      case 'content-atomizer-basic':
-        return <ContentAtomizer mode="basic" />;
-      case 'content-atomizer-advanced':
-        return <ContentAtomizer mode="advanced" />;
-      case 'virality-predictor':
-        return <ViralityPredictor />;
-      case 'voice-cloning':
-        return <VoiceCloning />;
-      case 'content-fatigue':
-        return <ContentFatigueDetector />;
-      case 'interactive-content':
-        return <InteractiveContentGenerator />;
-      case 'evergreen-recycler':
-        return <EvergreenRecycler />;
-      case 'pre-viral-trends':
-        return <PreViralTrendsMonitor />;
-      case 'revenue-attribution':
-        return <RevenueAttribution />;
-      case 'ai-agency':
-        return <AgencyDashboard isUnlocked={isPhaseUnlocked('ai-agency')} initialAgentId={selectedAgentId} onBack={() => { setCurrentPhase('menu'); setSelectedAgentId(undefined); }} />;
-      case 'brand-kit':
-        return <div className="min-h-screen bg-background p-6"><div className="max-w-4xl mx-auto"><BrandKit /></div></div>;
-      case 'visual-editor':
-        return <div className="min-h-screen bg-background p-6"><div className="max-w-6xl mx-auto"><VisualPostEditor /></div></div>;
-      case 'workflows':
-        return <div className="min-h-screen bg-background p-6"><div className="max-w-5xl mx-auto"><AgentWorkflowRunner /></div></div>;
-      case 'marketplace':
-        return <div className="min-h-screen bg-background p-6"><div className="max-w-5xl mx-auto"><TemplateMarketplace /></div></div>;
-      default:
+    if (currentPhase !== 'menu') {
+      return (
+        <PhaseView
+          phase={currentPhase}
+          isAgencyUnlocked={isPhaseUnlocked('ai-agency')}
+          selectedAgentId={selectedAgentId}
+          onBack={() => { setCurrentPhase('menu'); setSelectedAgentId(undefined); }}
+        />
+      );
+    }
+    {
         const completionPercentage = getCompletionPercentage();
 
         return (
@@ -563,7 +368,7 @@ const Index = () => {
                         <h4 className="text-sm font-medium text-muted-foreground mb-2">{team.name}</h4>
                         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
                           {teamAgents.map((agent) => {
-                            const IconComp = (Icons as any)[agent.icon] || Icons.Bot;
+                            const IconComp = getAgentIcon(agent.icon);
                             const colorMap: Record<string, { bg: string; text: string; border: string }> = {
                               amber: { bg: 'bg-amber-500/10', text: 'text-amber-500', border: 'border-amber-500/30' },
                               blue: { bg: 'bg-blue-500/10', text: 'text-blue-500', border: 'border-blue-500/30' },

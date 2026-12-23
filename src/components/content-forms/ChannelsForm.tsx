@@ -1,4 +1,4 @@
-import { Control } from 'react-hook-form';
+import { Control, FieldPath } from 'react-hook-form';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
@@ -32,7 +32,7 @@ export const ChannelsForm = ({ control }: ChannelsFormProps) => {
             <FormField
               key={key}
               control={control}
-              name={`channels.${key}` as any}
+              name={`channels.${key}` as FieldPath<ContentStrategy>}
               render={({ field }) => (
                 <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                   <FormControl>

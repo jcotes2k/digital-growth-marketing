@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import type { User } from "@supabase/supabase-js";
 import { Calendar, dateFnsLocalizer } from 'react-big-calendar';
 import { format, parse, startOfWeek, getDay } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -32,7 +33,7 @@ export default function PostSchedulerForm() {
   const [selectedEvent, setSelectedEvent] = useState<EditorialCalendarItem | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const { toast } = useToast();
 
   const [formData, setFormData] = useState({
@@ -306,7 +307,7 @@ export default function PostSchedulerForm() {
             onSelectEvent={(event) => {
               setSelectedEvent(event as EditorialCalendarItem);
             }}
-            eventPropGetter={(event: any) => ({
+            eventPropGetter={(event: { status?: string }) => ({
               style: {
                 backgroundColor: event.status === 'published' ? '#22c55e' : 
                                event.status === 'cancelled' ? '#ef4444' : '#3b82f6',

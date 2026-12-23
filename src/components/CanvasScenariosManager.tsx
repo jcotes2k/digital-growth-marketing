@@ -11,7 +11,7 @@ import { BusinessCanvas } from '@/types/business-canvas';
 import { Copy, Trash2, Star, StarOff, Loader2, GitCompare } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
-interface CanvasScenario {
+export interface CanvasScenario {
   id: string;
   name: string;
   description: string | null;

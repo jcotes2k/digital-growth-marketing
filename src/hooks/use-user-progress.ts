@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import type { Json } from "@/integrations/supabase/types";
+import type { User } from "@supabase/supabase-js";
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import type { UserProgress, PhaseConfig, UserSubscription, SubscriptionPlan } from '@/types/user-progress';
@@ -59,7 +61,7 @@ export const useUserProgress = () => {
   const [progress, setProgress] = useState<Map<string, UserProgress>>(new Map());
   const [subscription, setSubscription] = useState<UserSubscription | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const { toast } = useToast();
 
@@ -158,7 +160,7 @@ export const useUserProgress = () => {
     setIsLoading(false);
   };
 
-  const markPhaseComplete = async (phaseId: string, progressData?: any) => {
+  const markPhaseComplete = async (phaseId: string, progressData?: Json) => {
     if (!user) {
       toast({
         title: "Autenticación requerida",

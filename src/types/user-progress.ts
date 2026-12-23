@@ -1,3 +1,4 @@
+import type { Json } from "@/integrations/supabase/types";
 export type SubscriptionPlan = 'free' | 'pro' | 'premium' | 'gold';
 
 export interface UserSubscription {
@@ -19,7 +20,7 @@ export interface UserProgress {
   phase: string;
   completed: boolean;
   completed_at?: string;
-  progress_data?: any;
+  progress_data?: Json;
   created_at: string;
   updated_at: string;
 }

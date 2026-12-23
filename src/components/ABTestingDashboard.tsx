@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import type { Tables } from "@/integrations/supabase/types";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -47,7 +48,7 @@ export const ABTestingDashboard = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [addMetricOpen, setAddMetricOpen] = useState(false);
   const [selectedContentId, setSelectedContentId] = useState('');
-  const [availableContent, setAvailableContent] = useState<any[]>([]);
+  const [availableContent, setAvailableContent] = useState<Tables<'generated_content'>[]>([]);
   const { toast } = useToast();
 
   const [metricForm, setMetricForm] = useState({
@@ -82,7 +83,7 @@ export const ABTestingDashboard = () => {
 
       if (error) throw error;
       setAvailableContent(data || []);
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error fetching content:', error);
     }
   };
@@ -102,7 +103,7 @@ export const ABTestingDashboard = () => {
 
       if (error) throw error;
       setMetrics(metricsData || []);
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error fetching metrics:', error);
       toast({
         title: "Error al cargar métricas",
@@ -199,7 +200,7 @@ export const ABTestingDashboard = () => {
       });
       setSelectedContentId('');
       fetchMetrics();
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: "Error al agregar métrica",
         description: error.message,

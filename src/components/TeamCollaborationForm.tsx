@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import type { Tables } from "@/integrations/supabase/types";
+import type { User } from "@supabase/supabase-js";
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,15 +15,19 @@ import { useToast } from '@/hooks/use-toast';
 import { UserPlus, Users, ListTodo, Trash2, CheckCircle, Clock } from 'lucide-react';
 import type { TeamMember, TaskAssignment } from '@/types/team-collaboration';
 
+type TaskRow = Tables<'task_assignments'> & {
+  post: Pick<Tables<'editorial_calendar'>, 'title' | 'content' | 'platform' | 'scheduled_date'> | null;
+};
+
 export default function TeamCollaborationForm() {
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
-  const [myTasks, setMyTasks] = useState<any[]>([]);
-  const [assignedTasks, setAssignedTasks] = useState<any[]>([]);
-  const [posts, setPosts] = useState<any[]>([]);
+  const [myTasks, setMyTasks] = useState<TaskRow[]>([]);
+  const [assignedTasks, setAssignedTasks] = useState<TaskRow[]>([]);
+  const [posts, setPosts] = useState<Pick<Tables<'editorial_calendar'>, 'id' | 'title' | 'platform' | 'scheduled_date'>[]>([]);
   const [isInviteDialogOpen, setIsInviteDialogOpen] = useState(false);
   const [isTaskDialogOpen, setIsTaskDialogOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const { toast } = useToast();
 
   const [inviteForm, setInviteForm] = useState({
@@ -84,7 +90,7 @@ export default function TeamCollaborationForm() {
       .eq('assigned_to', userId)
       .order('created_at', { ascending: false });
 
-    setMyTasks(tasks || []);
+    setMyTasks((tasks || []) as unknown as TaskRow[]);
 
     // Load tasks I assigned
     const { data: assigned } = await supabase
@@ -96,7 +102,7 @@ export default function TeamCollaborationForm() {
       .eq('assigned_by', userId)
       .order('created_at', { ascending: false});
 
-    setAssignedTasks(assigned || []);
+    setAssignedTasks((assigned || []) as unknown as TaskRow[]);
   };
 
   const handleInviteMember = async (e: React.FormEvent) => {
@@ -283,7 +289,7 @@ export default function TeamCollaborationForm() {
                     <Label htmlFor="role">Rol</Label>
                     <Select
                       value={inviteForm.role}
-                      onValueChange={(value: any) => setInviteForm({ ...inviteForm, role: value })}
+                      onValueChange={(value: 'admin' | 'editor' | 'viewer') => setInviteForm({ ...inviteForm, role: value })}
                     >
                       <SelectTrigger>
                         <SelectValue />

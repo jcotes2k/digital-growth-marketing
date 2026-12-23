@@ -25,7 +25,7 @@ import { EquipoForm } from './canvas-forms/EquipoForm';
 import { ImpactoForm } from './canvas-forms/ImpactoForm';
 import { BusinessCanvas } from '@/types/business-canvas';
 import { CanvasViabilityAnalysis } from './CanvasViabilityAnalysis';
-import { CanvasScenariosManager } from './CanvasScenariosManager';
+import { CanvasScenariosManager, type CanvasScenario } from './CanvasScenariosManager';
 import { CanvasComparison } from './CanvasComparison';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
@@ -62,7 +62,7 @@ export const BusinessCanvasForm = () => {
   const [companyInfo, setCompanyInfo] = useState<CompanyInfo | null>(null);
   const [loadingPersonas, setLoadingPersonas] = useState(false);
   const [showComparison, setShowComparison] = useState(false);
-  const [scenariosToCompare, setScenariosToCompare] = useState<any[]>([]);
+  const [scenariosToCompare, setScenariosToCompare] = useState<CanvasScenario[]>([]);
 
   const form = useForm<BusinessCanvas>({
     defaultValues: {
@@ -103,8 +103,8 @@ export const BusinessCanvasForm = () => {
         .maybeSingle();
 
       if (progressData?.progress_data) {
-        const data = progressData.progress_data as any;
-        setBuyerPersonas((data.personas || []) as BuyerPersona[]);
+        const data = progressData.progress_data as { personas?: BuyerPersona[] };
+        setBuyerPersonas(data.personas || []);
       }
 
       const { data: companyData } = await supabase
@@ -140,7 +140,7 @@ export const BusinessCanvasForm = () => {
     setShowAIGenerator(false);
   };
 
-  const handleCompareScenarios = (scenarios: any[]) => {
+  const handleCompareScenarios = (scenarios: CanvasScenario[]) => {
     setScenariosToCompare(scenarios);
     setShowComparison(true);
   };

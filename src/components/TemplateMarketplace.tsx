@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { Json } from "@/integrations/supabase/types";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -7,7 +8,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Store, Download, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
-interface Template { id: string; type: string; name: string; description: string | null; category: string | null; data: any; usage_count: number; }
+interface Template { id: string; type: string; name: string; description: string | null; category: string | null; data: Json; usage_count: number; }
 
 const TYPES = [
   { id: "canvas", label: "Business Canvas" },
@@ -29,7 +30,7 @@ export const TemplateMarketplace = () => {
     })();
   }, []);
 
-  const useTemplate = async (t: Template) => {
+  const applyTemplate = async (t: Template) => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) { toast.error("Inicia sesión"); return; }
     await supabase.from("public_templates").update({ usage_count: t.usage_count + 1 }).eq("id", t.id);
@@ -65,7 +66,7 @@ export const TemplateMarketplace = () => {
                     {tp.description && <div className="text-xs text-muted-foreground">{tp.description}</div>}
                     <div className="text-xs text-muted-foreground mt-0.5">{tp.usage_count} usos</div>
                   </div>
-                  <Button size="sm" onClick={() => useTemplate(tp)}><Download className="h-3 w-3 mr-1" /> Usar</Button>
+                  <Button size="sm" onClick={() => applyTemplate(tp)}><Download className="h-3 w-3 mr-1" /> Usar</Button>
                 </div>
               ))}
             </TabsContent>

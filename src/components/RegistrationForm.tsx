@@ -133,7 +133,7 @@ export function RegistrationForm() {
           navigate("/");
         }
       }
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: "Error",
         description: error.message || "Ocurrió un error durante el registro",

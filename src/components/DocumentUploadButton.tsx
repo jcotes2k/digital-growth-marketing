@@ -31,7 +31,7 @@ export const DocumentUploadButton = ({ documentType, label = 'Subir archivo' }: 
     if (!user) return;
 
     const { data, error } = await supabase
-      .from('user_uploaded_documents' as any)
+      .from('user_uploaded_documents')
       .select('id, file_name, file_url, uploaded_at')
       .eq('user_id', user.id)
       .eq('document_type', documentType)
@@ -72,13 +72,13 @@ export const DocumentUploadButton = ({ documentType, label = 'Subir archivo' }: 
       .getPublicUrl(filePath);
 
     const { error: insertError } = await supabase
-      .from('user_uploaded_documents' as any)
+      .from('user_uploaded_documents')
       .insert({
         user_id: user.id,
         document_type: documentType,
         file_name: file.name,
         file_url: filePath,
-      } as any);
+      });
 
     if (insertError) {
       toast.error('Error al guardar el registro');
@@ -97,7 +97,7 @@ export const DocumentUploadButton = ({ documentType, label = 'Subir archivo' }: 
       .remove([doc.file_url]);
 
     const { error: dbError } = await supabase
-      .from('user_uploaded_documents' as any)
+      .from('user_uploaded_documents')
       .delete()
       .eq('id', doc.id);
 

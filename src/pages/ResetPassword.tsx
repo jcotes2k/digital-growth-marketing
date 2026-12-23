@@ -72,7 +72,7 @@ export default function ResetPassword() {
       setTimeout(() => {
         navigate("/");
       }, 2000);
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: "Error al actualizar contraseña",
         description: error.message || "No se pudo actualizar la contraseña",

@@ -200,6 +200,7 @@ export const useAdmin = () => {
       const profile = profiles?.find(p => p.user_id === aff?.user_id);
       return {
         ...payout,
+        payment_details: payout.payment_details as Record<string, string> | null,
         affiliate_name: profile?.full_name,
         affiliate_email: profile?.email,
         affiliate_code: aff?.affiliate_code,

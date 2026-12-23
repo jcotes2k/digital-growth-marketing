@@ -1,20 +1,21 @@
 import { useState, useEffect } from "react";
+import type { Json } from "@/integrations/supabase/types";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
-import { AI_AGENTS, AGENT_TEAMS, AIAgent, AgentTeam, getAgentById } from "@/types/ai-agents";
+import { AI_AGENTS, AGENT_TEAMS, AIAgent, AgentTeam, AgentType, getAgentById } from "@/types/ai-agents";
 import AgentCard from "./AgentCard";
 import AgentChatInterface from "./AgentChatInterface";
 import { Building2, Users, Zap, Crown, ArrowLeft } from "lucide-react";
-import * as Icons from "lucide-react";
+import { getAgentIcon } from "@/lib/agent-icons";
 
 interface AgencyDashboardProps {
   isUnlocked: boolean;
   isAnnualPlan?: boolean;
-  businessContext?: Record<string, any>;
+  businessContext?: Record<string, Json>;
   onBack: () => void;
   initialAgentId?: string;
 }
@@ -25,7 +26,7 @@ const AgencyDashboard = ({ isUnlocked, isAnnualPlan = false, businessContext, on
 
   useEffect(() => {
     if (initialAgentId) {
-      const agent = getAgentById(initialAgentId as any);
+      const agent = getAgentById(initialAgentId as AgentType);
       if (agent) {
         setSelectedAgent(agent);
       }
@@ -80,7 +81,7 @@ const AgencyDashboard = ({ isUnlocked, isAnnualPlan = false, businessContext, on
           <ScrollArea className="flex-1">
             <div className="flex items-center gap-2 pb-2">
               {AI_AGENTS.filter(a => !a.isAnnualOnly || isAnnualPlan).map((agent) => {
-                const IconComp = (Icons as any)[agent.icon] || Icons.Bot;
+                const IconComp = getAgentIcon(agent.icon);
                 const colors = colorMap[agent.color] || colorMap.amber;
                 const isActive = agent.id === selectedAgent.id;
 

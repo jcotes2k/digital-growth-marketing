@@ -51,7 +51,7 @@ export function ForgotPasswordDialog({ trigger }: ForgotPasswordDialogProps) {
         title: "¡Enlace enviado!",
         description: "Revisa tu correo para restablecer tu contraseña",
       });
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: "Error al enviar enlace",
         description: error.message || "No se pudo enviar el enlace de recuperación",

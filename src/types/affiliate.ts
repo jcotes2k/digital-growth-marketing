@@ -1,3 +1,4 @@
+import type { Json } from "@/integrations/supabase/types";
 export type PaymentMethod = 'bank' | 'nequi' | 'daviplata';
 export type ReferralStatus = 'pending' | 'approved' | 'paid';
 export type PayoutStatus = 'pending' | 'processing' | 'completed' | 'failed';
@@ -37,7 +38,7 @@ export interface AffiliatePayout {
   affiliate_id: string;
   amount: number;
   payment_method: PaymentMethod;
-  payment_details: Record<string, any> | null;
+  payment_details: Record<string, Json> | null;
   status: PayoutStatus;
   admin_notes: string | null;
   requested_at: string;

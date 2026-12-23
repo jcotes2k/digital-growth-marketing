@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import type { Json } from "@/integrations/supabase/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -8,12 +9,12 @@ import { AIAgent, AgentMessage } from "@/types/ai-agents";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Send, ArrowLeft, Loader2, Bot, User } from "lucide-react";
-import * as Icons from "lucide-react";
+import { getAgentIcon } from "@/lib/agent-icons";
 
 interface AgentChatInterfaceProps {
   agent: AIAgent;
   onBack: () => void;
-  businessContext?: Record<string, any>;
+  businessContext?: Record<string, Json>;
 }
 
 const AgentChatInterface = ({ agent, onBack, businessContext }: AgentChatInterfaceProps) => {
@@ -24,7 +25,7 @@ const AgentChatInterface = ({ agent, onBack, businessContext }: AgentChatInterfa
   const scrollRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
-  const IconComponent = (Icons as any)[agent.icon] || Icons.Bot;
+  const IconComponent = getAgentIcon(agent.icon);
 
   useEffect(() => {
     loadConversation();
@@ -81,7 +82,7 @@ const AgentChatInterface = ({ agent, onBack, businessContext }: AgentChatInterfa
         await supabase
           .from('agent_conversations')
           .update({ 
-            messages: updatedMessages as any,
+            messages: updatedMessages as unknown as Json,
             updated_at: new Date().toISOString()
           })
           .eq('id', conversationId);
@@ -91,7 +92,7 @@ const AgentChatInterface = ({ agent, onBack, businessContext }: AgentChatInterfa
           .insert({
             user_id: user.id,
             agent_type: agent.id,
-            messages: updatedMessages as any,
+            messages: updatedMessages as unknown as Json,
             context: businessContext
           })
           .select()

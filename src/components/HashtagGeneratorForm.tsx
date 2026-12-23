@@ -42,7 +42,7 @@ export const HashtagGeneratorForm = () => {
 
       setHashtags(data.hashtags);
       toast.success("Hashtags generados exitosamente");
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error:', error);
       if (error.message?.includes('429')) {
         toast.error("Límite de solicitudes excedido. Intenta en unos minutos.");
@@ -56,7 +56,7 @@ export const HashtagGeneratorForm = () => {
     }
   };
 
-  const copyHashtags = (hashtagList: any[]) => {
+  const copyHashtags = (hashtagList: { hashtag: string }[]) => {
     const text = hashtagList.map(h => h.hashtag).join(' ');
     navigator.clipboard.writeText(text);
     toast.success("Hashtags copiados al portapapeles");

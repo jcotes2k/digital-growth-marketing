@@ -35,7 +35,7 @@ export const BrandKit = () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { setLoading(false); return; }
       const { data } = await supabase.from("brand_kits").select("*").eq("user_id", user.id).eq("is_active", true).maybeSingle();
-      if (data) setKit({ ...data, colors: data.colors as any, fonts: data.fonts as any });
+      if (data) setKit({ ...data, colors: data.colors as unknown as BrandKitData['colors'], fonts: data.fonts as unknown as BrandKitData['fonts'] });
       setLoading(false);
     })();
   }, []);

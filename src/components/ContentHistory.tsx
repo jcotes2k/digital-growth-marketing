@@ -1,3 +1,4 @@
+import type { Json } from "@/integrations/supabase/types";
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -12,13 +13,16 @@ import { es } from 'date-fns/locale';
 import { ContentVariant } from '@/types/content-variant';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
+const scoreOf = (data: Json): number | undefined =>
+  data && typeof data === 'object' && !Array.isArray(data) && typeof data.overall === 'number' ? data.overall : undefined;
+
 interface HistoryItem {
   id: string;
   content: string;
   style: string;
   platform: string | null;
   hashtags: string[];
-  score_data: any;
+  score_data: Json;
   topic: string | null;
   created_at: string;
 }
@@ -66,7 +70,7 @@ export const ContentHistory = ({ onReuseContent }: ContentHistoryProps) => {
 
       setHistory(data || []);
       setFilteredHistory(data || []);
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error fetching history:', error);
       toast({
         title: "Error al cargar historial",
@@ -117,7 +121,7 @@ export const ContentHistory = ({ onReuseContent }: ContentHistoryProps) => {
         title: "Eliminado",
         description: "El contenido ha sido eliminado del historial",
       });
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: "Error al eliminar",
         description: error.message,
@@ -281,9 +285,9 @@ export const ContentHistory = ({ onReuseContent }: ContentHistoryProps) => {
                             {item.platform && (
                               <Badge variant="outline">{item.platform}</Badge>
                             )}
-                            {item.score_data?.overall && (
+                            {scoreOf(item.score_data) !== undefined && (
                               <Badge variant="default">
-                                Score: {item.score_data.overall}
+                                Score: {scoreOf(item.score_data)}
                               </Badge>
                             )}
                           </div>

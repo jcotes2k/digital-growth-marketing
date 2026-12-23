@@ -60,7 +60,7 @@ export const AuthForm = ({ onSuccess }: AuthFormProps) => {
       });
       
       onSuccess();
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: "Error al iniciar sesión",
         description: error.message || "Verifique sus credenciales",
@@ -96,7 +96,7 @@ export const AuthForm = ({ onSuccess }: AuthFormProps) => {
       });
       
       onSuccess();
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: "Error al crear cuenta",
         description: error.message || "No se pudo crear la cuenta",

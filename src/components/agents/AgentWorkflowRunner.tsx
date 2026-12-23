@@ -80,7 +80,7 @@ export const AgentWorkflowRunner = () => {
       if (user) {
         await supabase.from("workflow_executions").insert({ user_id: user.id, status: "completed", results: out, completed_at: new Date().toISOString() });
       }
-    } catch (e: any) {
+    } catch (e) {
       toast.error("Error en workflow: " + (e?.message || "desconocido"));
     } finally {
       setRunning(false); setCurrentStep(-1);

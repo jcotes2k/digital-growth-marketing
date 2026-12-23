@@ -94,7 +94,7 @@ const EvergreenRecycler = () => {
 
       setEvergreenContent(prev => 
         prev.map(content => {
-          const updated = data.recycledContent?.find((r: any) => r.id === content.id);
+          const updated = data.recycledContent?.find((r: EvergreenContent) => r.id === content.id);
           return updated ? { ...content, updatedContent: updated.updatedContent } : content;
         })
       );

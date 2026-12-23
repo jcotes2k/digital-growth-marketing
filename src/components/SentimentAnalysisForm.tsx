@@ -53,7 +53,7 @@ export const SentimentAnalysisForm = () => {
       }
       
       toast.success("Análisis completado");
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error:', error);
       if (error.message?.includes('429')) {
         toast.error("Límite de solicitudes excedido. Intenta en unos minutos.");

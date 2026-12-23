@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import type { User } from "@supabase/supabase-js";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
@@ -33,7 +34,7 @@ interface PostPerformance {
 export default function RealtimeDashboard() {
   const [selectedPeriod, setSelectedPeriod] = useState('7days');
   const [isLoading, setIsLoading] = useState(false);
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const { toast } = useToast();
 
   // Datos de ejemplo para demostración

@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AIAgent } from "@/types/ai-agents";
 import { MessageSquare, Lock } from "lucide-react";
-import * as Icons from "lucide-react";
+import { getAgentIcon } from "@/lib/agent-icons";
 
 interface AgentCardProps {
   agent: AIAgent;
@@ -12,7 +12,7 @@ interface AgentCardProps {
 }
 
 const AgentCard = ({ agent, isUnlocked, onChat }: AgentCardProps) => {
-  const IconComponent = (Icons as any)[agent.icon] || Icons.Bot;
+  const IconComponent = getAgentIcon(agent.icon);
 
   const colorClasses: Record<string, { bg: string; text: string; border: string }> = {
     amber: { bg: 'bg-amber-500/10', text: 'text-amber-500', border: 'border-amber-500/30' },

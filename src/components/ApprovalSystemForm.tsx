@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import type { Tables } from "@/integrations/supabase/types";
+import type { User } from "@supabase/supabase-js";
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,13 +11,16 @@ import { useToast } from '@/hooks/use-toast';
 import { CheckCircle, XCircle, Clock, MessageSquare, Send } from 'lucide-react';
 import type { ApprovalWorkflow } from '@/types/approval-workflow';
 
+type PostSummary = Pick<Tables<'editorial_calendar'>, 'title' | 'content' | 'platform' | 'scheduled_date'>;
+type ApprovalRow = Tables<'approval_workflows'> & { post: PostSummary | null };
+
 export default function ApprovalSystemForm() {
-  const [pendingApprovals, setPendingApprovals] = useState<any[]>([]);
-  const [myRequests, setMyRequests] = useState<any[]>([]);
-  const [selectedApproval, setSelectedApproval] = useState<any | null>(null);
+  const [pendingApprovals, setPendingApprovals] = useState<ApprovalRow[]>([]);
+  const [myRequests, setMyRequests] = useState<ApprovalRow[]>([]);
+  const [selectedApproval, setSelectedApproval] = useState<ApprovalRow | null>(null);
   const [feedback, setFeedback] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -48,7 +53,7 @@ export default function ApprovalSystemForm() {
       .eq('status', 'pending')
       .order('created_at', { ascending: false });
 
-    setPendingApprovals(pending || []);
+    setPendingApprovals((pending || []) as unknown as ApprovalRow[]);
 
     // Load my requests
     const { data: requests } = await supabase
@@ -60,7 +65,7 @@ export default function ApprovalSystemForm() {
       .eq('requester_id', userId)
       .order('created_at', { ascending: false });
 
-    setMyRequests(requests || []);
+    setMyRequests((requests || []) as unknown as ApprovalRow[]);
   };
 
   const handleApprove = async (approvalId: string) => {

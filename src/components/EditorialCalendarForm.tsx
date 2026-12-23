@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import type { User } from "@supabase/supabase-js";
 import { useForm } from 'react-hook-form';
 import { Calendar, dateFnsLocalizer } from 'react-big-calendar';
 import { format, parse, startOfWeek, getDay } from 'date-fns';
@@ -45,7 +46,7 @@ export const EditorialCalendarForm = () => {
   const [selectedEvent, setSelectedEvent] = useState<EditorialCalendarItem | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isViewMode, setIsViewMode] = useState(false);
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
 
@@ -77,8 +78,8 @@ export const EditorialCalendarForm = () => {
       const { data, error } = await supabase.from('editorial_calendar').select('*').order('scheduled_date', { ascending: true });
       if (error) throw error;
 
-      const calendarEvents: CalendarEvent[] = (data || []).map((item: any) => {
-        const typedItem = item as EditorialCalendarItem;
+      const calendarEvents: CalendarEvent[] = (data || []).map((item) => {
+        const typedItem = item as unknown as EditorialCalendarItem;
         const date = new Date(typedItem.scheduled_date);
         if (typedItem.scheduled_time) {
           const [hours, minutes] = typedItem.scheduled_time.split(':');
@@ -212,7 +213,7 @@ export const EditorialCalendarForm = () => {
 
   const eventStyleGetter = (event: CalendarEvent) => {
     const status = event.resource.status;
-    let backgroundColor = status === 'published' ? '#28a745' : status === 'cancelled' ? '#dc3545' : '#007bff';
+    const backgroundColor = status === 'published' ? '#28a745' : status === 'cancelled' ? '#dc3545' : '#007bff';
     return { style: { backgroundColor, borderRadius: '4px', opacity: 0.8, color: 'white', border: '0px', display: 'block' } };
   };
 

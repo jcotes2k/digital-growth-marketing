@@ -1,3 +1,4 @@
+import type { Json } from "@/integrations/supabase/types";
 export type AgentTeam = 'strategic' | 'content' | 'technology' | 'bonus';
 
 export type AgentType = 
@@ -50,7 +51,7 @@ export interface AgentConversation {
   user_id: string;
   agent_type: AgentType;
   messages: AgentMessage[];
-  context?: Record<string, any>;
+  context?: Record<string, Json>;
   created_at: string;
   updated_at: string;
 }
@@ -81,7 +82,7 @@ export interface WorkflowExecution {
   user_id: string;
   workflow_id?: string;
   status: 'pending' | 'running' | 'completed' | 'failed';
-  results?: Record<string, any>;
+  results?: Record<string, Json>;
   started_at: string;
   completed_at?: string;
 }

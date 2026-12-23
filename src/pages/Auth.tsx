@@ -49,7 +49,7 @@ export default function Auth() {
         title: "¡Bienvenido!",
         description: "Has iniciado sesión correctamente.",
       });
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: "Error",
         description: error.message || "Error al iniciar sesión",

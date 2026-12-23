@@ -71,7 +71,7 @@ export const VisualPostEditor = () => {
           <div className="space-y-3">
             <div>
               <Label>Formato</Label>
-              <Select value={format} onValueChange={(v) => setFormat(v as any)}>
+              <Select value={format} onValueChange={(v) => setFormat(v as keyof typeof FORMATS)}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {Object.entries(FORMATS).map(([k, v]) => <SelectItem key={k} value={k}>{v.label}</SelectItem>)}

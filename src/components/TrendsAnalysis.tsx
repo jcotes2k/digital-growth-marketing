@@ -8,8 +8,8 @@ import { Sparkles, TrendingUp, Clock, Target, Lightbulb, Award, Calendar, Loader
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 interface TrendsAnalysisProps {
-  metrics: any[];
-  comparisons: any[];
+  metrics: Record<string, unknown>[];
+  comparisons: Record<string, unknown>[];
 }
 
 interface Insight {
@@ -78,7 +78,7 @@ export const TrendsAnalysis = ({ metrics, comparisons }: TrendsAnalysisProps) =>
         title: "Análisis completado",
         description: "IA ha generado insights y predicciones basadas en tus métricas",
       });
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error analyzing trends:', error);
       
       let errorMessage = 'No se pudo completar el análisis';

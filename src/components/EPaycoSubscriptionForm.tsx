@@ -112,7 +112,7 @@ export function EPaycoSubscriptionForm({
 
       onSuccess?.();
       navigate('/');
-    } catch (error: any) {
+    } catch (error) {
       console.error('Subscription error:', error);
       const errorMessage = error.message || 'Error al procesar el pago';
       toast({
