@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { planCovers } from "@/lib/plans";
+import { effectivePlan, planCovers } from "@/lib/plans";
 import type { SubscriptionPlan } from "@/types/user-progress";
 
 /** The signed-in user's current plan, for tools embedded outside their own phase. Admins cover every plan. */
@@ -14,10 +14,8 @@ export function usePlanAccess() {
         supabase.from("user_subscriptions").select("plan, is_trial, expires_at").eq("user_id", user.id).maybeSingle(),
         supabase.from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin").maybeSingle(),
       ]);
-      const row = sub.data;
-      const expiredTrial = !!row?.is_trial && !!row.expires_at && new Date(row.expires_at) < new Date();
       return {
-        plan: (row && !expiredTrial ? row.plan : "free") as SubscriptionPlan,
+        plan: effectivePlan(sub.data),
         isAdmin: !!role.data,
       };
     },

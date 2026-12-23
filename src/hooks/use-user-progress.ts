@@ -30,7 +30,7 @@ export const PHASE_CONFIG: PhaseConfig[] = [
   { id: 'hashtag-generator', name: 'Generador de Hashtags', description: 'Hashtags relevantes', order: 15, requires: ['intelligent-content-strategy'], requiredPlan: 'premium' },
   { id: 'post-templates', name: 'Templates de Posts', description: 'Plantillas predefinidas', order: 16, requires: ['intelligent-content-strategy'], requiredPlan: 'premium' },
   { id: 'post-scheduler', name: 'Programación', description: 'Calendario interactivo', order: 17, requires: ['intelligent-content-strategy'], requiredPlan: 'premium' },
-  { id: 'realtime-dashboard', name: 'Dashboard', description: 'Métricas en vivo', order: 18, requires: ['intelligent-content-strategy'], requiredPlan: 'premium' },
+  { id: 'realtime-dashboard', name: 'Dashboard', description: 'Tus métricas reales', order: 18, requires: ['intelligent-content-strategy'], requiredPlan: 'premium' },
   { id: 'revenue-attribution', name: 'Atribución de Revenue', description: 'ROI por contenido', order: 19, requires: ['intelligent-content-strategy'], requiredPlan: 'premium' },
   { id: 'approval-system', name: 'Sistema de Aprobación', description: 'Workflow de revisión', order: 20, requires: ['intelligent-content-strategy'], requiredPlan: 'premium' },
   { id: 'team-collaboration', name: 'Colaboración', description: 'Trabajo en equipo', order: 21, requires: ['intelligent-content-strategy'], requiredPlan: 'premium' },
@@ -128,29 +128,18 @@ export const useUserProgress = () => {
         setSubscription(newSub as UserSubscription);
       }
     } else {
-      // Check if trial has expired
-      if (subData.is_trial && subData.expires_at) {
-        const expiresAt = new Date(subData.expires_at);
-        if (expiresAt < new Date()) {
-          // Trial expired - the database downgrades it to free
-          await supabase.rpc('expire_my_trial');
-          const { data: updatedSub } = await supabase
-            .from('user_subscriptions')
-            .select('*')
-            .eq('user_id', user.id)
-            .single();
-          
-          if (updatedSub) {
-            setSubscription(updatedSub as UserSubscription);
-          } else {
-            setSubscription(subData as UserSubscription);
-          }
-        } else {
-          setSubscription(subData as UserSubscription);
-        }
-      } else {
-        setSubscription(subData as UserSubscription);
+      // The database downgrades an expired plan and leaves the expiry reminders.
+      const { data: sync } = await supabase.rpc('sync_my_plan');
+      let current = subData;
+      if ((sync as { status?: string } | null)?.status === 'downgraded') {
+        const { data: updatedSub } = await supabase
+          .from('user_subscriptions')
+          .select('*')
+          .eq('user_id', user.id)
+          .single();
+        if (updatedSub) current = updatedSub;
       }
+      setSubscription(current as UserSubscription);
     }
 
     setIsLoading(false);

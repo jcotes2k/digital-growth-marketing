@@ -33,6 +33,7 @@
 
     --gold: 43 74% 49%;
     --gold-foreground: 240 6% 8%;
+    --gold-strong: 38 82% 30%;
     --ink: 240 6% 7%;
 
     --destructive: 0 84.2% 60.2%;
@@ -83,6 +84,7 @@
 
     --gold: 43 78% 56%;
     --gold-foreground: 240 6% 7%;
+    --gold-strong: 43 78% 62%;
 
     --destructive: 0 70% 45%;
     --destructive-foreground: 0 0% 100%;

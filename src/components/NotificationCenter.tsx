@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Bell, Check, X } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { es } from "date-fns/locale";
+import { Link } from "react-router-dom";
 
 interface Notification {
   id: string;
@@ -20,6 +21,7 @@ interface Notification {
 export const NotificationCenter = () => {
   const [items, setItems] = useState<Notification[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
+  const { tr } = useI18n();
 
   useEffect(() => {
     (async () => {
@@ -62,23 +64,25 @@ export const NotificationCenter = () => {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative">
+        <Button variant="ghost" size="icon" className="relative" aria-label={tr("Notificaciones")}>
           <Bell className="h-5 w-5" />
           {unread > 0 && <Badge className="absolute -top-1 -right-1 h-5 min-w-5 p-0 flex items-center justify-center text-xs">{unread}</Badge>}
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-80 p-0">
         <div className="flex items-center justify-between p-3 border-b">
-          <span className="font-semibold">Notificaciones</span>
-          {unread > 0 && <Button variant="ghost" size="sm" onClick={markAllRead}>Marcar todas</Button>}
+          <span className="font-semibold">{tr("Notificaciones")}</span>
+          {unread > 0 && <Button variant="ghost" size="sm" onClick={markAllRead}>{tr("Marcar todas")}</Button>}
         </div>
         <div className="max-h-96 overflow-y-auto">
           {items.length === 0 ? (
-            <div className="p-6 text-center text-sm text-muted-foreground">No hay notificaciones</div>
+            <div className="p-6 text-center text-sm text-muted-foreground">{tr("No hay notificaciones")}</div>
           ) : items.map(n => (
             <div key={n.id} className={`p-3 border-b flex gap-2 items-start ${n.read_at ? "opacity-60" : "bg-muted/30"}`}>
               <div className="flex-1 min-w-0">
-                <div className="font-medium text-sm">{n.title}</div>
+                <div className="font-medium text-sm">
+                  {n.link?.startsWith("/") ? <Link to={n.link} className="underline-offset-2 hover:underline" onClick={() => markRead(n.id)}>{n.title}</Link> : n.title}
+                </div>
                 {n.body && <div className="text-xs text-muted-foreground mt-0.5">{n.body}</div>}
                 <div className="text-xs text-muted-foreground mt-1">{formatDistanceToNow(new Date(n.created_at), { locale: es, addSuffix: true })}</div>
               </div>

@@ -54,7 +54,7 @@ export const CompetitorResults = ({ s }: { s: CompetitorAnalyzer }) => {
                   <h3 className="text-lg font-semibold mb-3">Competidores Principales</h3>
                   <div className="grid gap-4">
                     {analysis.competitors.map((competitor, index) => (
-                      <Card key={index} className="border-l-4 border-l-blue-500">
+                      <Card key={index} className="border-l-4 border-l-primary">
                         <CardContent className="pt-4">
                           <h4 className="font-semibold mb-2">{competitor.name}</h4>
                           <div className="grid md:grid-cols-2 gap-4">
@@ -111,9 +111,9 @@ export const CompetitorResults = ({ s }: { s: CompetitorAnalyzer }) => {
                       </div>
                     </CardContent>
                   </Card>
-                  <Card className="border-blue-200 bg-blue-50">
+                  <Card className="border-primary/30 bg-primary/10">
                     <CardContent className="pt-4">
-                      <h4 className="font-semibold text-blue-700 mb-2">Oportunidades</h4>
+                      <h4 className="font-semibold text-primary mb-2">Oportunidades</h4>
                       <div className="space-y-1">
                         {analysis.swot.opportunities.map((item, i) => (
                           <Badge key={i} variant="secondary" className="mr-1 mb-1">{item}</Badge>
@@ -146,7 +146,7 @@ export const CompetitorResults = ({ s }: { s: CompetitorAnalyzer }) => {
                   <ul className="space-y-2">
                     {analysis.marketGaps.map((gap, index) => (
                       <li key={index} className="flex items-start gap-2">
-                        <span className="text-blue-500 mt-1">•</span>
+                        <span className="text-primary mt-1">•</span>
                         <span className="text-muted-foreground">{gap}</span>
                       </li>
                     ))}
@@ -206,7 +206,7 @@ export const CompetitorResults = ({ s }: { s: CompetitorAnalyzer }) => {
                   <ul className="space-y-2">
                     {analysis.recommendations.map((recommendation, index) => (
                       <li key={index} className="flex items-start gap-2">
-                        <span className="text-purple-500 mt-1">•</span>
+                        <span className="text-gold-strong mt-1">•</span>
                         <span className="text-muted-foreground">{recommendation}</span>
                       </li>
                     ))}

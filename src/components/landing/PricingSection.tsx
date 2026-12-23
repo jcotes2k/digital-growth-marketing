@@ -5,13 +5,14 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { PLANS } from "./content";
 
-export const PricingSection = () => (
+export const PricingSection = () => {
+  const { tr } = useI18n();
+  return (
   <section id="planes" className="scroll-mt-16 border-b">
     <div className="mx-auto max-w-6xl px-4 py-16">
-      <h2 className="text-3xl font-bold tracking-tight">Herramientas y planes</h2>
+      <h2 className="text-3xl font-bold tracking-tight">{tr("Herramientas y planes")}</h2>
       <p className="mt-2 max-w-2xl text-muted-foreground">
-        Cuatro niveles que crecen contigo. Cada plan incluye todo lo del anterior y se paga mes a
-        mes en USD.
+        {tr("Cuatro niveles que crecen contigo. Cada plan incluye todo lo del anterior y se paga mes a mes en USD.")}
       </p>
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {PLANS.map((plan) => (
@@ -32,32 +33,32 @@ export const PricingSection = () => (
                 loading="lazy"
                 className="aspect-video w-full object-cover"
               />
-              {plan.featured && <Badge className="absolute right-3 top-3">Más completo</Badge>}
+              {plan.featured && <Badge className="absolute right-3 top-3">{tr("Más completo")}</Badge>}
               {plan.id === "gold" && (
                 <Badge className="absolute right-3 top-3 border-transparent bg-gold text-gold-foreground hover:bg-gold">
-                  Exclusivo
+                  {tr("Exclusivo")}
                 </Badge>
               )}
             </div>
             <div className="flex flex-1 flex-col p-6">
             <plan.icon className={cn("h-6 w-6", plan.id === "gold" ? "text-gold" : "text-primary")} aria-hidden="true" />
-            <h3 className="mt-4 text-xl font-bold">Plan {plan.name}</h3>
-            <p className="text-sm font-medium text-muted-foreground">{plan.section}</p>
+            <h3 className="mt-4 text-xl font-bold">Plan {tr(plan.name)}</h3>
+            <p className="text-sm font-medium text-muted-foreground">{tr(plan.section)}</p>
             <p className="mt-4">
               <span className="text-4xl font-bold">{plan.price}</span>
-              <span className="text-sm text-muted-foreground"> USD/mes</span>
+              <span className="text-sm text-muted-foreground"> {tr("USD/mes")}</span>
             </p>
-            <p className="mt-3 text-sm text-muted-foreground">{plan.summary}</p>
+            <p className="mt-3 text-sm text-muted-foreground">{tr(plan.summary)}</p>
             <ul className="mt-5 flex-1 space-y-2 text-sm">
               {plan.tools.map((tool) => (
                 <li key={tool} className="flex items-start gap-2">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                  <span>{tool}</span>
+                  <span>{tr(tool)}</span>
                 </li>
               ))}
             </ul>
             <Button asChild className="mt-6" variant={plan.featured ? "default" : "outline"}>
-              <Link to="/register">{plan.id === "free" ? "Empezar gratis" : `Elegir ${plan.name}`}</Link>
+              <Link to="/register">{plan.id === "free" ? tr("Empezar gratis") : `${tr("Elegir")} ${plan.name}`}</Link>
             </Button>
             </div>
           </article>
@@ -65,4 +66,5 @@ export const PricingSection = () => (
       </div>
     </div>
   </section>
-);
+  );
+};

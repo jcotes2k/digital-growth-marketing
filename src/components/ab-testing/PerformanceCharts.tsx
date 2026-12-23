@@ -23,7 +23,7 @@ export const PerformanceCharts = ({ s }: { s: ABTesting }) => {
                 <XAxis dataKey="style" />
                 <YAxis />
                 <Tooltip />
-                <Bar dataKey="avgViews" fill="#8b5cf6" name="Vistas promedio" />
+                <Bar dataKey="avgViews" fill="#C9A227" name="Vistas promedio" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>

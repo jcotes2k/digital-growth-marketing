@@ -479,12 +479,16 @@ export type Database = {
           created_at: string
           engagement_rate: number | null
           id: string
+          investment: number
           likes: number | null
           measured_at: string
           notes: string | null
           platform: string
           reach: number | null
+          revenue: number
           shares: number | null
+          source: string
+          title: string | null
           updated_at: string
           user_id: string
           views: number | null
@@ -499,12 +503,16 @@ export type Database = {
           created_at?: string
           engagement_rate?: number | null
           id?: string
+          investment?: number
           likes?: number | null
           measured_at?: string
           notes?: string | null
           platform: string
           reach?: number | null
+          revenue?: number
           shares?: number | null
+          source?: string
+          title?: string | null
           updated_at?: string
           user_id: string
           views?: number | null
@@ -518,12 +526,16 @@ export type Database = {
           created_at?: string
           engagement_rate?: number | null
           id?: string
+          investment?: number
           likes?: number | null
           measured_at?: string
           notes?: string | null
           platform?: string
           reach?: number | null
+          revenue?: number
           shares?: number | null
+          source?: string
+          title?: string | null
           updated_at?: string
           user_id?: string
           views?: number | null
@@ -1076,6 +1088,7 @@ export type Database = {
           accepted_at: string | null
           created_at: string
           id: string
+          invite_token: string
           invited_at: string
           member_email: string
           member_id: string | null
@@ -1089,6 +1102,7 @@ export type Database = {
           accepted_at?: string | null
           created_at?: string
           id?: string
+          invite_token?: string
           invited_at?: string
           member_email: string
           member_id?: string | null
@@ -1101,6 +1115,7 @@ export type Database = {
           accepted_at?: string | null
           created_at?: string
           id?: string
+          invite_token?: string
           invited_at?: string
           member_email?: string
           member_id?: string | null
@@ -1347,9 +1362,41 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      content_performance_daily: {
+        Row: {
+          day: string | null
+          interactions: number | null
+          platform: string | null
+          posts: number | null
+          reach: number | null
+          user_id: string | null
+          views: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
+      content_performance_summary: {
+        Row: {
+          clicks: number | null
+          comments: number | null
+          first_measured_at: string | null
+          investment: number | null
+          last_measured_at: string | null
+          likes: number | null
+          platform: string | null
+          posts: number | null
+          reach: number | null
+          revenue: number | null
+          shares: number | null
+          user_id: string | null
+          views: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
+      accept_team_invite: { Args: { _token: string }; Returns: Json }
       activate_trial: { Args: { _code?: string }; Returns: Json }
       expire_my_trial: { Args: Record<PropertyKey, never>; Returns: undefined }
       has_role: {
@@ -1360,6 +1407,22 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
+      leave_team: { Args: { _membership_id: string }; Returns: boolean }
+      my_team_memberships: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          invite_token: string
+          invited_at: string
+          owner_name: string
+          role: string
+          status: string
+          workspace_owner: string
+        }[]
+      }
+      my_workspaces: { Args: { _min_role?: string }; Returns: string[] }
+      sync_my_plan: { Args: Record<PropertyKey, never>; Returns: Json }
+      team_invite_info: { Args: { _token: string }; Returns: Json }
     }
     Enums: {
       app_role: "admin" | "user"

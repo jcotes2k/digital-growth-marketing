@@ -21,7 +21,7 @@ interface BrandKitData {
 
 const DEFAULT: BrandKitData = {
   name: "Mi Marca",
-  colors: { primary: "#6366f1", secondary: "#ec4899", accent: "#10b981", neutral: "#1f2937" },
+  colors: { primary: "#C8500A", secondary: "#8A6A12", accent: "#10b981", neutral: "#1f2937" },
   fonts: { heading: "Inter", body: "Inter" },
 };
 

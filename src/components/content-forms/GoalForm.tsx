@@ -26,9 +26,9 @@ export const GoalForm = ({ control }: GoalFormProps) => {
                   </TooltipTrigger>
                   <TooltipContent className="max-w-xs">
                     <div className="space-y-2">
-                      <p className="font-semibold text-blue-600">Ejemplo NIVEA - PRODUCTO</p>
+                      <p className="font-semibold text-primary">Ejemplo NIVEA - PRODUCTO</p>
                       <p className="text-sm">Cremas y lociones corporales, faciales, solares, desodorantes y geles de baño</p>
-                      <p className="font-semibold text-blue-600 mt-3">OBJETIVO DEL TERRITORIO DE MARCA</p>
+                      <p className="font-semibold text-primary mt-3">OBJETIVO DEL TERRITORIO DE MARCA</p>
                       <p className="text-sm">El objetivo de branding es posicionarse como expertos en el cuidado de la piel</p>
                     </div>
                   </TooltipContent>

@@ -19,7 +19,7 @@ interface AdminPayoutsProps {
 const getPaymentMethodIcon = (method: string) => {
   switch (method) {
     case 'bank': return <CreditCard className="h-4 w-4" />;
-    case 'nequi': return <Smartphone className="h-4 w-4 text-purple-500" />;
+    case 'nequi': return <Smartphone className="h-4 w-4 text-gold-strong" />;
     case 'daviplata': return <Smartphone className="h-4 w-4 text-red-500" />;
     default: return null;
   }
@@ -30,7 +30,7 @@ const getStatusBadge = (status: string) => {
     case 'pending':
       return <Badge className="bg-yellow-500"><Clock className="h-3 w-3 mr-1" />Pendiente</Badge>;
     case 'processing':
-      return <Badge className="bg-blue-500">Procesando</Badge>;
+      return <Badge className="bg-primary">Procesando</Badge>;
     case 'completed':
       return <Badge className="bg-green-500"><CheckCircle className="h-3 w-3 mr-1" />Completado</Badge>;
     case 'failed':

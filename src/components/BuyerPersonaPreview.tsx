@@ -168,7 +168,7 @@ export const BuyerPersonaPreview: React.FC<BuyerPersonaPreviewProps> = ({ person
           <p className="text-xs">{persona.keyReasonToBuy || 'No especificado'}</p>
         </div>
         <div>
-          <p className="font-medium text-blue-700">Deal-Maker:</p>
+          <p className="font-medium text-primary">Deal-Maker:</p>
           <p className="text-xs">{persona.dealMaker || 'No especificado'}</p>
         </div>
         <div>

@@ -78,7 +78,7 @@ export const HashtagGeneratorForm = () => {
     switch (reach) {
       case 'alto': return 'text-green-500';
       case 'medio': return 'text-yellow-500';
-      case 'bajo': return 'text-blue-500';
+      case 'bajo': return 'text-primary';
       default: return 'text-muted-foreground';
     }
   };
@@ -217,7 +217,7 @@ export const HashtagGeneratorForm = () => {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
-                <Target className="w-5 h-5 text-blue-500" />
+                <Target className="w-5 h-5 text-primary" />
                 Hashtags de Nicho
               </CardTitle>
               <CardDescription>
@@ -252,7 +252,7 @@ export const HashtagGeneratorForm = () => {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
-                <Award className="w-5 h-5 text-purple-500" />
+                <Award className="w-5 h-5 text-gold-strong" />
                 Hashtags de Marca
               </CardTitle>
               <CardDescription>

@@ -26,7 +26,7 @@ export const ContentTopicsForm = ({ control }: ContentTopicsFormProps) => {
                   </TooltipTrigger>
                   <TooltipContent className="max-w-xs">
                     <div className="space-y-2">
-                      <p className="font-semibold text-blue-600">BENEFICIOS FUNCIONALES Y EMOCIONALES</p>
+                      <p className="font-semibold text-primary">BENEFICIOS FUNCIONALES Y EMOCIONALES</p>
                       <p className="text-sm">Los beneficios funcionales serían: hidratación, frescura, piel suave... y los emocionales: belleza, confianza, autoestima etc</p>
                     </div>
                   </TooltipContent>

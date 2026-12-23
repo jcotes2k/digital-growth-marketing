@@ -4,6 +4,19 @@ import type { User } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import type { TeamMember } from '@/types/team-collaboration';
+import { inviteUrl } from '@/lib/pending-invite';
+import type { TeamRole } from '@/lib/team-roles';
+
+export interface Membership {
+  id: string;
+  invite_token: string;
+  workspace_owner: string;
+  owner_name: string;
+  role: string;
+  status: string;
+}
+
+export type SharedPost = Pick<Tables<'editorial_calendar'>, 'id' | 'user_id' | 'title' | 'platform' | 'scheduled_date' | 'status'>;
 
 export type TaskRow = Tables<'task_assignments'> & {
   post: Pick<Tables<'editorial_calendar'>, 'title' | 'content' | 'platform' | 'scheduled_date'> | null;
@@ -14,6 +27,9 @@ export function useTeamCollaboration() {
   const [myTasks, setMyTasks] = useState<TaskRow[]>([]);
   const [assignedTasks, setAssignedTasks] = useState<TaskRow[]>([]);
   const [posts, setPosts] = useState<Pick<Tables<'editorial_calendar'>, 'id' | 'title' | 'platform' | 'scheduled_date'>[]>([]);
+  const [memberships, setMemberships] = useState<Membership[]>([]);
+  const [sharedPosts, setSharedPosts] = useState<SharedPost[]>([]);
+  const [lastInviteLink, setLastInviteLink] = useState<string | null>(null);
   const [isInviteDialogOpen, setIsInviteDialogOpen] = useState(false);
   const [isTaskDialogOpen, setIsTaskDialogOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -22,7 +38,7 @@ export function useTeamCollaboration() {
 
   const [inviteForm, setInviteForm] = useState({
     email: '',
-    role: 'viewer' as 'admin' | 'editor' | 'viewer',
+    role: 'viewer' as TeamRole,
   });
 
   const [taskForm, setTaskForm] = useState({
@@ -93,6 +109,73 @@ export function useTeamCollaboration() {
       .order('created_at', { ascending: false});
 
     setAssignedTasks((assigned || []) as unknown as TaskRow[]);
+
+    // Teams I belong to (or was invited to) and their shared calendar
+    const { data: mine } = await supabase.rpc('my_team_memberships');
+    const list = (mine || []) as Membership[];
+    setMemberships(list);
+
+    const owners = list.filter((m) => m.status === 'active').map((m) => m.workspace_owner);
+    if (owners.length > 0) {
+      const { data: shared } = await supabase
+        .from('editorial_calendar')
+        .select('id, user_id, title, platform, scheduled_date, status')
+        .in('user_id', owners)
+        .order('scheduled_date', { ascending: false })
+        .order('id')
+        .limit(100);
+      setSharedPosts(shared || []);
+    } else {
+      setSharedPosts([]);
+    }
+  };
+
+  const copyInviteLink = async (token: string) => {
+    try {
+      await navigator.clipboard.writeText(inviteUrl(token));
+      toast({ title: "Enlace copiado", description: "Envíalo a la persona invitada por el canal que prefieras." });
+    } catch {
+      toast({ title: "No se pudo copiar", description: inviteUrl(token) });
+    }
+  };
+
+  const handleChangeRole = async (memberId: string, role: TeamRole) => {
+    const { error } = await supabase.from('team_members').update({ role }).eq('id', memberId);
+    if (error) {
+      toast({ title: "Error", description: "No se pudo cambiar el rol", variant: "destructive" });
+      return;
+    }
+    if (user) loadData(user.id);
+  };
+
+  const handleAcceptInvite = async (token: string) => {
+    const { data, error } = await supabase.rpc('accept_team_invite', { _token: token });
+    const result = data as { success?: boolean; error?: string } | null;
+    if (error || !result?.success) {
+      toast({ title: "No se pudo aceptar", description: result?.error || "Inténtalo de nuevo", variant: "destructive" });
+      return;
+    }
+    toast({ title: "Ya eres parte del equipo", description: "Ahora puedes ver su calendario compartido." });
+    if (user) loadData(user.id);
+  };
+
+  const handleLeaveTeam = async (membershipId: string) => {
+    const { data, error } = await supabase.rpc('leave_team', { _membership_id: membershipId });
+    if (error || !data) {
+      toast({ title: "Error", description: "No se pudo salir del equipo", variant: "destructive" });
+      return;
+    }
+    toast({ title: "Saliste del equipo" });
+    if (user) loadData(user.id);
+  };
+
+  const handleSharedPostStatus = async (postId: string, status: string) => {
+    const { data, error } = await supabase.from('editorial_calendar').update({ status }).eq('id', postId).select('id');
+    if (error || !data?.length) {
+      toast({ title: "Sin permiso", description: "Tu rol no permite editar esta publicación", variant: "destructive" });
+      return;
+    }
+    setSharedPosts((prev) => prev.map((p) => (p.id === postId ? { ...p, status } : p)));
   };
 
   const handleInviteMember = async (e: React.FormEvent) => {
@@ -101,34 +184,32 @@ export function useTeamCollaboration() {
 
     setIsLoading(true);
 
-    const { error } = await supabase
+    const { data: created, error } = await supabase
       .from('team_members')
       .insert({
         workspace_owner: user.id,
-        member_email: inviteForm.email,
+        member_email: inviteForm.email.trim().toLowerCase(),
         role: inviteForm.role,
         status: 'pending',
-      });
+      })
+      .select('invite_token')
+      .single();
 
-    if (error) {
+    if (error || !created) {
       toast({
         title: "Error",
-        description: error.message.includes('duplicate') ? 
-          "Este miembro ya ha sido invitado" : 
-          "No se pudo enviar la invitación",
+        description: error?.message.includes('duplicate') ?
+          "Esta persona ya fue invitada" :
+          "No se pudo crear la invitación",
         variant: "destructive",
       });
       setIsLoading(false);
       return;
     }
 
-    toast({
-      title: "¡Invitación enviada!",
-      description: `Se ha enviado una invitación a ${inviteForm.email}`,
-    });
-
+    // No email is sent: the owner shares the link. If the person already has an account, they also get an in-app notice.
+    setLastInviteLink(inviteUrl(created.invite_token));
     setInviteForm({ email: '', role: 'viewer' });
-    setIsInviteDialogOpen(false);
     loadData(user.id);
     setIsLoading(false);
   };
@@ -219,9 +300,9 @@ export function useTeamCollaboration() {
 
   const getRoleColor = (role: string) => {
     switch (role) {
-      case 'admin': return 'bg-purple-500';
-      case 'editor': return 'bg-blue-500';
-      default: return 'bg-gray-500';
+      case 'admin': return 'bg-gold text-gold-foreground';
+      case 'editor': return 'bg-primary text-primary-foreground';
+      default: return 'bg-muted text-foreground';
     }
   };
 
@@ -269,6 +350,15 @@ export function useTeamCollaboration() {
     handleAssignTask,
     handleUpdateTaskStatus,
     handleRemoveMember,
+    memberships,
+    sharedPosts,
+    lastInviteLink,
+    setLastInviteLink,
+    copyInviteLink,
+    handleChangeRole,
+    handleAcceptInvite,
+    handleLeaveTeam,
+    handleSharedPostStatus,
     getRoleColor,
     getStatusColor,
     getStatusText,

@@ -43,7 +43,7 @@ export const AdminUsageStats = ({ toolUsage }: AdminUsageStatsProps) => {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-blue-600">{toolUsage.length}</div>
+            <div className="text-3xl font-bold text-primary">{toolUsage.length}</div>
           </CardContent>
         </Card>
 
@@ -151,7 +151,7 @@ export const AdminUsageStats = ({ toolUsage }: AdminUsageStatsProps) => {
                 .map((tool) => (
                   <div key={tool.tool_name} className="flex justify-between items-center p-2 bg-muted/50 rounded">
                     <span>{getToolName(tool.tool_name)}</span>
-                    <Badge className="bg-purple-500">{tool.usage_count}</Badge>
+                    <Badge className="bg-gold-strong">{tool.usage_count}</Badge>
                   </div>
                 ))}
             </div>

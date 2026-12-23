@@ -29,7 +29,7 @@ const getPlanBadge = (plan: string, isTrial: boolean) => {
     case 'premium':
       return (
         <div className="flex items-center gap-1">
-          <Badge className={`bg-purple-500 ${baseClasses}`}>
+          <Badge className={`bg-gold-strong ${baseClasses}`}>
             <Crown className="h-3 w-3 mr-1" />PREMIUM
           </Badge>
           {isTrial && <Badge variant="outline" className="text-xs"><Timer className="h-3 w-3 mr-1" />Trial</Badge>}
@@ -38,7 +38,7 @@ const getPlanBadge = (plan: string, isTrial: boolean) => {
     case 'pro':
       return (
         <div className="flex items-center gap-1">
-          <Badge className={`bg-blue-500 ${baseClasses}`}>
+          <Badge className={`bg-primary ${baseClasses}`}>
             <Zap className="h-3 w-3 mr-1" />PRO
           </Badge>
           {isTrial && <Badge variant="outline" className="text-xs"><Timer className="h-3 w-3 mr-1" />Trial</Badge>}
@@ -186,7 +186,7 @@ export const AdminUsers = ({ users }: AdminUsersProps) => {
                       <TableCell className="text-center">
                         <div className="flex items-center justify-center gap-1">
                           <Activity className="h-4 w-4 text-muted-foreground" />
-                          <span className={`font-medium ${user.tool_usage_count > 10 ? 'text-green-600' : user.tool_usage_count > 0 ? 'text-blue-600' : 'text-muted-foreground'}`}>
+                          <span className={`font-medium ${user.tool_usage_count > 10 ? 'text-green-600' : user.tool_usage_count > 0 ? 'text-primary' : 'text-muted-foreground'}`}>
                             {user.tool_usage_count}
                           </span>
                         </div>

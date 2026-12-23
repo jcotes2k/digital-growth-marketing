@@ -4,8 +4,9 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
-import { UserPlus, ListTodo } from 'lucide-react';
+import { UserPlus, ListTodo, Copy } from 'lucide-react';
 import { type TeamCollaboration } from '@/hooks/use-team-collaboration';
+import { TEAM_ROLES, roleLabel, type TeamRole } from '@/lib/team-roles';
 
 export const TeamHeader = ({ s }: { s: TeamCollaboration }) => {
   const {
@@ -22,18 +23,24 @@ export const TeamHeader = ({ s }: { s: TeamCollaboration }) => {
     setTaskForm,
     handleInviteMember,
     handleAssignTask,
+    lastInviteLink,
+    setLastInviteLink,
   } = s;
+
+  const copyLink = () => {
+    if (lastInviteLink) navigator.clipboard.writeText(lastInviteLink).then(() => s.toast({ title: 'Enlace copiado' }));
+  };
 
   return (
     <>
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-4">
         <div>
-          <h1 className="text-4xl font-bold mb-2">Colaboración en Equipo</h1>
-          <p className="text-muted-foreground">Invita miembros y asigna tareas para trabajar en equipo</p>
+          <h1 className="text-3xl md:text-4xl font-bold mb-2">Colaboración en Equipo</h1>
+          <p className="text-muted-foreground">Invita a tu equipo con un enlace, define qué puede hacer cada persona y reparte tareas</p>
         </div>
 
         <div className="flex gap-3">
-          <Dialog open={isInviteDialogOpen} onOpenChange={setIsInviteDialogOpen}>
+          <Dialog open={isInviteDialogOpen} onOpenChange={(open) => { setIsInviteDialogOpen(open); if (!open) setLastInviteLink(null); }}>
             <DialogTrigger asChild>
               <Button>
                 <UserPlus className="mr-2 h-4 w-4" />
@@ -44,6 +51,18 @@ export const TeamHeader = ({ s }: { s: TeamCollaboration }) => {
               <DialogHeader>
                 <DialogTitle>Invitar Miembro al Equipo</DialogTitle>
               </DialogHeader>
+              {lastInviteLink ? (
+                <div className="space-y-4">
+                  <p className="text-sm text-muted-foreground">
+                    Invitación creada. Copia este enlace y envíaselo por WhatsApp o correo; la app todavía no envía correos por sí sola.
+                  </p>
+                  <div className="flex gap-2">
+                    <Input readOnly value={lastInviteLink} aria-label="Enlace de invitación" onFocus={(e) => e.target.select()} />
+                    <Button type="button" onClick={copyLink}><Copy className="mr-2 h-4 w-4" />Copiar</Button>
+                  </div>
+                  <Button type="button" variant="outline" className="w-full" onClick={() => setLastInviteLink(null)}>Invitar a otra persona</Button>
+                </div>
+              ) : (
               <form onSubmit={handleInviteMember} className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
@@ -55,29 +74,31 @@ export const TeamHeader = ({ s }: { s: TeamCollaboration }) => {
                     required
                     placeholder="email@ejemplo.com"
                   />
+                  <p className="text-xs text-muted-foreground">Solo quien inicie sesión con este correo podrá aceptar la invitación.</p>
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="role">Rol</Label>
                   <Select
                     value={inviteForm.role}
-                    onValueChange={(value: 'admin' | 'editor' | 'viewer') => setInviteForm({ ...inviteForm, role: value })}
+                    onValueChange={(value: TeamRole) => setInviteForm({ ...inviteForm, role: value })}
                   >
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="admin">Administrador (acceso total)</SelectItem>
-                      <SelectItem value="editor">Editor (crear y editar)</SelectItem>
-                      <SelectItem value="viewer">Visualizador (solo lectura)</SelectItem>
+                      {TEAM_ROLES.map((r) => (
+                        <SelectItem key={r.value} value={r.value}>{r.label} — {r.description}</SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>
 
                 <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? 'Enviando...' : 'Enviar Invitación'}
+                  {isLoading ? 'Creando...' : 'Crear invitación'}
                 </Button>
               </form>
+              )}
             </DialogContent>
           </Dialog>
 
@@ -122,9 +143,9 @@ export const TeamHeader = ({ s }: { s: TeamCollaboration }) => {
                       <SelectValue placeholder="Selecciona un miembro" />
                     </SelectTrigger>
                     <SelectContent>
-                      {teamMembers.filter(m => m.status === 'active').map((member) => (
-                        <SelectItem key={member.id} value={member.member_id || member.member_email}>
-                          {member.member_email} ({member.role})
+                      {teamMembers.filter(m => m.status === 'active' && m.member_id).map((member) => (
+                        <SelectItem key={member.id} value={member.member_id as string}>
+                          {member.member_email} ({roleLabel(member.role)})
                         </SelectItem>
                       ))}
                     </SelectContent>

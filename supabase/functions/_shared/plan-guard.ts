@@ -11,13 +11,19 @@ const corsHeaders = {
     'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
 };
 
-/** Plan a subscription row grants right now: an expired trial counts as free. */
+/** Days a paid plan keeps working after its end date, so a late renewal notice does not cut access. */
+export const PAID_GRACE_DAYS = 3;
+
+/** Plan a subscription row grants right now: an expired trial, or a paid plan past its grace days, counts as free. */
 export function effectivePlan(
   sub: { plan?: string | null; is_trial?: boolean | null; expires_at?: string | null } | null,
   now: Date = new Date(),
 ): Plan {
   if (!sub?.plan || !(sub.plan in PLAN_LEVEL)) return 'free';
-  if (sub.is_trial && sub.expires_at && new Date(sub.expires_at) < now) return 'free';
+  if (sub.plan !== 'free' && sub.expires_at) {
+    const graceMs = sub.is_trial ? 0 : PAID_GRACE_DAYS * 24 * 60 * 60 * 1000;
+    if (new Date(sub.expires_at).getTime() + graceMs < now.getTime()) return 'free';
+  }
   return sub.plan as Plan;
 }
 

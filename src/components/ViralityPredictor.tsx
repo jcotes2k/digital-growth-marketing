@@ -76,7 +76,7 @@ const ViralityPredictor = () => {
   const getPotentialBadge = (potential: string) => {
     switch (potential) {
       case 'viral': return <Badge className="bg-green-500">🔥 Viral</Badge>;
-      case 'alto': return <Badge className="bg-blue-500">📈 Alto</Badge>;
+      case 'alto': return <Badge className="bg-primary">📈 Alto</Badge>;
       case 'medio': return <Badge variant="secondary">📊 Medio</Badge>;
       default: return <Badge variant="outline">📉 Bajo</Badge>;
     }

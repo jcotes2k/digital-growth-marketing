@@ -22,6 +22,7 @@ export default {
         gold: {
           DEFAULT: "hsl(var(--gold))",
           foreground: "hsl(var(--gold-foreground))",
+          strong: "hsl(var(--gold-strong))",
         },
         ink: "hsl(var(--ink))",
         border: "hsl(var(--border))",

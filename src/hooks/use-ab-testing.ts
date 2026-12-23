@@ -109,7 +109,7 @@ export function useABTesting() {
     const styleGroups: Record<string, PerformanceMetric[]> = {};
 
     metrics.forEach(metric => {
-      const style = metric.content?.style || 'Unknown';
+      const style = metric.content?.style || 'Sin estilo';
       if (!styleGroups[style]) {
         styleGroups[style] = [];
       }
@@ -199,7 +199,7 @@ export function useABTesting() {
     }
   };
 
-  const COLORS = ['#8b5cf6', '#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
+  const COLORS = ['#C8500A', '#C9A227', '#2B2F36', '#F08A3C', '#8A8F98'];
 
   return {
     metrics,

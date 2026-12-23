@@ -248,10 +248,10 @@ export const useContentGenerator = () => {
   };
 
   const platforms = [
-    { id: 'instagram', name: 'Instagram', chars: '2200', color: 'bg-pink-500' },
-    { id: 'linkedin', name: 'LinkedIn', chars: '3000', color: 'bg-blue-600' },
+    { id: 'instagram', name: 'Instagram', chars: '2200', color: 'bg-gold-strong' },
+    { id: 'linkedin', name: 'LinkedIn', chars: '3000', color: 'bg-primary' },
     { id: 'twitter', name: 'Twitter/X', chars: '280', color: 'bg-black' },
-    { id: 'facebook', name: 'Facebook', chars: '500', color: 'bg-blue-500' },
+    { id: 'facebook', name: 'Facebook', chars: '500', color: 'bg-primary' },
     { id: 'tiktok', name: 'TikTok', chars: '2200', color: 'bg-slate-900' },
   ];
 

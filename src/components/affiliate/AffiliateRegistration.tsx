@@ -57,7 +57,7 @@ export function AffiliateRegistration() {
 
         <Card>
           <CardHeader className="text-center">
-            <TrendingUp className="h-12 w-12 mx-auto text-blue-500 mb-2" />
+            <TrendingUp className="h-12 w-12 mx-auto text-primary mb-2" />
             <CardTitle>Cobra tu Dinero</CardTitle>
           </CardHeader>
           <CardContent className="text-center text-muted-foreground">

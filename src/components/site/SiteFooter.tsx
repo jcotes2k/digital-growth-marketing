@@ -5,14 +5,16 @@ import { BrandLogo } from "./BrandLogo";
 
 const linkClass = "hover:text-foreground";
 
-export const SiteFooter = () => (
+export const SiteFooter = () => {
+  const { tr } = useI18n();
+  return (
   <footer className="theme-ink border-t">
     <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-muted-foreground sm:grid-cols-2 md:grid-cols-4">
       <div>
         <BrandLogo className="text-foreground" />
-        <p className="mt-2">Plataforma de marketing de contenido con IA, en español.</p>
+        <p className="mt-2">{tr("Plataforma de marketing de contenido con IA, en español.")}</p>
         <p className="mt-2">
-          Un producto de{" "}
+          {tr("Un producto de")}{" "}
           <a href={CONTACT.website} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
             {CONTACT.owner}
           </a>
@@ -20,25 +22,25 @@ export const SiteFooter = () => (
         </p>
       </div>
       <nav aria-label="Herramientas" className="flex flex-col gap-2">
-        <p className="font-semibold text-foreground">Herramientas</p>
+        <p className="font-semibold text-foreground">{tr("Herramientas")}</p>
         {TOOL_PAGES.map((tool) => (
           <Link key={tool.slug} to={`/herramientas/${tool.slug}`} className={linkClass}>
-            {tool.name}
+            {tr(tool.name)}
           </Link>
         ))}
       </nav>
       <nav aria-label="Recursos" className="flex flex-col gap-2">
-        <p className="font-semibold text-foreground">Recursos</p>
+        <p className="font-semibold text-foreground">{tr("Recursos")}</p>
         <Link to="/blog" className={linkClass}>Blog</Link>
-        <Link to="/herramientas" className={linkClass}>Todas las herramientas</Link>
-        <Link to="/register" className={linkClass}>Crear cuenta gratis</Link>
-        <Link to="/auth" className={linkClass}>Iniciar sesión</Link>
+        <Link to="/herramientas" className={linkClass}>{tr("Todas las herramientas")}</Link>
+        <Link to="/register" className={linkClass}>{tr("Crear cuenta gratis")}</Link>
+        <Link to="/auth" className={linkClass}>{tr("Iniciar sesión")}</Link>
       </nav>
       <nav aria-label="Empresa" className="flex flex-col gap-2">
-        <p className="font-semibold text-foreground">Empresa</p>
-        <Link to="/nosotros" className={linkClass}>Quiénes somos y contacto</Link>
-        <Link to="/privacidad" className={linkClass}>Política de privacidad</Link>
-        <Link to="/terminos" className={linkClass}>Términos de uso</Link>
+        <p className="font-semibold text-foreground">{tr("Empresa")}</p>
+        <Link to="/nosotros" className={linkClass}>{tr("Quiénes somos y contacto")}</Link>
+        <Link to="/privacidad" className={linkClass}>{tr("Política de privacidad")}</Link>
+        <Link to="/terminos" className={linkClass}>{tr("Términos de uso")}</Link>
         <a href={`mailto:${CONTACT.email}`} className={linkClass}>{CONTACT.email}</a>
       </nav>
     </div>
@@ -48,4 +50,5 @@ export const SiteFooter = () => (
       </p>
     </div>
   </footer>
-);
+  );
+};

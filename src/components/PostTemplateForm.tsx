@@ -150,10 +150,10 @@ export const PostTemplateForm = () => {
 
   const getPlatformBadgeColor = (platform: string) => {
     const colors: Record<string, string> = {
-      instagram: 'bg-pink-500',
-      facebook: 'bg-blue-500',
-      twitter: 'bg-sky-500',
-      linkedin: 'bg-blue-700',
+      instagram: 'bg-gold-strong',
+      facebook: 'bg-primary',
+      twitter: 'bg-primary',
+      linkedin: 'bg-primary',
       tiktok: 'bg-black',
       youtube: 'bg-red-600'
     };
@@ -164,8 +164,8 @@ export const PostTemplateForm = () => {
     const colors: Record<string, string> = {
       promotional: 'bg-orange-500',
       educational: 'bg-green-500',
-      engagement: 'bg-purple-500',
-      storytelling: 'bg-indigo-500',
+      engagement: 'bg-gold-strong',
+      storytelling: 'bg-primary',
       announcement: 'bg-yellow-500'
     };
     return colors[type] || 'bg-gray-500';

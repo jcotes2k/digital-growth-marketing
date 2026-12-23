@@ -117,7 +117,7 @@ export function useSEOAnalyzer() {
     switch (type) {
       case 'error': return <XCircle className="h-4 w-4 text-red-500" />;
       case 'warning': return <AlertTriangle className="h-4 w-4 text-yellow-500" />;
-      default: return <CheckCircle2 className="h-4 w-4 text-blue-500" />;
+      default: return <CheckCircle2 className="h-4 w-4 text-primary" />;
     }
   };
 

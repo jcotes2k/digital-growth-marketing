@@ -22,6 +22,20 @@
       "when": 1798045405361,
       "tag": "0002_lock_plan_and_affiliate_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798051702146,
+      "tag": "0003_plan_expiry_team_invites_real_metrics",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798051981229,
+      "tag": "0004_content_performance_daily_view",
+      "breakpoints": true
     }
   ]
 }

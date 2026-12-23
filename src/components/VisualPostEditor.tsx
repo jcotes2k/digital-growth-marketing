@@ -23,7 +23,7 @@ export const VisualPostEditor = () => {
   const ref = useRef<HTMLDivElement>(null);
   const [format, setFormat] = useState<keyof typeof FORMATS>("ig-post");
   const [text, setText] = useState("Tu mensaje aquí");
-  const [bgColor, setBgColor] = useState("#6366f1");
+  const [bgColor, setBgColor] = useState("#C8500A");
   const [textColor, setTextColor] = useState("#ffffff");
   const [fontSize, setFontSize] = useState([42]);
   const [bgImage, setBgImage] = useState<string>("");

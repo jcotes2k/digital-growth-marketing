@@ -171,23 +171,23 @@ export const ContentStrategyPreview = ({ data }: ContentStrategyPreviewProps) =>
             <CardContent>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <h4 className="font-semibold text-sm mb-1 text-blue-600">SIGNIFICADO:</h4>
+                  <h4 className="font-semibold text-sm mb-1 text-primary">SIGNIFICADO:</h4>
                   <p className="text-xs">{data.contentTone.significado}</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-sm mb-1 text-blue-600">TERRITORIO:</h4>
+                  <h4 className="font-semibold text-sm mb-1 text-primary">TERRITORIO:</h4>
                   <p className="text-xs">{data.contentTone.territorio}</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-sm mb-1 text-blue-600">PERCEPCIÓN:</h4>
+                  <h4 className="font-semibold text-sm mb-1 text-primary">PERCEPCIÓN:</h4>
                   <p className="text-xs">{data.contentTone.percepcion}</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-sm mb-1 text-blue-600">PERSONALIDAD:</h4>
+                  <h4 className="font-semibold text-sm mb-1 text-primary">PERSONALIDAD:</h4>
                   <p className="text-xs">{data.contentTone.personalidad}</p>
                 </div>
                 <div className="col-span-2">
-                  <h4 className="font-semibold text-sm mb-1 text-blue-600">VALORES y ATRIBUTOS:</h4>
+                  <h4 className="font-semibold text-sm mb-1 text-primary">VALORES y ATRIBUTOS:</h4>
                   <p className="text-xs">{data.contentTone.valoresAtributos}</p>
                 </div>
               </div>

@@ -19,9 +19,9 @@ interface PhaseCardProps {
 const getPlanBadge = (plan: SubscriptionPlan) => {
   switch (plan) {
     case 'pro':
-      return <Badge className="bg-blue-500 text-white text-xs shrink-0"><Zap className="h-3 w-3 mr-1" />PRO</Badge>;
+      return <Badge className="bg-primary text-white text-xs shrink-0"><Zap className="h-3 w-3 mr-1" />PRO</Badge>;
     case 'premium':
-      return <Badge className="bg-purple-500 text-white text-xs shrink-0"><Crown className="h-3 w-3 mr-1" />PREMIUM</Badge>;
+      return <Badge className="bg-gold-strong text-white text-xs shrink-0"><Crown className="h-3 w-3 mr-1" />PREMIUM</Badge>;
     case 'gold':
       return <Badge className="bg-gradient-to-r from-amber-500 to-yellow-500 text-white text-xs shrink-0"><Star className="h-3 w-3 mr-1" />GOLD</Badge>;
     default:
@@ -31,6 +31,7 @@ const getPlanBadge = (plan: SubscriptionPlan) => {
 
 
 export const PhaseCard = ({ phaseId, title, description, isUnlocked, isCompleted, onClick, className = "", requiredPlan, hasRequiredPlan, isIncludedInPlan }: PhaseCardProps) => {
+  const { tr } = useI18n();
   const showPlanBadge = requiredPlan && requiredPlan !== 'free';
   const isLockedByPlan = !hasRequiredPlan && requiredPlan && requiredPlan !== 'free';
   const isLockedByProgress = hasRequiredPlan && !isUnlocked && !isCompleted;
@@ -66,14 +67,14 @@ export const PhaseCard = ({ phaseId, title, description, isUnlocked, isCompleted
             ) : (
               <Lock className="h-5 w-5 text-muted-foreground flex-shrink-0" />
             )}
-            <span className="line-clamp-1">{title}</span>
+            <span className="line-clamp-1">{tr(title)}</span>
           </CardTitle>
           <div className="flex gap-1 flex-wrap justify-end">
             {isCompleted && (
               <Badge className="bg-green-500 text-xs shrink-0">✓</Badge>
             )}
             {isLockedByProgress && (
-              <Badge variant="outline" className="text-xs shrink-0 border-primary text-primary">Próximamente</Badge>
+              <Badge variant="outline" className="text-xs shrink-0 border-primary text-primary">{tr("Próximamente")}</Badge>
             )}
             {isLockedByPlan && (
               <Badge variant="destructive" className="text-xs shrink-0">Upgrade</Badge>
@@ -83,8 +84,8 @@ export const PhaseCard = ({ phaseId, title, description, isUnlocked, isCompleted
         </div>
         <CardDescription className="text-sm line-clamp-2">
           {isLockedByProgress 
-            ? "Completa las fases anteriores para desbloquear"
-            : description
+            ? tr("Completa las fases anteriores para desbloquear")
+            : tr(description)
           }
         </CardDescription>
       </CardHeader>

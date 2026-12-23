@@ -177,7 +177,7 @@ export default function PostSchedulerForm() {
     switch (status) {
       case 'published': return 'bg-green-500';
       case 'cancelled': return 'bg-red-500';
-      default: return 'bg-blue-500';
+      default: return 'bg-primary';
     }
   };
 
@@ -310,7 +310,7 @@ export default function PostSchedulerForm() {
             eventPropGetter={(event: { status?: string }) => ({
               style: {
                 backgroundColor: event.status === 'published' ? '#22c55e' : 
-                               event.status === 'cancelled' ? '#ef4444' : '#3b82f6',
+                               event.status === 'cancelled' ? '#ef4444' : '#C8500A',
               }
             })}
           />

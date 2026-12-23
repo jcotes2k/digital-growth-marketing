@@ -3,6 +3,7 @@ export interface TeamMember {
   workspace_owner: string;
   member_email: string;
   member_id?: string;
+  invite_token: string;
   role: 'admin' | 'editor' | 'viewer';
   status: 'pending' | 'active' | 'inactive';
   invited_at: string;

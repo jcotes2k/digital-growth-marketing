@@ -64,7 +64,7 @@ export const VariantGrid = ({ g }: { g: ContentGenerator }) => {
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <div className="text-center p-2 bg-muted rounded">
-                            <TrendingUp className="h-4 w-4 mx-auto mb-1 text-blue-600" />
+                            <TrendingUp className="h-4 w-4 mx-auto mb-1 text-primary" />
                             <div className={`text-xs font-semibold ${getScoreColor(score.seo)}`}>
                               {score.seo}
                             </div>
@@ -98,7 +98,7 @@ export const VariantGrid = ({ g }: { g: ContentGenerator }) => {
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <div className="text-center p-2 bg-muted rounded">
-                            <Zap className="h-4 w-4 mx-auto mb-1 text-purple-600" />
+                            <Zap className="h-4 w-4 mx-auto mb-1 text-gold-strong" />
                             <div className={`text-xs font-semibold ${getScoreColor(score.engagement)}`}>
                               {score.engagement}
                             </div>

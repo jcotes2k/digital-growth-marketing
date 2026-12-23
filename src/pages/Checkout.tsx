@@ -14,7 +14,7 @@ const PLANS = [
     name: 'Pro',
     price: 39,
     icon: Zap,
-    color: 'bg-blue-500',
+    color: 'bg-primary',
     features: [
       'Herramientas de Contenido',
       'Generador de contenido IA',
@@ -28,7 +28,7 @@ const PLANS = [
     name: 'Premium',
     price: 69,
     icon: Crown,
-    color: 'bg-purple-500',
+    color: 'bg-gold-strong',
     popular: true,
     features: [
       'Todo lo del Plan Pro',

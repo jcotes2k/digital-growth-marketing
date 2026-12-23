@@ -42,22 +42,22 @@ const AgencyDashboard = ({ isUnlocked, isAnnualPlan = false, businessContext, on
 
   const colorMap: Record<string, { bg: string; text: string }> = {
     amber: { bg: 'bg-amber-500/10', text: 'text-amber-500' },
-    blue: { bg: 'bg-blue-500/10', text: 'text-blue-500' },
-    purple: { bg: 'bg-purple-500/10', text: 'text-purple-500' },
-    pink: { bg: 'bg-pink-500/10', text: 'text-pink-500' },
+    blue: { bg: 'bg-primary/10', text: 'text-primary' },
+    purple: { bg: 'bg-gold/10', text: 'text-gold-strong' },
+    pink: { bg: 'bg-gold/10', text: 'text-gold-strong' },
     green: { bg: 'bg-green-500/10', text: 'text-green-500' },
     orange: { bg: 'bg-orange-500/10', text: 'text-orange-500' },
     emerald: { bg: 'bg-emerald-500/10', text: 'text-emerald-500' },
-    cyan: { bg: 'bg-cyan-500/10', text: 'text-cyan-500' },
+    cyan: { bg: 'bg-primary/10', text: 'text-primary' },
     yellow: { bg: 'bg-yellow-500/10', text: 'text-yellow-500' },
-    violet: { bg: 'bg-violet-500/10', text: 'text-violet-500' },
-    indigo: { bg: 'bg-indigo-500/10', text: 'text-indigo-500' },
-    teal: { bg: 'bg-teal-500/10', text: 'text-teal-500' },
-    rose: { bg: 'bg-rose-500/10', text: 'text-rose-500' },
-    fuchsia: { bg: 'bg-fuchsia-500/10', text: 'text-fuchsia-500' },
+    violet: { bg: 'bg-gold/10', text: 'text-gold-strong' },
+    indigo: { bg: 'bg-primary/10', text: 'text-primary' },
+    teal: { bg: 'bg-gold/10', text: 'text-gold-strong' },
+    rose: { bg: 'bg-gold/10', text: 'text-gold-strong' },
+    fuchsia: { bg: 'bg-gold/10', text: 'text-gold-strong' },
     red: { bg: 'bg-red-500/10', text: 'text-red-500' },
     slate: { bg: 'bg-slate-500/10', text: 'text-slate-500' },
-    sky: { bg: 'bg-sky-500/10', text: 'text-sky-500' },
+    sky: { bg: 'bg-primary/10', text: 'text-primary' },
   };
 
   const getTeamAgents = (team: AgentTeam) => {

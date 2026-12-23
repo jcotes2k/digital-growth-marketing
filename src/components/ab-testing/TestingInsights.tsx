@@ -29,11 +29,11 @@ export const TestingInsights = ({ s }: { s: ABTesting }) => {
             </div>
 
             {comparisons.length > 1 && (
-              <div className="bg-blue-50 dark:bg-blue-950 p-4 rounded-lg">
-                <p className="font-medium text-blue-900 dark:text-blue-100">
+              <div className="bg-primary/10 dark:bg-ink p-4 rounded-lg">
+                <p className="font-medium text-foreground dark:text-primary-foreground">
                   💡 Oportunidad de mejora
                 </p>
-                <p className="text-sm text-blue-700 dark:text-blue-300 mt-1">
+                <p className="text-sm text-primary dark:text-primary mt-1">
                   Considera usar más contenido del tipo "{comparisons[0].style}" ya que genera
                   {' '}{((comparisons[0].avgEngagement / comparisons[comparisons.length - 1].avgEngagement - 1) * 100).toFixed(0)}%
                   más engagement que "{comparisons[comparisons.length - 1].style}".

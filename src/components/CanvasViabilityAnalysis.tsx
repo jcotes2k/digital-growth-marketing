@@ -72,8 +72,8 @@ export const CanvasViabilityAnalysis: React.FC<CanvasViabilityAnalysisProps> = (
   const getImpactBadge = (impact: string) => {
     const colors = {
       low: 'bg-gray-100 text-gray-800',
-      medium: 'bg-blue-100 text-blue-800',
-      high: 'bg-purple-100 text-purple-800'
+      medium: 'bg-primary/10 text-foreground',
+      high: 'bg-gold/10 text-foreground'
     };
     return colors[impact as keyof typeof colors] || colors.medium;
   };
@@ -204,7 +204,7 @@ export const CanvasViabilityAnalysis: React.FC<CanvasViabilityAnalysisProps> = (
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-purple-600" />
+              <TrendingUp className="w-5 h-5 text-gold-strong" />
               <CardTitle className="text-lg">Oportunidades</CardTitle>
             </div>
           </CardHeader>

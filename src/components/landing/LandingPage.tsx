@@ -15,7 +15,9 @@ const HIGHLIGHTS = [
   "Todo en español",
 ];
 
-const LandingPage = () => (
+const LandingPage = () => {
+  const { tr } = useI18n();
+  return (
   <div className="min-h-screen bg-background text-foreground">
     <SiteHeader />
 
@@ -31,30 +33,29 @@ const LandingPage = () => (
         <div className="bg-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
           <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-primary">
-            Plataforma de Marketing de Contenido
+            {tr("Plataforma de Marketing de Contenido")}
           </p>
           <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">
-            De la idea de negocio al contenido publicado, <span className="text-gradient-brand">con IA.</span>
+            {tr("De la idea de negocio al contenido publicado,")} <span className="text-gradient-brand">{tr("con IA.")}</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            AI Content Lab te guía para definir tu modelo de negocio y tu cliente ideal, crear tu
-            estrategia y generar publicaciones, imágenes, guiones y artículos para tus redes sociales.
+            {tr("AI Content Lab te guía para definir tu modelo de negocio y tu cliente ideal, crear tu estrategia y generar publicaciones, imágenes, guiones y artículos para tus redes sociales.")}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
               <Link to="/register">
-                Empezar gratis <ArrowRight className="ml-2 h-4 w-4" />
+                {tr("Empezar gratis")} <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href="#planes">Ver herramientas y planes</a>
+              <a href="#planes">{tr("Ver herramientas y planes")}</a>
             </Button>
           </div>
           <ul className="mt-8 flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:gap-6">
             {HIGHLIGHTS.map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <Check className="h-4 w-4 text-primary" aria-hidden="true" />
-                {item}
+                {tr(item)}
               </li>
             ))}
           </ul>
@@ -70,13 +71,13 @@ const LandingPage = () => (
       <section className="theme-ink bg-hero-glow border-t">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-14 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="text-2xl font-bold md:text-3xl">Empieza hoy por tu Business Canvas.</h2>
+            <h2 className="text-2xl font-bold md:text-3xl">{tr("Empieza hoy por tu Business Canvas.")}</h2>
             <p className="mt-2 text-muted-foreground">
-              Las 6 primeras etapas son gratis y son la base de todo tu contenido.
+              {tr("Las 6 primeras etapas son gratis y son la base de todo tu contenido.")}
             </p>
           </div>
           <Button asChild size="lg">
-            <Link to="/register">Crear cuenta gratis</Link>
+            <Link to="/register">{tr("Crear cuenta gratis")}</Link>
           </Button>
         </div>
       </section>
@@ -84,6 +85,7 @@ const LandingPage = () => (
 
     <SiteFooter />
   </div>
-);
+  );
+};
 
 export default LandingPage;

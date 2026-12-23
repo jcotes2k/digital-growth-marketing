@@ -17,8 +17,8 @@ export const AdminOverview = ({ stats }: AdminOverviewProps) => {
       title: "Total Usuarios",
       value: stats.totalUsers,
       icon: Users,
-      color: "text-blue-500",
-      bgColor: "bg-blue-500/10",
+      color: "text-primary",
+      bgColor: "bg-primary/10",
     },
     {
       title: "Plan Gold",
@@ -31,15 +31,15 @@ export const AdminOverview = ({ stats }: AdminOverviewProps) => {
       title: "Plan Premium",
       value: stats.usersByPlan.premium || 0,
       icon: Crown,
-      color: "text-purple-500",
-      bgColor: "bg-purple-500/10",
+      color: "text-gold-strong",
+      bgColor: "bg-gold/10",
     },
     {
       title: "Plan Pro",
       value: stats.usersByPlan.pro || 0,
       icon: Zap,
-      color: "text-blue-500",
-      bgColor: "bg-blue-500/10",
+      color: "text-primary",
+      bgColor: "bg-primary/10",
     },
     {
       title: "Plan Free",
@@ -116,8 +116,8 @@ export const AdminOverview = ({ stats }: AdminOverviewProps) => {
                   : 0;
                 const colors: Record<string, string> = {
                   gold: "bg-amber-500",
-                  premium: "bg-purple-500",
-                  pro: "bg-blue-500",
+                  premium: "bg-gold-strong",
+                  pro: "bg-primary",
                   free: "bg-gray-400",
                 };
                 return (

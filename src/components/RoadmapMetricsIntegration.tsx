@@ -169,7 +169,7 @@ export const RoadmapMetricsIntegration: React.FC = () => {
             </Card>
             <Card>
               <CardContent className="pt-4 text-center">
-                <Eye className="h-8 w-8 text-blue-500 mx-auto mb-2" />
+                <Eye className="h-8 w-8 text-primary mx-auto mb-2" />
                 <p className="text-2xl font-bold">
                   {performances.reduce((sum, p) => sum + (p.views || 0), 0).toLocaleString()}
                 </p>

@@ -19,7 +19,7 @@ import { RoadmapFeature, FeaturePriority, FeatureStatus, FeatureEffort } from '@
 const priorityColumns: { id: FeaturePriority; label: string; color: string }[] = [
   { id: 'must_have', label: 'Debe Tener', color: 'border-red-500 bg-red-50 dark:bg-red-950/30' },
   { id: 'should_have', label: 'Debería Tener', color: 'border-orange-500 bg-orange-50 dark:bg-orange-950/30' },
-  { id: 'could_have', label: 'Podría Tener', color: 'border-blue-500 bg-blue-50 dark:bg-blue-950/30' },
+  { id: 'could_have', label: 'Podría Tener', color: 'border-primary bg-primary/10 dark:bg-primary/30' },
   { id: 'wont_have', label: 'No Tendrá', color: 'border-gray-500 bg-gray-50 dark:bg-gray-950/30' },
 ];
 

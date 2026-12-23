@@ -113,8 +113,8 @@ export const IntelligentContentStrategyPreview = ({ data }: IntelligentContentSt
 
             {/* KPIs */}
             <Card>
-              <CardHeader className="bg-blue-50">
-                <CardTitle className="flex items-center gap-2 text-blue-800">
+              <CardHeader className="bg-primary/10">
+                <CardTitle className="flex items-center gap-2 text-foreground">
                   <span className="text-2xl">📊</span>
                   2. KPI's
                 </CardTitle>
@@ -169,8 +169,8 @@ export const IntelligentContentStrategyPreview = ({ data }: IntelligentContentSt
 
             {/* Canales */}
             <Card>
-              <CardHeader className="bg-purple-50">
-                <CardTitle className="flex items-center gap-2 text-purple-800">
+              <CardHeader className="bg-gold/10">
+                <CardTitle className="flex items-center gap-2 text-foreground">
                   <span className="text-2xl">📱</span>
                   4. Canales
                 </CardTitle>
@@ -253,8 +253,8 @@ export const IntelligentContentStrategyPreview = ({ data }: IntelligentContentSt
 
             {/* Tono de Comunicación */}
             <Card>
-              <CardHeader className="bg-pink-50">
-                <CardTitle className="flex items-center gap-2 text-pink-800">
+              <CardHeader className="bg-gold/10">
+                <CardTitle className="flex items-center gap-2 text-foreground">
                   <span className="text-2xl">🎤</span>
                   6B. Tono de Comunicación
                 </CardTitle>
@@ -281,8 +281,8 @@ export const IntelligentContentStrategyPreview = ({ data }: IntelligentContentSt
 
             {/* Formatos */}
             <Card>
-              <CardHeader className="bg-indigo-50">
-                <CardTitle className="flex items-center gap-2 text-indigo-800">
+              <CardHeader className="bg-primary/10">
+                <CardTitle className="flex items-center gap-2 text-foreground">
                   <span className="text-2xl">🎬</span>
                   7. Formatos
                 </CardTitle>

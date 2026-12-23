@@ -1,10 +1,11 @@
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Users, ListTodo } from 'lucide-react';
+import { Users, ListTodo, Share2 } from 'lucide-react';
 import { useTeamCollaboration } from '@/hooks/use-team-collaboration';
 import { AssignedTasksTab } from '@/components/team-collaboration/AssignedTasksTab';
 import { MyTasksTab } from '@/components/team-collaboration/MyTasksTab';
 import { TeamHeader } from '@/components/team-collaboration/TeamHeader';
 import { TeamTab } from '@/components/team-collaboration/TeamTab';
+import { SharedTab } from '@/components/team-collaboration/SharedTab';
 
 export default function TeamCollaborationForm() {
   const s = useTeamCollaboration();
@@ -12,6 +13,7 @@ export default function TeamCollaborationForm() {
     teamMembers,
     myTasks,
     assignedTasks,
+    memberships,
   } = s;
 
   return (
@@ -20,7 +22,7 @@ export default function TeamCollaborationForm() {
         <TeamHeader s={s} />
 
         <Tabs defaultValue="team" className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid h-auto w-full grid-cols-2 md:grid-cols-4">
             <TabsTrigger value="team">
               <Users className="mr-2 h-4 w-4" />
               Equipo ({teamMembers.length})
@@ -32,6 +34,10 @@ export default function TeamCollaborationForm() {
             <TabsTrigger value="assigned">
               Tareas Asignadas ({assignedTasks.length})
             </TabsTrigger>
+            <TabsTrigger value="shared">
+              <Share2 className="mr-2 h-4 w-4" />
+              Compartido conmigo ({memberships.length})
+            </TabsTrigger>
           </TabsList>
 
           <TeamTab s={s} />
@@ -39,6 +45,8 @@ export default function TeamCollaborationForm() {
           <MyTasksTab s={s} />
 
           <AssignedTasksTab s={s} />
+
+          <SharedTab s={s} />
         </Tabs>
       </div>
     </div>
