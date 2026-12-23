@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import { HowItWorks, UseCases } from "./LandingSections";
 import { PricingSection } from "./PricingSection";
 import { FaqSection } from "./FaqSection";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { ToolsTeaser } from "@/components/site/ToolsTeaser";
 
 const HIGHLIGHTS = [
   "Empieza gratis, sin tarjeta",
@@ -13,26 +16,7 @@ const HIGHLIGHTS = [
 
 const LandingPage = () => (
   <div className="min-h-screen bg-background text-foreground">
-    <header className="fixed top-0 left-0 right-0 z-40 border-b bg-background/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
-        <Link to="/" className="text-lg font-bold tracking-tight">
-          AI Content Lab
-        </Link>
-        <nav aria-label="Secciones" className="hidden items-center gap-6 text-sm text-muted-foreground md:flex">
-          <a href="#como-funciona" className="hover:text-foreground">Cómo funciona</a>
-          <a href="#planes" className="hover:text-foreground">Herramientas y planes</a>
-          <a href="#preguntas" className="hover:text-foreground">Preguntas</a>
-        </nav>
-        <div className="flex items-center gap-2">
-          <Button asChild variant="ghost" size="sm">
-            <Link to="/auth">Iniciar sesión</Link>
-          </Button>
-          <Button asChild size="sm">
-            <Link to="/register">Crear cuenta</Link>
-          </Button>
-        </div>
-      </div>
-    </header>
+    <SiteHeader />
 
     <main className="pt-16">
       <section className="border-b bg-gradient-to-b from-primary/10 to-background">
@@ -69,6 +53,7 @@ const LandingPage = () => (
       </section>
 
       <HowItWorks />
+      <ToolsTeaser />
       <PricingSection />
       <UseCases />
       <FaqSection />
@@ -88,15 +73,7 @@ const LandingPage = () => (
       </section>
     </main>
 
-    <footer className="border-t">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <p>© {new Date().getFullYear()} AI Content Lab</p>
-        <div className="flex gap-4">
-          <Link to="/auth" className="hover:text-foreground">Iniciar sesión</Link>
-          <Link to="/register" className="hover:text-foreground">Crear cuenta</Link>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter />
   </div>
 );
 

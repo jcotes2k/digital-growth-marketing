@@ -2,6 +2,10 @@
 
 > Plataforma de marketing de contenido con inteligencia artificial, en español. Ayuda a empresas y emprendedores a definir su modelo de negocio y su cliente ideal, crear una estrategia de contenido y generar publicaciones para redes sociales.
 
+## Quién está detrás
+
+AI Content Lab es un producto de Jaime Cotes, Agile Digital Coach (https://jaimecotes.com), con sede en Colombia y atención remota a toda Latinoamérica. Contacto: digitalcoach@jaimecotes.com · WhatsApp +57 310 660 4278.
+
 ## Qué incluye
 
 - Cerebro del Negocio (plan Gratis): Business Canvas, Buyer Persona, Product Roadmap, Estrategia de Contenido, Estrategia Inteligente y Analytics & Insights.
@@ -24,3 +28,38 @@
 
 - [Inicio](https://aicontentlab.jaimecotes.com/): presentación de la plataforma, cómo funciona, herramientas por plan, precios y preguntas frecuentes.
 - [Crear cuenta](https://aicontentlab.jaimecotes.com/register): registro gratuito.
+- [Quiénes somos y contacto](https://aicontentlab.jaimecotes.com/nosotros): quién está detrás y cómo contactar.
+- [Política de privacidad](https://aicontentlab.jaimecotes.com/privacidad)
+- [Términos de uso](https://aicontentlab.jaimecotes.com/terminos)
+
+## Herramientas
+
+- [Business Canvas](https://aicontentlab.jaimecotes.com/herramientas/business-canvas)
+- [Buyer Persona](https://aicontentlab.jaimecotes.com/herramientas/buyer-persona)
+- [Generador de contenido](https://aicontentlab.jaimecotes.com/herramientas/generador-de-contenido)
+- [Calendario editorial](https://aicontentlab.jaimecotes.com/herramientas/calendario-editorial)
+- [Agencia de Marketing IA](https://aicontentlab.jaimecotes.com/herramientas/agencia-ia)
+
+## Blog
+
+- [Todos los artículos](https://aicontentlab.jaimecotes.com/blog)
+- [Tendencias de marketing de contenidos para 2027](https://aicontentlab.jaimecotes.com/blog/tendencias-marketing-de-contenidos-2027)
+- [AEO: qué es y cómo aparecer en las respuestas de la IA](https://aicontentlab.jaimecotes.com/blog/aeo-answer-engine-optimization)
+- [GEO: cómo optimizar tu contenido para buscadores con IA](https://aicontentlab.jaimecotes.com/blog/geo-optimizacion-para-motores-generativos)
+- [Agentes de IA para marketing: qué son y cómo usarlos](https://aicontentlab.jaimecotes.com/blog/agentes-de-ia-para-marketing)
+- [Prompts para marketing: cómo pedirle contenido a la IA](https://aicontentlab.jaimecotes.com/blog/prompts-para-marketing)
+- [Buyer persona: qué es y cómo crearlo paso a paso](https://aicontentlab.jaimecotes.com/blog/buyer-persona-que-es-y-como-crearlo)
+- [Business Model Canvas: cómo llenarlo bloque por bloque](https://aicontentlab.jaimecotes.com/blog/business-model-canvas-como-llenarlo)
+- [Marketing de contenidos: guía para empezar desde cero](https://aicontentlab.jaimecotes.com/blog/marketing-de-contenidos-guia-para-empezar)
+- [Pilares de contenido: qué son y cómo definir los tuyos](https://aicontentlab.jaimecotes.com/blog/pilares-de-contenido)
+- [Embudo de contenidos: qué publicar en cada etapa](https://aicontentlab.jaimecotes.com/blog/embudo-de-contenidos)
+- [Calendario de contenidos: cómo crearlo paso a paso](https://aicontentlab.jaimecotes.com/blog/calendario-de-contenidos-paso-a-paso)
+- [Contenido evergreen: qué es y cómo reciclarlo](https://aicontentlab.jaimecotes.com/blog/contenido-evergreen)
+- [Atomización de contenido: de una idea a muchas piezas](https://aicontentlab.jaimecotes.com/blog/atomizacion-de-contenido)
+- [Cómo crear contenido para redes sociales con método](https://aicontentlab.jaimecotes.com/blog/como-crear-contenido-para-redes-sociales)
+- [30 ideas de contenido para Instagram para cualquier negocio](https://aicontentlab.jaimecotes.com/blog/ideas-de-contenido-para-instagram)
+- [Hashtags para Instagram: cómo elegirlos bien](https://aicontentlab.jaimecotes.com/blog/hashtags-para-instagram)
+- [Guion para Reels y videos cortos: estructura y ejemplos](https://aicontentlab.jaimecotes.com/blog/guion-para-reels-y-videos-cortos)
+- [Storytelling para marcas: cómo contar tu historia](https://aicontentlab.jaimecotes.com/blog/storytelling-para-marcas)
+- [Marca personal: cómo construirla con contenido](https://aicontentlab.jaimecotes.com/blog/marca-personal-con-contenido)
+- [Análisis de la competencia: cómo estudiar su contenido](https://aicontentlab.jaimecotes.com/blog/analisis-de-la-competencia-en-contenido)

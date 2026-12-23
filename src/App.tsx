@@ -14,6 +14,12 @@ const PaymentResponse = lazy(() => import("./pages/PaymentResponse"));
 const Affiliate = lazy(() => import("./pages/Affiliate"));
 const Admin = lazy(() => import("./pages/Admin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const Tools = lazy(() => import("./pages/Tools"));
+const ToolPage = lazy(() => import("./pages/ToolPage"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const About = lazy(() => import("./pages/About"));
+const LegalPage = lazy(() => import("./pages/LegalPage"));
 
 const queryClient = new QueryClient();
 
@@ -33,6 +39,13 @@ const App = () => (
           <Route path="/payment/response" element={<PaymentResponse />} />
           <Route path="/affiliate" element={<Affiliate />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/herramientas" element={<Tools />} />
+          <Route path="/herramientas/:slug" element={<ToolPage />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/nosotros" element={<About />} />
+          <Route path="/privacidad" element={<LegalPage doc="privacidad" />} />
+          <Route path="/terminos" element={<LegalPage doc="terminos" />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

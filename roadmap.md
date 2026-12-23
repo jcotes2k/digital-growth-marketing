@@ -9,3 +9,7 @@
 - [ ] Pago y suscripción de prueba reales con ePayco para confirmar activación, renovación y comisión (requiere al usuario)
 - [ ] Probar con una cuenta gratuita real que una herramienta de pago se rechaza (no se pudo crear un usuario de prueba)
 - [ ] Integraciones externas: publicación en redes, métricas reales, voz con audio real
+
+## Sitio público (23 dic 2026)
+- Hecho: páginas por herramienta (`/herramientas`), blog con 20 artículos (`/blog`), quiénes somos y contacto, privacidad, términos, imagen para compartir.
+- Pendiente del usuario: revisar los textos de privacidad y términos (borrador), volver a publicar, conectar Search Console.
