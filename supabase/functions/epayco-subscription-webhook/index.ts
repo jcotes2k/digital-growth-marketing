@@ -1,6 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { processAffiliateCommission } from '../_shared/affiliate.ts';
-import { readWebhookBody, verifyEpaycoPayment } from '../_shared/epayco-verify.ts';
+import { paymentCoversPlan, readWebhookBody, verifyEpaycoPayment } from '../_shared/epayco-verify.ts';
 import { PLAN_PRICES } from '../_shared/plans.ts';
 
 const corsHeaders = {
@@ -43,9 +43,8 @@ Deno.serve(async (req) => {
     if (existing) return json({ success: true, duplicate: true });
 
     const planPrice = PLAN_PRICES[subscription.plan];
-    const testAllowed = !payment.isTest || Deno.env.get('EPAYCO_TEST_MODE') === 'true';
-    const amountOk = payment.currency !== 'USD' || !planPrice || payment.amount >= planPrice;
-    const isApproved = payment.code === '1' && testAllowed && amountOk;
+    // Same rule as the one-time checkout: real, approved, in USD and at least the plan price.
+    const isApproved = paymentCoversPlan(payment, subscription.plan);
     const isFailed = payment.code === '2' || payment.code === '4' || (payment.code === '1' && !isApproved);
     if (!isApproved && !isFailed) return json({ success: true, status: 'pending' });
 

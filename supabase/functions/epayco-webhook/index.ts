@@ -34,14 +34,6 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
-    // A payment that was already applied is never applied twice.
-    const { data: existing } = await supabase
-      .from('payment_transactions')
-      .select('status')
-      .eq('epayco_ref', payment.ref)
-      .maybeSingle();
-    if (existing?.status === 'approved') return json({ success: true, status: 'approved', duplicate: true });
-
     let status = 'pending';
     if (payment.code === '1') status = paymentCoversPlan(payment, plan) ? 'approved' : 'rejected';
     else if (payment.code === '2' || payment.code === '4') status = 'rejected';
@@ -50,30 +42,55 @@ Deno.serve(async (req) => {
       console.warn('ePayco payment does not cover the plan price', payment.ref, plan);
     }
 
-    const { error: transactionError } = await supabase.from('payment_transactions').upsert(
-      {
-        user_id: userId,
-        epayco_ref: payment.ref,
-        plan,
-        amount: payment.amount,
-        currency: payment.currency || 'USD',
-        status,
-        response_data: {
-          transaction_id: payment.transactionId,
-          code: payment.code,
-          reason: payment.reason,
-          test: payment.isTest,
-        },
-        updated_at: new Date().toISOString(),
+    const row = {
+      user_id: userId,
+      epayco_ref: payment.ref,
+      plan,
+      amount: payment.amount,
+      currency: payment.currency || 'USD',
+      response_data: {
+        transaction_id: payment.transactionId,
+        code: payment.code,
+        reason: payment.reason,
+        test: payment.isTest,
       },
-      { onConflict: 'epayco_ref' },
-    );
-    if (transactionError) {
-      console.error('Error saving transaction:', transactionError.message);
+    };
+
+    // Record the payment once; a repeated or concurrent notification hits the unique reference.
+    const { error: insertError } = await supabase
+      .from('payment_transactions')
+      .insert({ ...row, status: status === 'approved' ? 'pending' : status });
+    if (insertError && insertError.code !== '23505') {
+      console.error('Error saving transaction:', insertError.message);
       return json({ error: 'Could not record payment' }, 500);
     }
 
-    if (status === 'approved') {
+    if (status !== 'approved') {
+      if (insertError) {
+        // Already recorded: refresh its state unless it was already applied.
+        await supabase
+          .from('payment_transactions')
+          .update({ status, updated_at: new Date().toISOString() })
+          .eq('epayco_ref', payment.ref)
+          .neq('status', 'approved');
+      }
+      return json({ success: true, status });
+    }
+
+    // Only the request that flips the row to approved applies the payment.
+    const { data: claimed, error: claimError } = await supabase
+      .from('payment_transactions')
+      .update({ ...row, status: 'approved', updated_at: new Date().toISOString() })
+      .eq('epayco_ref', payment.ref)
+      .neq('status', 'approved')
+      .select('id');
+    if (claimError) {
+      console.error('Error approving transaction:', claimError.message);
+      return json({ error: 'Could not record payment' }, 500);
+    }
+    if (!claimed?.length) return json({ success: true, status: 'approved', duplicate: true });
+
+    {
       const now = new Date();
       const expiresAt = new Date(now);
       expiresAt.setMonth(expiresAt.getMonth() + 1);
