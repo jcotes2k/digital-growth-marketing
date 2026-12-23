@@ -18,14 +18,29 @@ export const PricingSection = () => (
           <article
             key={plan.id}
             className={cn(
-              "flex flex-col rounded-lg border bg-card p-6",
-              plan.featured && "border-2 border-primary shadow-lg",
+              "flex flex-col overflow-hidden rounded-lg border bg-card",
+              plan.featured && "border-2 border-primary shadow-glow",
+              plan.id === "gold" && "border-2 border-gold",
             )}
           >
-            <div className="flex items-center justify-between">
-              <plan.icon className="h-6 w-6 text-primary" aria-hidden="true" />
-              {plan.featured && <Badge>Más completo</Badge>}
+            <div className="relative">
+              <img
+                src={plan.image}
+                alt=""
+                width={960}
+                height={540}
+                loading="lazy"
+                className="aspect-video w-full object-cover"
+              />
+              {plan.featured && <Badge className="absolute right-3 top-3">Más completo</Badge>}
+              {plan.id === "gold" && (
+                <Badge className="absolute right-3 top-3 border-transparent bg-gold text-gold-foreground hover:bg-gold">
+                  Exclusivo
+                </Badge>
+              )}
             </div>
+            <div className="flex flex-1 flex-col p-6">
+            <plan.icon className={cn("h-6 w-6", plan.id === "gold" ? "text-gold" : "text-primary")} aria-hidden="true" />
             <h3 className="mt-4 text-xl font-bold">Plan {plan.name}</h3>
             <p className="text-sm font-medium text-muted-foreground">{plan.section}</p>
             <p className="mt-4">
@@ -44,6 +59,7 @@ export const PricingSection = () => (
             <Button asChild className="mt-6" variant={plan.featured ? "default" : "outline"}>
               <Link to="/register">{plan.id === "free" ? "Empezar gratis" : `Elegir ${plan.name}`}</Link>
             </Button>
+            </div>
           </article>
         ))}
       </div>

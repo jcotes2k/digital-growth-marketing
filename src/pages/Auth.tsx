@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 import { ForgotPasswordDialog } from "@/components/ForgotPasswordDialog";
+import { BrandLogo } from "@/components/site/BrandLogo";
 
 export default function Auth() {
   usePageMeta({ title: "Iniciar sesión — AI Content Lab", noindex: true });
@@ -66,6 +67,9 @@ export default function Auth() {
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
+          <Link to="/" aria-label="AI Content Lab, inicio" className="mb-6 inline-block">
+            <BrandLogo size="lg" />
+          </Link>
           <h1 className="text-4xl font-bold mb-2">Iniciar Sesión</h1>
           <p className="text-muted-foreground">
             Accede a tu cuenta para continuar

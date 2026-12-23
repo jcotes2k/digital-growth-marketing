@@ -1,4 +1,8 @@
 import { Brain, PenLine, Sparkles, Users, type LucideIcon } from "lucide-react";
+import planFree from "@/assets/brand/plan-free.webp";
+import planPro from "@/assets/brand/plan-pro.webp";
+import planPremium from "@/assets/brand/plan-premium.webp";
+import planGold from "@/assets/brand/plan-gold.webp";
 
 export interface PlanInfo {
   id: "free" | "pro" | "premium" | "gold";
@@ -7,6 +11,7 @@ export interface PlanInfo {
   section: string;
   summary: string;
   icon: LucideIcon;
+  image: string;
   tools: string[];
   featured?: boolean;
 }
@@ -20,6 +25,7 @@ export const PLANS: PlanInfo[] = [
     section: "Cerebro del Negocio",
     summary: "Las 6 etapas que ordenan tu negocio antes de crear contenido.",
     icon: Brain,
+    image: planFree,
     tools: [
       "Business Canvas",
       "Buyer Persona",
@@ -36,6 +42,7 @@ export const PLANS: PlanInfo[] = [
     section: "Herramientas de Contenido",
     summary: "Produce y planifica publicaciones para cada red social.",
     icon: PenLine,
+    image: planPro,
     tools: [
       "Generador de contenido con variantes",
       "Calendario editorial",
@@ -53,6 +60,7 @@ export const PLANS: PlanInfo[] = [
     section: "Herramientas Avanzadas",
     summary: "Imágenes, video, artículos y análisis para escalar tu marca.",
     icon: Sparkles,
+    image: planPremium,
     featured: true,
     tools: [
       "Imágenes e infografías con IA",
@@ -72,6 +80,7 @@ export const PLANS: PlanInfo[] = [
     section: "Agencia de Marketing IA",
     summary: "Un equipo de agentes especializados que trabaja contigo.",
     icon: Users,
+    image: planGold,
     tools: [
       "Agentes de estrategia y marca",
       "Agentes de contenido y SEO",

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { TOOL_PAGES } from "@/content/tools";
+import { TOOL_ICONS } from "@/content/tool-icons";
 
 export const ToolCards = () => (
   <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -8,9 +9,21 @@ export const ToolCards = () => (
       <Link
         key={tool.slug}
         to={`/herramientas/${tool.slug}`}
-        className="group rounded-lg border bg-card p-6 transition-colors hover:border-primary"
+        className="group rounded-lg border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-glow"
       >
-        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Plan {tool.plan}</p>
+        <img
+          src={TOOL_ICONS[tool.slug]}
+          alt=""
+          width={384}
+          height={384}
+          loading="lazy"
+          className="mb-4 h-16 w-16 rounded-[22%]"
+        />
+        <p
+          className={`text-xs font-semibold uppercase tracking-widest ${tool.plan === "Gold" ? "text-gold" : "text-muted-foreground"}`}
+        >
+          Plan {tool.plan}
+        </p>
         <h3 className="mt-2 text-lg font-semibold">{tool.name}</h3>
         <p className="mt-2 text-sm text-muted-foreground">{tool.summary}</p>
         <span className="mt-4 inline-flex items-center text-sm font-medium text-primary">

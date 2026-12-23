@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { BrandLogo } from "./BrandLogo";
 
 const NAV = [
   { to: "/herramientas", label: "Herramientas" },
@@ -8,10 +9,10 @@ const NAV = [
 ];
 
 export const SiteHeader = () => (
-  <header className="fixed top-0 left-0 right-0 z-40 border-b bg-background/95 backdrop-blur-sm">
+  <header className="theme-ink fixed top-0 left-0 right-0 z-40 border-b bg-background/90 backdrop-blur-sm">
     <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3">
-      <Link to="/" className="whitespace-nowrap text-base font-bold tracking-tight sm:text-lg">
-        AI Content Lab
+      <Link to="/" aria-label="AI Content Lab, inicio">
+        <BrandLogo />
       </Link>
       <nav aria-label="Principal" className="flex items-center gap-3 text-sm text-muted-foreground md:gap-6">
         {NAV.map((item) => (
@@ -19,7 +20,7 @@ export const SiteHeader = () => (
             key={item.to}
             to={item.to}
             className={({ isActive }) =>
-              `hover:text-foreground ${item.to === "/nosotros" ? "hidden sm:inline" : ""} ${item.to === "/herramientas" ? "max-[389px]:hidden" : ""} ${isActive ? "font-medium text-foreground" : ""}`
+              `hover:text-foreground ${item.to === "/nosotros" ? "hidden sm:inline" : ""} ${item.to === "/herramientas" ? "max-[479px]:hidden" : ""} ${isActive ? "font-medium text-foreground" : ""}`
             }
           >
             {item.label}

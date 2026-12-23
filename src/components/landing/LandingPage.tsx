@@ -7,6 +7,7 @@ import { FaqSection } from "./FaqSection";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ToolsTeaser } from "@/components/site/ToolsTeaser";
+import heroVisual from "@/assets/brand/plan-premium.webp";
 
 const HIGHLIGHTS = [
   "Empieza gratis, sin tarjeta",
@@ -19,13 +20,21 @@ const LandingPage = () => (
     <SiteHeader />
 
     <main className="pt-16">
-      <section className="border-b bg-gradient-to-b from-primary/10 to-background">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+      <section className="theme-ink relative overflow-hidden border-b">
+        <img
+          src={heroVisual}
+          alt=""
+          width={960}
+          height={540}
+          className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-3/5 object-cover opacity-70 [mask-image:linear-gradient(to_right,transparent,black_45%)] lg:block"
+        />
+        <div className="bg-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-primary">
             Plataforma de Marketing de Contenido
           </p>
           <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">
-            De la idea de negocio al contenido publicado, con IA.
+            De la idea de negocio al contenido publicado, <span className="text-gradient-brand">con IA.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
             AI Content Lab te guía para definir tu modelo de negocio y tu cliente ideal, crear tu
@@ -58,15 +67,15 @@ const LandingPage = () => (
       <UseCases />
       <FaqSection />
 
-      <section className="border-t bg-primary text-primary-foreground">
+      <section className="theme-ink bg-hero-glow border-t">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-14 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-2xl font-bold md:text-3xl">Empieza hoy por tu Business Canvas.</h2>
-            <p className="mt-2 text-primary-foreground/80">
+            <p className="mt-2 text-muted-foreground">
               Las 6 primeras etapas son gratis y son la base de todo tu contenido.
             </p>
           </div>
-          <Button asChild size="lg" variant="secondary">
+          <Button asChild size="lg">
             <Link to="/register">Crear cuenta gratis</Link>
           </Button>
         </div>

@@ -4,6 +4,7 @@ import { PublicLayout } from "@/components/site/PublicLayout";
 import { Button } from "@/components/ui/button";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { getToolPage } from "@/content/tools";
+import { TOOL_ICONS } from "@/content/tool-icons";
 import { getPostMeta } from "@/content/blog/posts";
 import NotFound from "./NotFound";
 
@@ -36,6 +37,13 @@ export default function ToolPage() {
         <nav aria-label="Ruta" className="text-sm text-muted-foreground">
           <Link to="/herramientas" className="hover:text-foreground">Herramientas</Link> / {tool.name}
         </nav>
+        <img
+          src={TOOL_ICONS[tool.slug]}
+          alt=""
+          width={384}
+          height={384}
+          className="mt-8 h-24 w-24 rounded-[22%] shadow-glow"
+        />
         <p className="mt-6 text-sm font-semibold uppercase tracking-widest text-muted-foreground">Plan {tool.plan}</p>
         <h1 className="mt-2 text-4xl font-bold tracking-tight md:text-5xl">{tool.title}</h1>
         <p className="mt-6 text-lg text-muted-foreground">{tool.intro}</p>

@@ -1,14 +1,15 @@
 import { Link } from "react-router-dom";
 import { CONTACT } from "@/lib/site";
 import { TOOL_PAGES } from "@/content/tools";
+import { BrandLogo } from "./BrandLogo";
 
 const linkClass = "hover:text-foreground";
 
 export const SiteFooter = () => (
-  <footer className="border-t">
+  <footer className="theme-ink border-t">
     <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-muted-foreground sm:grid-cols-2 md:grid-cols-4">
       <div>
-        <p className="text-base font-bold text-foreground">AI Content Lab</p>
+        <BrandLogo className="text-foreground" />
         <p className="mt-2">Plataforma de marketing de contenido con IA, en español.</p>
         <p className="mt-2">
           Un producto de{" "}

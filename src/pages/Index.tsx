@@ -25,6 +25,7 @@ import { PhaseView } from "@/components/home/PhaseView";
 import { PhaseCard } from "@/components/home/PhaseCard";
 import { getPlanName } from "@/lib/plans";
 import type { Phase } from "@/types/phase";
+import { BrandLogo } from "@/components/site/BrandLogo";
 
 const Index = () => {
   const [currentPhase, setCurrentPhase] = useState<Phase>('menu');
@@ -485,7 +486,8 @@ const Index = () => {
     <div>
       <OnboardingTour />
       {currentPhase === 'menu' && user && (
-        <div className="fixed top-0 left-0 right-0 z-40 bg-background/95 backdrop-blur-sm border-b px-4 py-2 flex justify-end items-center gap-2">
+        <div className="fixed top-0 left-0 right-0 z-40 bg-background/95 backdrop-blur-sm border-b px-4 py-2 flex items-center gap-2">
+          <BrandLogo className="mr-auto" />
           <GlobalSearch onSelect={goToPhase} />
           <span data-tour="notifications"><NotificationCenter /></span>
         </div>
