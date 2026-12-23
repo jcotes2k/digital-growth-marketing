@@ -1,5 +1,6 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { FAQS } from "./faqs";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export const FaqSection = () => {
   const { tr } = useI18n();

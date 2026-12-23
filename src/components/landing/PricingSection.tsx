@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { PLANS } from "./content";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export const PricingSection = () => {
   const { tr } = useI18n();

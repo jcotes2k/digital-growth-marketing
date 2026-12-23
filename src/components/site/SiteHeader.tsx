@@ -2,6 +2,7 @@ import { Link, NavLink } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { BrandLogo } from "./BrandLogo";
 import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const NAV = [
   { to: "/herramientas", label: "Herramientas" },

@@ -1,4 +1,5 @@
 import { STEPS, USE_CASES } from "./content";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export const HowItWorks = () => {
   const { tr } = useI18n();

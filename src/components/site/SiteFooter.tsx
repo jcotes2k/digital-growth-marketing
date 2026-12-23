@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { CONTACT } from "@/lib/site";
 import { TOOL_PAGES } from "@/content/tools";
 import { BrandLogo } from "./BrandLogo";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const linkClass = "hover:text-foreground";
 

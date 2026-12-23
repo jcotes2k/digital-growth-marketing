@@ -2,6 +2,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Clock, Crown, Lock, Star, Zap } from "lucide-react";
 import type { SubscriptionPlan } from "@/types/user-progress";
+import { useI18n } from "@/i18n/I18nProvider";
 
 interface PhaseCardProps {
   phaseId: string;

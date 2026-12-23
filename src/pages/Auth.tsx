@@ -11,6 +11,7 @@ import { ForgotPasswordDialog } from "@/components/ForgotPasswordDialog";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import { afterAuthPath } from "@/lib/pending-invite";
 import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export default function Auth() {
   usePageMeta({ title: "Iniciar sesión — AI Content Lab", noindex: true });

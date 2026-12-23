@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { TOOL_PAGES } from "@/content/tools";
 import { TOOL_ICONS } from "@/content/tool-icons";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export const ToolCards = () => {
   const { tr } = useI18n();

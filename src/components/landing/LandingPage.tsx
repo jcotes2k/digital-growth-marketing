@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ToolsTeaser } from "@/components/site/ToolsTeaser";
 import heroVisual from "@/assets/brand/plan-premium.webp";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const HIGHLIGHTS = [
   "Empieza gratis, sin tarjeta",
