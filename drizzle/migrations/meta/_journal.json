@@ -36,6 +36,13 @@
       "when": 1798051981229,
       "tag": "0004_content_performance_daily_view",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798052724886,
+      "tag": "0005_editorial_calendar_keep_owner",
+      "breakpoints": true
     }
   ]
 }

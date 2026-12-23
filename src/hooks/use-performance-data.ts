@@ -95,8 +95,9 @@ export function usePerformanceData() {
         ...r,
         user_id: user.id,
         source,
-        engagement_rate: engagementRate(r),
-        conversion_rate: clickRate(r),
+        // The stored rates hold up to 999.99.
+        engagement_rate: Math.min(engagementRate(r), 999.99),
+        conversion_rate: Math.min(clickRate(r), 999.99),
       }));
       for (let i = 0; i < payload.length; i += 500) {
         const { error } = await supabase.from("content_performance").insert(payload.slice(i, i + 500));

@@ -75,7 +75,10 @@ export const EditorialCalendarForm = () => {
 
   const loadCalendarItems = async () => {
     try {
-      const { data, error } = await supabase.from('editorial_calendar').select('*').order('scheduled_date', { ascending: true });
+      // Only the user's own posts: the calendars shared by a team live in "Mis equipos".
+      const { data: { user: owner } } = await supabase.auth.getUser();
+      if (!owner) return;
+      const { data, error } = await supabase.from('editorial_calendar').select('*').eq('user_id', owner.id).order('scheduled_date', { ascending: true });
       if (error) throw error;
 
       const calendarEvents: CalendarEvent[] = (data || []).map((item) => {
@@ -149,7 +152,8 @@ export const EditorialCalendarForm = () => {
       };
 
       if (selectedEvent) {
-        const { error } = await supabase.from('editorial_calendar').update(itemData).eq('id', selectedEvent.id);
+        const { user_id: _owner, ...changes } = itemData;
+        const { error } = await supabase.from('editorial_calendar').update(changes).eq('id', selectedEvent.id);
         if (error) throw error;
         toast({ title: "Contenido actualizado", description: "El contenido ha sido actualizado exitosamente" });
       } else {

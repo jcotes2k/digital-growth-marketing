@@ -56,7 +56,7 @@ export default function TeamInvite() {
     onSuccess: () => {
       forgetInvite();
       toast.success("Ya eres parte del equipo");
-      navigate("/");
+      navigate("/equipos");
     },
     onError: (e: Error) => toast.error(e.message),
   });

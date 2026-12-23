@@ -22,6 +22,7 @@ const BlogPost = lazy(() => import("./pages/BlogPost"));
 const About = lazy(() => import("./pages/About"));
 const LegalPage = lazy(() => import("./pages/LegalPage"));
 const TeamInvite = lazy(() => import("./pages/TeamInvite"));
+const SharedTeamsPage = lazy(() => import("./pages/SharedTeamsPage"));
 
 const queryClient = new QueryClient();
 
@@ -50,6 +51,7 @@ const App = () => (
           <Route path="/privacidad" element={<LegalPage doc="privacidad" />} />
           <Route path="/terminos" element={<LegalPage doc="terminos" />} />
           <Route path="/invitacion/:token" element={<TeamInvite />} />
+          <Route path="/equipos" element={<SharedTeamsPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

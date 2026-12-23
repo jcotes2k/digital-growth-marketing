@@ -27,6 +27,7 @@ import { getPlanName } from "@/lib/plans";
 import type { Phase } from "@/types/phase";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
+import { SharedTeamsLink } from "@/components/home/SharedTeamsLink";
 import { useI18n } from "@/i18n/I18nProvider";
 
 const Index = () => {
@@ -180,6 +181,8 @@ const Index = () => {
                           </Link>
                         </Button>
                       )}
+
+                      <SharedTeamsLink />
 
                       {/* Admin link */}
                       {isAdmin && (

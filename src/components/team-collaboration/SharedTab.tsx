@@ -9,13 +9,13 @@ import { canEditContent, roleLabel } from '@/lib/team-roles';
 
 const STATUS_LABEL: Record<string, string> = { planned: 'Planificada', published: 'Publicada', cancelled: 'Cancelada' };
 
-export const SharedTab = ({ s }: { s: TeamCollaboration }) => {
+export const SharedTeams = ({ s }: { s: TeamCollaboration }) => {
   const { memberships, sharedPosts, handleAcceptInvite, handleLeaveTeam, handleSharedPostStatus } = s;
   const pending = memberships.filter((m) => m.status === 'pending');
   const active = memberships.filter((m) => m.status === 'active');
 
   return (
-    <TabsContent value="shared" className="space-y-4">
+    <div className="space-y-4">
       {memberships.length === 0 && (
         <Card>
           <CardContent className="py-12 text-center">
@@ -78,6 +78,12 @@ export const SharedTab = ({ s }: { s: TeamCollaboration }) => {
           </Card>
         );
       })}
-    </TabsContent>
+    </div>
   );
 };
+
+export const SharedTab = ({ s }: { s: TeamCollaboration }) => (
+  <TabsContent value="shared">
+    <SharedTeams s={s} />
+  </TabsContent>
+);
