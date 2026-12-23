@@ -1,0 +1,21 @@
+# AI Content Lab
+
+> Plataforma de marketing de contenido con inteligencia artificial, en español. Ayuda a empresas y emprendedores a definir su modelo de negocio y su cliente ideal, crear una estrategia de contenido y generar publicaciones para redes sociales.
+
+## Qué incluye
+
+- Cerebro del Negocio (plan Gratis): Business Canvas, Buyer Persona, Product Roadmap, Estrategia de Contenido, Estrategia Inteligente y Analytics & Insights.
+- Herramientas de Contenido (plan Pro, 39 USD/mes): generador de contenido multivariante, calendario editorial, análisis competitivo, atomización en 5 formatos, predictor de viralidad, contenido interactivo y reciclador evergreen.
+- Herramientas Avanzadas (plan Premium, 69 USD/mes): imágenes e infografías con IA, hashtags, plantillas de posts, programación en calendario, reportes y ROI, guiones de video y podcast, artículos, analizadores SEO y AEO, y atomización en 15 formatos.
+- Agencia de Marketing IA (plan Gold, 89 USD/mes): equipo de agentes especializados (estrategia, contenido, SEO, comunidad, pauta, datos, creatividad) y flujos de trabajo entre agentes.
+- Extras: Brand Kit, editor visual de posts, marketplace de plantillas y programa de afiliados con 10 % de comisión mensual recurrente.
+
+## Límites actuales
+
+- No publica automáticamente en redes sociales: organiza y programa el contenido en un calendario.
+- No lee métricas de plataformas externas como Google Analytics o Meta.
+
+## Páginas
+
+- [Inicio](https://aicontentlab.jaimecotes.com/): presentación de la plataforma y sus herramientas.
+- [Crear cuenta](https://aicontentlab.jaimecotes.com/register): registro gratuito.

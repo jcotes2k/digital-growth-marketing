@@ -1,0 +1,11 @@
+CREATE INDEX IF NOT EXISTS idx_agent_conversations_user_id ON public.agent_conversations (user_id);
+CREATE INDEX IF NOT EXISTS idx_agent_workflows_user_id ON public.agent_workflows (user_id);
+CREATE INDEX IF NOT EXISTS idx_ai_conversations_user_id ON public.ai_conversations (user_id);
+CREATE INDEX IF NOT EXISTS idx_brand_kits_user_id ON public.brand_kits (user_id);
+CREATE INDEX IF NOT EXISTS idx_canvas_scenarios_user_id ON public.canvas_scenarios (user_id);
+CREATE INDEX IF NOT EXISTS idx_content_ideas_user_id ON public.content_ideas (user_id);
+CREATE INDEX IF NOT EXISTS idx_payment_transactions_user_id ON public.payment_transactions (user_id);
+CREATE INDEX IF NOT EXISTS idx_platform_optimized_content_user_id ON public.platform_optimized_content (user_id);
+CREATE INDEX IF NOT EXISTS idx_sentiment_analysis_user_id ON public.sentiment_analysis (user_id);
+CREATE INDEX IF NOT EXISTS idx_user_uploaded_documents_user_id ON public.user_uploaded_documents (user_id);
+CREATE INDEX IF NOT EXISTS idx_workflow_executions_user_id ON public.workflow_executions (user_id);
