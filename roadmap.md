@@ -17,4 +17,10 @@
 ## Identidad visual (23 dic 2026)
 - Hecho: paleta naranja/grafito/gris/dorado, logo (hexágono de tres piezas, elegido por el usuario) en encabezado, pie, menú y acceso, icono de pestaña, imagen para compartir, imágenes de los 4 planes, iconos de las 5 herramientas públicas.
 - Hecho: 20 portadas del blog (`public/blog/<slug>.webp` y `.jpg`) en el listado, en cada artículo y como imagen al compartir.
-- [ ] Llevar la paleta a los colores antiguos (azules, morados, verdes) que quedan dentro de las herramientas internas (~250 usos en 60 archivos).
+- [x] Paleta de marca llevada a los colores antiguos (azules, morados, rosas) de las herramientas internas; los verdes y rojos de estado se conservan.
+
+## Sin conexiones externas (23 dic 2026)
+- Hecho: planes vencidos vuelven a Gratis (3 días de gracia en planes de pago) con avisos; invitaciones de equipo por enlace con roles y calendario compartido (`/invitacion/:token`, `/equipos`); resultados reales a mano o por CSV en Reportes y Dashboard; flujos de agentes con memoria del negocio, flujos propios e historial; cambio de idioma ES/EN en portada, acceso y menú.
+- [ ] Traducir al inglés el interior de cada herramienta, el blog, las páginas de herramientas y las legales (hoy solo portada, acceso y menú).
+- [ ] Envío de invitaciones por correo (necesita configurar el dominio de correo).
+- [ ] Confirmar con dos cuentas reales el recorrido completo de invitación (se probó con reglas simuladas en la base de datos).
