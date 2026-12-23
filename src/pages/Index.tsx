@@ -444,16 +444,16 @@ const Index = () => {
                     <Badge variant="outline">Incluido</Badge>
                   </h3>
                   <div className="grid md:grid-cols-4 gap-4">
-                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => setCurrentPhase('brand-kit')}>
+                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => goToPhase('brand-kit')}>
                       <CardHeader className="p-4"><CardTitle className="flex items-center gap-2 text-base"><Palette className="h-5 w-5 text-primary" />Brand Kit</CardTitle><CardDescription>Colores, fuentes y tono centralizados</CardDescription></CardHeader>
                     </Card>
-                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => setCurrentPhase('visual-editor')}>
-                      <CardHeader className="p-4"><CardTitle className="flex items-center gap-2 text-base"><ImageIcon className="h-5 w-5 text-primary" />Editor Visual</CardTitle><CardDescription>Crea posts y expórtalos en PNG</CardDescription></CardHeader>
+                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => goToPhase('visual-editor')}>
+                      <CardHeader className="p-4"><CardTitle className="flex items-center gap-2 text-base"><ImageIcon className="h-5 w-5 text-primary" />Editor Visual</CardTitle><CardDescription>Crea posts y expórtalos en PNG. Fondo con IA desde Premium.</CardDescription></CardHeader>
                     </Card>
-                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => setCurrentPhase('workflows')}>
-                      <CardHeader className="p-4"><CardTitle className="flex items-center gap-2 text-base"><Workflow className="h-5 w-5 text-primary" />Workflows IA</CardTitle><CardDescription>Encadena agentes especializados</CardDescription></CardHeader>
+                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => goToPhase('workflows')}>
+                      <CardHeader className="p-4"><CardTitle className="flex items-center gap-2 text-base"><Workflow className="h-5 w-5 text-primary" />Workflows IA<Badge variant="secondary" className="text-[10px]">Gold</Badge></CardTitle><CardDescription>Encadena agentes especializados</CardDescription></CardHeader>
                     </Card>
-                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => setCurrentPhase('marketplace')}>
+                    <Card className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" onClick={() => goToPhase('marketplace')}>
                       <CardHeader className="p-4"><CardTitle className="flex items-center gap-2 text-base"><Store className="h-5 w-5 text-primary" />Plantillas</CardTitle><CardDescription>Marketplace de templates</CardDescription></CardHeader>
                     </Card>
                   </div>
@@ -467,6 +467,11 @@ const Index = () => {
 
   const goToPhase = (phase: string) => {
     if (['brand-kit', 'visual-editor', 'workflows', 'marketplace'].includes(phase)) {
+      // Workflows run the Gold agents, so they follow the Agencia IA plan.
+      if (phase === 'workflows' && !hasRequiredPlan('ai-agency')) {
+        toast({ title: "Requiere plan Gold", description: "Los Workflows IA usan los agentes de la Agencia de Marketing IA.", variant: "destructive" });
+        return;
+      }
       setCurrentPhase(phase as Phase);
       return;
     }

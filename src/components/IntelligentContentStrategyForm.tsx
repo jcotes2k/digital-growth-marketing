@@ -23,6 +23,8 @@ import { ChevronLeft, ChevronRight, Eye, Sparkles, RefreshCw, Lightbulb, Zap, Br
 import { generateIntelligentStrategy } from "@/utils/strategy-generator";
 import { ContentIdeasGenerator } from "./ContentIdeasGenerator";
 import { PlatformOptimizer } from "./PlatformOptimizer";
+import { PlanUpgradeNotice } from "./PlanUpgradeNotice";
+import { usePlanAccess } from "@/hooks/use-plan-access";
 import { SentimentAnalysisForm } from "./SentimentAnalysisForm";
 import { HashtagGeneratorForm } from "./HashtagGeneratorForm";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -112,6 +114,7 @@ const steps = [
 ];
 
 export const IntelligentContentStrategyForm = () => {
+  const planAccess = usePlanAccess();
   const [currentStep, setCurrentStep] = useState(0);
   const [showPreview, setShowPreview] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -324,10 +327,10 @@ export const IntelligentContentStrategyForm = () => {
                         <PlatformOptimizer contentStrategy={form.getValues()} />
                       </TabsContent>
                       <TabsContent value="sentiment">
-                        <SentimentAnalysisForm />
+                        {planAccess.covers('premium') ? <SentimentAnalysisForm /> : !planAccess.isLoading && <PlanUpgradeNotice tool="Análisis de Sentimientos" plan="premium" />}
                       </TabsContent>
                       <TabsContent value="hashtags">
-                        <HashtagGeneratorForm />
+                        {planAccess.covers('premium') ? <HashtagGeneratorForm /> : !planAccess.isLoading && <PlanUpgradeNotice tool="Generador de Hashtags" plan="premium" />}
                       </TabsContent>
                     </Tabs>
                   ) : (

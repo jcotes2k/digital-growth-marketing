@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getFunctionErrorMessage } from "@/lib/function-errors";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -49,7 +50,7 @@ export const HashtagGeneratorForm = () => {
       } else if (error.message?.includes('402')) {
         toast.error("Se requiere agregar créditos a tu cuenta.");
       } else {
-        toast.error("Error al generar hashtags");
+        toast.error(await getFunctionErrorMessage(error, "Error al generar hashtags"));
       }
     } finally {
       setIsGenerating(false);

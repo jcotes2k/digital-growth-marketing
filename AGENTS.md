@@ -7,3 +7,6 @@
 - AI-generated HTML is rendered only through `DOMPurify.sanitize`. Why: model output is untrusted.
 - Agent icons resolve through `src/lib/agent-icons.ts`; never `import * as Icons from "lucide-react"`. Why: it bundles every icon.
 - Large features split as: logic in a `use-*.ts(x)` hook, view pieces in a subfolder of `src/components/` receiving the hook result.
+- Every edge function behind a paid tool calls `requirePlan(auth.userId, '<plan>')` from `_shared/plan-guard.ts` right after `requireUser`. Why: the on-screen lock alone can be bypassed by calling the function directly.
+- Browser code never writes plan, trial or affiliate money fields: subscriptions change only through payment webhooks or the `activate_trial` / `expire_my_trial` database functions. Why: a row the user can edit is a plan the user can grant themselves.
+- The public landing lives in `src/components/landing/`; its FAQ text is duplicated in `index.html` (FAQPage JSON-LD and `<noscript>`) and must change together. Why: crawlers that do not run JavaScript read only `index.html`.

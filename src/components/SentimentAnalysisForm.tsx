@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getFunctionErrorMessage } from "@/lib/function-errors";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -60,7 +61,7 @@ export const SentimentAnalysisForm = () => {
       } else if (error.message?.includes('402')) {
         toast.error("Se requiere agregar créditos a tu cuenta.");
       } else {
-        toast.error("Error al analizar sentimiento");
+        toast.error(await getFunctionErrorMessage(error, "Error al analizar sentimiento"));
       }
     } finally {
       setIsAnalyzing(false);

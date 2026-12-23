@@ -8,3 +8,9 @@ export const getPlanName = (plan: SubscriptionPlan) => {
     case 'gold': return 'Gold';
   }
 };
+
+const PLAN_LEVEL: Record<SubscriptionPlan, number> = { free: 0, pro: 1, premium: 2, gold: 3 };
+
+/** True when `current` includes the tools of `required`. Mirrors supabase/functions/_shared/plan-guard.ts. */
+export const planCovers = (current: SubscriptionPlan, required: SubscriptionPlan) =>
+  PLAN_LEVEL[current] >= PLAN_LEVEL[required];
