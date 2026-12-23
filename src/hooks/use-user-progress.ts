@@ -254,7 +254,8 @@ export const useUserProgress = () => {
 
   const getCompletionPercentage = (): number => {
     const total = PHASE_CONFIG.length;
-    const completed = Array.from(progress.values()).filter(p => p.completed).length;
+    const validPhases = new Set(PHASE_CONFIG.map(p => p.id));
+    const completed = Array.from(progress.values()).filter(p => p.completed && validPhases.has(p.phase)).length;
     return Math.round((completed / total) * 100);
   };
 

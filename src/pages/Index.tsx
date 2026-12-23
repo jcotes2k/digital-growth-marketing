@@ -400,7 +400,7 @@ const Index = () => {
 
               {user && (
                 <div className="mb-6">
-                  <SmartRecommender onAction={(p) => setCurrentPhase(p as Phase)} />
+                  <SmartRecommender onAction={goToPhase} />
                 </div>
               )}
 
@@ -659,7 +659,11 @@ const Index = () => {
   };
 
   const goToPhase = (phase: string) => {
-    setCurrentPhase(phase as Phase);
+    if (['brand-kit', 'visual-editor', 'workflows', 'marketplace'].includes(phase)) {
+      setCurrentPhase(phase as Phase);
+      return;
+    }
+    handlePhaseClick(phase);
   };
 
   return (
