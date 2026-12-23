@@ -15,7 +15,6 @@
 - Pendiente del usuario: revisar los textos de privacidad y términos (borrador), volver a publicar, conectar Search Console.
 
 ## Identidad visual (23 dic 2026)
-- Hecho: paleta naranja/grafito/gris/dorado, logo (matraz) en encabezado, pie, menú y acceso, icono de pestaña, imagen para compartir, imágenes de los 4 planes, iconos de las 5 herramientas públicas.
+- Hecho: paleta naranja/grafito/gris/dorado, logo (hexágono de tres piezas, elegido por el usuario) en encabezado, pie, menú y acceso, icono de pestaña, imagen para compartir, imágenes de los 4 planes, iconos de las 5 herramientas públicas.
 - [ ] 20 portadas del blog con el mismo estilo (siguiente fase acordada).
 - [ ] Llevar la paleta a los colores antiguos (azules, morados, verdes) que quedan dentro de las herramientas internas (~250 usos en 60 archivos).
-- Pendiente del usuario: confirmar logo (opción A matraz en uso; opción B hexágono guardada en Archivos).
