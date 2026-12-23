@@ -1,38 +1,44 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { requireUser } from '../_shared/auth.ts';
+import { isPaidPlan, PLAN_PRICES } from '../_shared/plans.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-const PLAN_PRICES: Record<string, { amount: number; name: string }> = {
-  pro: { amount: 39, name: 'Plan PRO' },
-  premium: { amount: 69, name: 'Plan PREMIUM' },
-  gold: { amount: 89, name: 'Plan GOLD' },
-};
+const PLAN_NAMES: Record<string, string> = { pro: 'Plan PRO', premium: 'Plan PREMIUM', gold: 'Plan GOLD' };
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
 
-  try {
-    const { userId, plan, userEmail, userName } = await req.json();
+  const auth = await requireUser(req);
+  if (auth instanceof Response) return auth;
 
-    if (!userId || !plan || !userEmail) {
+  try {
+    const body = await req.json().catch(() => ({}));
+    const plan = body?.plan;
+    const userName = typeof body?.userName === 'string' ? body.userName.slice(0, 120) : '';
+    // The buyer is always the signed-in user, never an id sent by the browser.
+    const userId = auth.userId;
+    const userEmail = auth.email;
+
+    if (!plan || !userEmail) {
       return new Response(
-        JSON.stringify({ error: 'Missing required fields: userId, plan, userEmail' }),
+        JSON.stringify({ error: 'Missing required fields: plan' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    const planConfig = PLAN_PRICES[plan];
-    if (!planConfig) {
+    if (!isPaidPlan(plan)) {
       return new Response(
         JSON.stringify({ error: 'Invalid plan selected' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
+    const planConfig = { amount: PLAN_PRICES[plan], name: PLAN_NAMES[plan] };
 
     const publicKey = Deno.env.get('EPAYCO_PUBLIC_KEY');
     const privateKey = Deno.env.get('EPAYCO_PRIVATE_KEY');
@@ -47,7 +53,7 @@ serve(async (req) => {
     }
 
     // Generate unique invoice number
-    const invoiceNumber = `INV-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    const invoiceNumber = `INV-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
 
     // ePayco checkout configuration
     const checkoutData = {
@@ -73,7 +79,6 @@ serve(async (req) => {
       test: Deno.env.get('EPAYCO_TEST_MODE') === 'true' ? 'true' : 'false',
     };
 
-    console.log('ePayco session created for:', { userId, plan, email: userEmail, invoice: invoiceNumber });
 
     return new Response(
       JSON.stringify({ 

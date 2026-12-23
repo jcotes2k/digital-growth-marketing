@@ -1,84 +1,81 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import { processAffiliateCommission } from '../_shared/affiliate.ts';
+import { readWebhookBody, verifyEpaycoPayment } from '../_shared/epayco-verify.ts';
+import { PLAN_PRICES } from '../_shared/plans.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-// Plan prices for commission calculation
-const PLAN_PRICES = {
-  pro: 19,
-  premium: 39,
-  gold: 49,
-};
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 
-serve(async (req) => {
-  if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: corsHeaders });
-  }
+// Public endpoint called by ePayco for each recurring charge. Every charge is
+// confirmed against ePayco before the subscription is renewed.
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
   try {
-    // ePayco sends data as form-urlencoded or JSON
-    let data: Record<string, string>;
-    const contentType = req.headers.get('content-type') || '';
-    
-    if (contentType.includes('application/x-www-form-urlencoded')) {
-      const formData = await req.formData();
-      data = Object.fromEntries(formData.entries()) as Record<string, string>;
-    } else {
-      data = await req.json();
+    const body = await readWebhookBody(req);
+    const payment = await verifyEpaycoPayment(body);
+    const subscriptionRef = body.x_subscription;
+    if (!payment || !subscriptionRef || subscriptionRef.length > 100) {
+      console.warn('ePayco subscription webhook rejected: payment could not be confirmed');
+      return json({ error: 'Payment could not be verified' }, 400);
     }
 
-    console.log('ePayco subscription webhook received:', JSON.stringify(data, null, 2));
+    const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
-    const {
-      x_ref_payco,
-      x_transaction_id,
-      x_amount,
-      x_cod_response,
-      x_response,
-      x_response_reason_text,
-      x_id_invoice,
-      x_subscription,
-    } = data;
-
-    // Create Supabase client with service role
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
-
-    // Find the subscription by ePayco subscription ID
     const { data: subscription, error: subError } = await supabase
       .from('epayco_subscriptions')
       .select('*')
-      .eq('epayco_subscription_id', x_subscription)
+      .eq('epayco_subscription_id', subscriptionRef)
       .maybeSingle();
+    if (subError || !subscription) return json({ error: 'Subscription not found' }, 404);
 
-    if (subError || !subscription) {
-      console.error('Subscription not found:', x_subscription, subError);
-      return new Response(
-        JSON.stringify({ error: 'Subscription not found' }),
-        { status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
+    // Each charge is applied once, even if ePayco repeats the notification.
+    const { data: existing } = await supabase
+      .from('payment_transactions')
+      .select('id')
+      .eq('epayco_ref', payment.ref)
+      .maybeSingle();
+    if (existing) return json({ success: true, duplicate: true });
+
+    const planPrice = PLAN_PRICES[subscription.plan];
+    const testAllowed = !payment.isTest || Deno.env.get('EPAYCO_TEST_MODE') === 'true';
+    const amountOk = payment.currency !== 'USD' || !planPrice || payment.amount >= planPrice;
+    const isApproved = payment.code === '1' && testAllowed && amountOk;
+    const isFailed = payment.code === '2' || payment.code === '4' || (payment.code === '1' && !isApproved);
+    if (!isApproved && !isFailed) return json({ success: true, status: 'pending' });
+
+    const { error: transactionError } = await supabase.from('payment_transactions').insert({
+      user_id: subscription.user_id,
+      epayco_ref: payment.ref,
+      plan: subscription.plan,
+      amount: payment.amount,
+      currency: payment.currency || 'USD',
+      status: isApproved ? 'approved' : 'rejected',
+      response_data: {
+        transaction_id: payment.transactionId,
+        code: payment.code,
+        reason: payment.reason,
+        test: payment.isTest,
+        subscription: subscriptionRef,
+      },
+    });
+    if (transactionError) {
+      // A concurrent delivery already recorded this charge.
+      if (transactionError.code === '23505') return json({ success: true, duplicate: true });
+      console.error('Error recording transaction:', transactionError.message);
+      return json({ error: 'Could not record payment' }, 500);
     }
 
-    console.log('Found subscription:', subscription.id, 'for user:', subscription.user_id);
-
-    // Map ePayco response codes
-    // 1 = Approved, 2 = Rejected, 3 = Pending, 4 = Failed
-    const isApproved = x_cod_response === '1';
-    const isFailed = x_cod_response === '2' || x_cod_response === '4';
-
+    const now = new Date();
     if (isApproved) {
-      console.log('Payment approved for subscription:', subscription.id);
-
-      // Calculate new period dates
-      const now = new Date();
-      const newPeriodEnd = new Date(subscription.current_period_end);
+      const newPeriodEnd = new Date(subscription.current_period_end ?? now);
       newPeriodEnd.setMonth(newPeriodEnd.getMonth() + 1);
 
-      // Update subscription period
       const { error: updateSubError } = await supabase
         .from('epayco_subscriptions')
         .update({
@@ -88,171 +85,31 @@ serve(async (req) => {
           updated_at: now.toISOString(),
         })
         .eq('id', subscription.id);
+      if (updateSubError) console.error('Error updating subscription:', updateSubError.message);
 
-      if (updateSubError) {
-        console.error('Error updating subscription:', updateSubError);
-      }
-
-      // Update user_subscriptions expiration
       const { error: userSubError } = await supabase
         .from('user_subscriptions')
-        .update({
-          expires_at: newPeriodEnd.toISOString(),
-          is_active: true,
-          updated_at: now.toISOString(),
-        })
+        .update({ expires_at: newPeriodEnd.toISOString(), is_active: true, updated_at: now.toISOString() })
         .eq('user_id', subscription.user_id);
+      if (userSubError) console.error('Error updating user subscription:', userSubError.message);
 
-      if (userSubError) {
-        console.error('Error updating user subscription:', userSubError);
-      }
-
-      // Record payment transaction
-      const { error: transactionError } = await supabase
-        .from('payment_transactions')
-        .insert({
-          user_id: subscription.user_id,
-          epayco_ref: x_ref_payco || x_transaction_id,
-          plan: subscription.plan,
-          amount: parseFloat(x_amount || '0'),
-          currency: 'USD',
-          status: 'approved',
-          response_data: data,
-        });
-
-      if (transactionError) {
-        console.error('Error recording transaction:', transactionError);
-      }
-
-      // Process monthly affiliate commission
-      const planPrice = PLAN_PRICES[subscription.plan as keyof typeof PLAN_PRICES] || parseFloat(x_amount || '0');
-      await processAffiliateCommission(supabase, subscription.user_id, subscription.plan, planPrice);
-
-      console.log('Subscription renewed successfully until:', newPeriodEnd.toISOString());
-
-    } else if (isFailed) {
-      console.log('Payment failed for subscription:', subscription.id, 'Reason:', x_response_reason_text);
-
-      // Mark subscription as past_due
+      await processAffiliateCommission(
+        supabase,
+        subscription.user_id,
+        subscription.plan,
+        planPrice ?? payment.amount,
+      );
+    } else {
       const { error: updateError } = await supabase
         .from('epayco_subscriptions')
-        .update({
-          status: 'past_due',
-          updated_at: new Date().toISOString(),
-        })
+        .update({ status: 'past_due', updated_at: now.toISOString() })
         .eq('id', subscription.id);
-
-      if (updateError) {
-        console.error('Error updating subscription status:', updateError);
-      }
-
-      // Record failed transaction
-      await supabase
-        .from('payment_transactions')
-        .insert({
-          user_id: subscription.user_id,
-          epayco_ref: x_ref_payco || x_transaction_id,
-          plan: subscription.plan,
-          amount: parseFloat(x_amount || '0'),
-          currency: 'USD',
-          status: 'rejected',
-          response_data: data,
-        });
+      if (updateError) console.error('Error updating subscription status:', updateError.message);
     }
 
-    return new Response(
-      JSON.stringify({ 
-        success: true, 
-        status: isApproved ? 'renewed' : isFailed ? 'failed' : 'pending',
-        message: x_response_reason_text || x_response 
-      }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    return json({ success: true, status: isApproved ? 'renewed' : 'failed' });
   } catch (error) {
-    console.error('Error processing subscription webhook:', error);
-    return new Response(
-      JSON.stringify({ error: 'Webhook processing failed' }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    console.error('Error processing subscription webhook:', (error as Error).message);
+    return json({ error: 'Webhook processing failed' }, 500);
   }
 });
-
-async function processAffiliateCommission(
-  supabase: any,
-  userId: string,
-  plan: string,
-  amount: number
-) {
-  try {
-    // Get user's subscription to check if they were referred
-    const { data: subscription } = await supabase
-      .from('user_subscriptions')
-      .select('referred_by')
-      .eq('user_id', userId)
-      .maybeSingle();
-
-    if (!subscription?.referred_by) {
-      console.log('No referral code found for user:', userId);
-      return;
-    }
-
-    const referralCode = subscription.referred_by;
-    console.log('Processing monthly affiliate commission for referral code:', referralCode);
-
-    // Find the affiliate by code
-    const { data: affiliate } = await supabase
-      .from('affiliates')
-      .select('*')
-      .eq('affiliate_code', referralCode)
-      .eq('is_active', true)
-      .maybeSingle();
-
-    if (!affiliate) {
-      console.log('No active affiliate found for code:', referralCode);
-      return;
-    }
-
-    // Calculate 10% commission
-    const commissionRate = affiliate.commission_rate || 0.10;
-    const commissionAmount = amount * commissionRate;
-
-    console.log(`Monthly commission: ${amount} x ${commissionRate} = ${commissionAmount}`);
-
-    // Create referral record for this month's payment
-    const { error: referralError } = await supabase
-      .from('affiliate_referrals')
-      .insert({
-        affiliate_id: affiliate.id,
-        referred_user_id: userId,
-        referred_plan: plan,
-        payment_amount: amount,
-        commission_amount: commissionAmount,
-        status: 'approved',
-      });
-
-    if (referralError) {
-      console.error('Error creating referral record:', referralError);
-      return;
-    }
-
-    // Update affiliate's earnings
-    const newTotalEarned = (affiliate.total_earned || 0) + commissionAmount;
-    const newPendingPayout = (affiliate.pending_payout || 0) + commissionAmount;
-
-    const { error: updateError } = await supabase
-      .from('affiliates')
-      .update({
-        total_earned: newTotalEarned,
-        pending_payout: newPendingPayout,
-      })
-      .eq('id', affiliate.id);
-
-    if (updateError) {
-      console.error('Error updating affiliate earnings:', updateError);
-    } else {
-      console.log(`Monthly commission of $${commissionAmount} credited to affiliate ${affiliate.affiliate_code}`);
-    }
-  } catch (error) {
-    console.error('Error processing affiliate commission:', error);
-  }
-}

@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { requireUser } from '../_shared/auth.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -9,6 +10,9 @@ serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
+
+  const auth = await requireUser(req);
+  if (auth instanceof Response) return auth;
 
   try {
     const { agentType, messages, systemPrompt, businessContext } = await req.json();
@@ -83,7 +87,7 @@ Usa este contexto para personalizar tus respuestas y dar consejos específicos p
   } catch (error) {
     console.error('Agent chat error:', error);
     return new Response(
-      JSON.stringify({ error: error.message || 'Error processing request' }),
+      JSON.stringify({ error: (error as Error).message || 'Error processing request' }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   }

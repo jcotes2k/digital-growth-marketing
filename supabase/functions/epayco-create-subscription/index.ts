@@ -1,5 +1,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { requireUser } from '../_shared/auth.ts';
+import { processAffiliateCommission } from '../_shared/affiliate.ts';
+import { PLAN_PRICES } from '../_shared/plans.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -8,9 +11,9 @@ const corsHeaders = {
 
 // Plan IDs and prices (these should match what's configured in ePayco)
 const PLAN_CONFIG = {
-  pro: { id: 'plan_pro_monthly', name: 'Plan Pro', price: 39, interval: 'month' },
-  premium: { id: 'plan_premium_monthly', name: 'Plan Premium', price: 69, interval: 'month' },
-  gold: { id: 'plan_gold_monthly', name: 'Plan Gold', price: 89, interval: 'month' },
+  pro: { id: 'plan_pro_monthly', name: 'Plan Pro', price: PLAN_PRICES.pro, interval: 'month' },
+  premium: { id: 'plan_premium_monthly', name: 'Plan Premium', price: PLAN_PRICES.premium, interval: 'month' },
+  gold: { id: 'plan_gold_monthly', name: 'Plan Gold', price: PLAN_PRICES.gold, interval: 'month' },
 };
 
 serve(async (req) => {
@@ -18,10 +21,14 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  const auth = await requireUser(req);
+  if (auth instanceof Response) return auth;
+
   try {
+    // The subscriber is always the signed-in user, never an id sent by the browser.
+    const userId = auth.userId;
+    const userEmail = auth.email;
     const {
-      userId,
-      userEmail,
       userName,
       plan,
       cardNumber,
@@ -33,7 +40,17 @@ serve(async (req) => {
       phone,
     } = await req.json();
 
-    console.log('Creating subscription for user:', userId, 'plan:', plan);
+    const isDigits = (v: unknown, min: number, max: number) =>
+      typeof v === 'string' && new RegExp(`^\\d{${min},${max}}$`).test(v);
+    if (
+      !isDigits(String(cardNumber ?? '').replace(/\s/g, ''), 13, 19) ||
+      !isDigits(String(cardExpYear ?? ''), 2, 4) ||
+      !isDigits(String(cardExpMonth ?? ''), 1, 2) ||
+      !isDigits(String(cardCvc ?? ''), 3, 4) ||
+      typeof docNumber !== 'string' || docNumber.length < 4 || docNumber.length > 20
+    ) {
+      throw new Error('Datos de tarjeta o documento inválidos');
+    }
 
     // Validate plan
     const planConfig = PLAN_CONFIG[plan as keyof typeof PLAN_CONFIG];
@@ -70,7 +87,6 @@ serve(async (req) => {
     });
 
     const tokenData = await tokenResponse.json();
-    console.log('Token response:', JSON.stringify(tokenData, null, 2));
 
     if (!tokenData.success || !tokenData.id) {
       throw new Error(tokenData.message || 'Failed to create card token');
@@ -100,7 +116,6 @@ serve(async (req) => {
     });
 
     const customerData = await customerResponse.json();
-    console.log('Customer response:', JSON.stringify(customerData, null, 2));
 
     if (!customerData.success || !customerData.data?.customerId) {
       throw new Error(customerData.message || 'Failed to create customer');
@@ -128,7 +143,6 @@ serve(async (req) => {
     });
 
     const subscriptionData = await subscriptionResponse.json();
-    console.log('Subscription response:', JSON.stringify(subscriptionData, null, 2));
 
     if (!subscriptionData.success || !subscriptionData.data?.subscriptionId) {
       throw new Error(subscriptionData.message || 'Failed to create subscription');
@@ -208,89 +222,9 @@ serve(async (req) => {
     return new Response(
       JSON.stringify({ 
         success: false, 
-        error: error.message || 'Failed to create subscription' 
+        error: (error as Error).message || 'Failed to create subscription' 
       }),
       { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   }
 });
-
-async function processAffiliateCommission(
-  supabase: any,
-  userId: string,
-  plan: string,
-  amount: number
-) {
-  try {
-    // Get user's subscription to check if they were referred
-    const { data: subscription } = await supabase
-      .from('user_subscriptions')
-      .select('referred_by')
-      .eq('user_id', userId)
-      .maybeSingle();
-
-    if (!subscription?.referred_by) {
-      console.log('No referral code found for user:', userId);
-      return;
-    }
-
-    const referralCode = subscription.referred_by;
-    console.log('Processing affiliate commission for referral code:', referralCode);
-
-    // Find the affiliate by code
-    const { data: affiliate } = await supabase
-      .from('affiliates')
-      .select('*')
-      .eq('affiliate_code', referralCode)
-      .eq('is_active', true)
-      .maybeSingle();
-
-    if (!affiliate) {
-      console.log('No active affiliate found for code:', referralCode);
-      return;
-    }
-
-    // Calculate 10% commission
-    const commissionRate = affiliate.commission_rate || 0.10;
-    const commissionAmount = amount * commissionRate;
-
-    console.log(`Calculating commission: ${amount} x ${commissionRate} = ${commissionAmount}`);
-
-    // Create referral record
-    const { error: referralError } = await supabase
-      .from('affiliate_referrals')
-      .insert({
-        affiliate_id: affiliate.id,
-        referred_user_id: userId,
-        referred_plan: plan,
-        payment_amount: amount,
-        commission_amount: commissionAmount,
-        status: 'approved',
-      });
-
-    if (referralError) {
-      console.error('Error creating referral record:', referralError);
-      return;
-    }
-
-    // Update affiliate's earnings
-    const newTotalEarned = (affiliate.total_earned || 0) + commissionAmount;
-    const newPendingPayout = (affiliate.pending_payout || 0) + commissionAmount;
-
-    const { error: updateError } = await supabase
-      .from('affiliates')
-      .update({
-        total_earned: newTotalEarned,
-        pending_payout: newPendingPayout,
-      })
-      .eq('id', affiliate.id);
-
-    if (updateError) {
-      console.error('Error updating affiliate earnings:', updateError);
-    } else {
-      console.log(`Commission of $${commissionAmount} credited to affiliate ${affiliate.affiliate_code}`);
-    }
-  } catch (error) {
-    console.error('Error processing affiliate commission:', error);
-  }
-}

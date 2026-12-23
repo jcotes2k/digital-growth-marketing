@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, Gamepad2, Copy, Code, HelpCircle, Calculator, ClipboardList } from "lucide-react";
+import DOMPurify from 'dompurify';
 
 interface InteractiveContent {
   type: 'quiz' | 'calculator' | 'survey';
@@ -208,7 +209,7 @@ const InteractiveContentGenerator = () => {
               <TabsContent value="preview" className="mt-4">
                 <div 
                   className="border rounded-lg p-4 bg-muted"
-                  dangerouslySetInnerHTML={{ __html: generatedContent.previewHtml }}
+                  dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(generatedContent.previewHtml ?? '', { FORBID_TAGS: ['style', 'form', 'iframe'], FORBID_ATTR: ['style'] }) }}
                 />
               </TabsContent>
 

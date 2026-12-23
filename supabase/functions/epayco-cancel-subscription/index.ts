@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { requireUser } from '../_shared/auth.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -11,10 +12,19 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  try {
-    const { subscriptionId, userId } = await req.json();
+  const auth = await requireUser(req);
+  if (auth instanceof Response) return auth;
 
-    console.log('Cancelling subscription:', subscriptionId, 'for user:', userId);
+  try {
+    const { subscriptionId } = await req.json();
+    // Only the signed-in owner can cancel their subscription.
+    const userId = auth.userId;
+    if (typeof subscriptionId !== 'string' || !/^[0-9a-f-]{36}$/i.test(subscriptionId)) {
+      return new Response(
+        JSON.stringify({ error: 'Invalid subscription' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
 
     // Create Supabase client with service role
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -62,7 +72,6 @@ serve(async (req) => {
     );
 
     const cancelData = await cancelResponse.json();
-    console.log('ePayco cancel response:', JSON.stringify(cancelData, null, 2));
 
     // Update local subscription status regardless of ePayco response
     // (user might cancel even if ePayco has issues)
@@ -73,7 +82,8 @@ serve(async (req) => {
         status: 'cancelled',
         updated_at: now.toISOString(),
       })
-      .eq('id', subscriptionId);
+      .eq('id', subscriptionId)
+      .eq('user_id', userId);
 
     if (updateSubError) {
       console.error('Error updating subscription:', updateSubError);
@@ -106,7 +116,7 @@ serve(async (req) => {
     return new Response(
       JSON.stringify({ 
         success: false, 
-        error: error.message || 'Failed to cancel subscription' 
+        error: 'Failed to cancel subscription' 
       }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
