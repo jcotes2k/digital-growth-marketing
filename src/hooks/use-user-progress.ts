@@ -132,16 +132,12 @@ export const useUserProgress = () => {
       if (subData.is_trial && subData.expires_at) {
         const expiresAt = new Date(subData.expires_at);
         if (expiresAt < new Date()) {
-          // Trial expired - downgrade to free
+          // Trial expired - the database downgrades it to free
+          await supabase.rpc('expire_my_trial');
           const { data: updatedSub } = await supabase
             .from('user_subscriptions')
-            .update({ 
-              plan: 'free', 
-              is_trial: false,
-              expires_at: null 
-            })
+            .select('*')
             .eq('user_id', user.id)
-            .select()
             .single();
           
           if (updatedSub) {

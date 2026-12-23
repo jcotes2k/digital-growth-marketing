@@ -1350,6 +1350,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      activate_trial: { Args: { _code?: string }; Returns: Json }
+      expire_my_trial: { Args: Record<PropertyKey, never>; Returns: undefined }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { requireUser } from '../_shared/auth.ts';
+import { requirePlan } from '../_shared/plan-guard.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -13,6 +14,8 @@ serve(async (req) => {
 
   const auth = await requireUser(req);
   if (auth instanceof Response) return auth;
+  const planBlock = await requirePlan(auth.userId, 'pro');
+  if (planBlock) return planBlock;
 
   try {
     const { metricsData, comparisons } = await req.json();

@@ -15,6 +15,7 @@ import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import { useUserProgress } from "@/hooks/use-user-progress";
 import { useTrial } from "@/hooks/use-trial";
+import LandingPage from "@/components/landing/LandingPage";
 import { Lock, CheckCircle2, Award, Crown, Zap, Star, LogOut, User, Clock, Gift, Timer, Shield, FileText } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -42,6 +43,7 @@ const Index = () => {
     isPhaseIncludedInPlan,
     subscription,
     user,
+    isLoading,
     isAdmin,
     loadProgress,
     trackToolUsage,
@@ -470,6 +472,9 @@ const Index = () => {
     }
     handlePhaseClick(phase);
   };
+
+  // Visitors without a session get the public landing page.
+  if (!isLoading && !user) return <LandingPage />;
 
   return (
     <div>

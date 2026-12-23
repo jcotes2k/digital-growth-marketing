@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Workflow, Play, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
+import { getFunctionErrorMessage } from "@/lib/function-errors";
 
 interface Template {
   id: string;
@@ -81,7 +82,7 @@ export const AgentWorkflowRunner = () => {
         await supabase.from("workflow_executions").insert({ user_id: user.id, status: "completed", results: out, completed_at: new Date().toISOString() });
       }
     } catch (e) {
-      toast.error("Error en workflow: " + (e?.message || "desconocido"));
+      toast.error(await getFunctionErrorMessage(e, "Error en workflow: " + ((e as Error)?.message || "desconocido")));
     } finally {
       setRunning(false); setCurrentStep(-1);
     }

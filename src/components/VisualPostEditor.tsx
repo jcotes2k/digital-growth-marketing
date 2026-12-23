@@ -10,6 +10,7 @@ import { Slider } from "@/components/ui/slider";
 import { Download, Image as ImageIcon, Loader2, Wand2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { getFunctionErrorMessage } from "@/lib/function-errors";
 
 const FORMATS = {
   "ig-post": { w: 540, h: 540, label: "Instagram Post (1:1)" },
@@ -36,7 +37,7 @@ export const VisualPostEditor = () => {
       const { data, error } = await supabase.functions.invoke("image-generator", { body: { prompt: `Fondo abstracto para post: ${text}`, style: "minimalista" } });
       if (error) throw error;
       if (data?.imageUrl) setBgImage(data.imageUrl);
-    } catch { toast.error("No se pudo generar la imagen"); }
+    } catch (e) { toast.error(await getFunctionErrorMessage(e, "No se pudo generar la imagen")); }
     finally { setGenerating(false); }
   };
 

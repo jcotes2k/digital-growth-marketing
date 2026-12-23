@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { requireUser } from '../_shared/auth.ts';
+import { requirePlan } from '../_shared/plan-guard.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -14,6 +15,8 @@ serve(async (req) => {
 
   try {
     const { content, formatCount, mode } = await req.json();
+    const planBlock = await requirePlan(auth.userId, mode === 'basic' ? 'pro' : 'premium');
+    if (planBlock) return planBlock;
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
 
     const formats = mode === 'basic' 

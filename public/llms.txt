@@ -10,6 +10,11 @@
 - Agencia de Marketing IA (plan Gold, 89 USD/mes): equipo de agentes especializados (estrategia, contenido, SEO, comunidad, pauta, datos, creatividad) y flujos de trabajo entre agentes.
 - Extras: Brand Kit, editor visual de posts, marketplace de plantillas y programa de afiliados con 10 % de comisión mensual recurrente.
 
+## Prueba y pagos
+
+- Prueba gratuita de 7 días con acceso al plan Gold desde el plan Gratis.
+- Pago mensual en USD procesado con ePayco; cada plan incluye todo lo del anterior.
+
 ## Límites actuales
 
 - No publica automáticamente en redes sociales: organiza y programa el contenido en un calendario.
@@ -17,5 +22,5 @@
 
 ## Páginas
 
-- [Inicio](https://aicontentlab.jaimecotes.com/): presentación de la plataforma y sus herramientas.
+- [Inicio](https://aicontentlab.jaimecotes.com/): presentación de la plataforma, cómo funciona, herramientas por plan, precios y preguntas frecuentes.
 - [Crear cuenta](https://aicontentlab.jaimecotes.com/register): registro gratuito.
