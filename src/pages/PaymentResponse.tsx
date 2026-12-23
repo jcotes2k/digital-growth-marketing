@@ -1,3 +1,4 @@
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 type PaymentStatus = 'success' | 'pending' | 'error' | 'loading';
 
 export default function PaymentResponse() {
+  usePageMeta({ title: "Resultado del pago — AI Content Lab", noindex: true });
   const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<PaymentStatus>('loading');
 

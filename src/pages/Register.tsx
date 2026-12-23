@@ -1,9 +1,15 @@
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { RegistrationForm } from "@/components/RegistrationForm";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 
 export default function Register() {
+  usePageMeta({
+    title: "Crear cuenta gratis — AI Content Lab",
+    description: "Crea tu cuenta gratis en AI Content Lab y empieza con las 6 etapas del Cerebro del Negocio: Business Canvas, Buyer Persona, Product Roadmap y estrategia de contenido con IA.",
+    path: "/register",
+  });
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 flex items-center justify-center p-4">
       <div className="w-full max-w-4xl">

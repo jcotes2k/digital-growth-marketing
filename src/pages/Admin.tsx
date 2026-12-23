@@ -1,3 +1,4 @@
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -13,6 +14,7 @@ import { AdminUsageStats } from "@/components/admin/AdminUsageStats";
 import { PlatformDocumentationPDF } from "@/components/PlatformDocumentationPDF";
 
 const Admin = () => {
+  usePageMeta({ title: "Panel de administración — AI Content Lab", noindex: true });
   const navigate = useNavigate();
   const [isRefreshing, setIsRefreshing] = useState(false);
   const {

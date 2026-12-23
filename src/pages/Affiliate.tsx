@@ -1,3 +1,4 @@
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -7,6 +8,7 @@ import { AffiliateRegistration } from '@/components/affiliate/AffiliateRegistrat
 import { AffiliateDashboard } from '@/components/affiliate/AffiliateDashboard';
 
 export default function Affiliate() {
+  usePageMeta({ title: "Programa de afiliados — AI Content Lab", noindex: true });
   const [isLoading, setIsLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [hasAffiliateAccount, setHasAffiliateAccount] = useState(false);

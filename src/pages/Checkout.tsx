@@ -1,3 +1,4 @@
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { useEffect, useState } from "react";
 import { useSearchParams, useNavigate, Link } from "react-router-dom";
 import { EPaycoSubscriptionForm } from "@/components/EPaycoSubscriptionForm";
@@ -54,6 +55,7 @@ const PLANS = [
 ];
 
 export default function Checkout() {
+  usePageMeta({ title: "Elige tu plan — AI Content Lab", noindex: true });
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const { toast } = useToast();
