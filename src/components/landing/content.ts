@@ -94,18 +94,22 @@ export const PLANS: PlanInfo[] = [
 export const STEPS = [
   {
     title: "Ordena tu negocio",
+    output: "Business Canvas · Buyer Persona · Product Roadmap",
     text: "Completa tu Business Canvas, define tu Buyer Persona y prioriza tu producto. La IA te ayuda en cada bloque.",
   },
   {
     title: "Crea tu estrategia",
+    output: "Estrategia por plataforma",
     text: "Convierte esa base en una estrategia de contenido por plataforma, con pilares, tono y objetivos claros.",
   },
   {
     title: "Produce el contenido",
+    output: "Publicaciones · Imágenes · Guiones · Calendario",
     text: "Genera publicaciones, imágenes, guiones y artículos alineados con tu marca y organízalos en el calendario.",
   },
   {
     title: "Mejora con cada ciclo",
+    output: "Análisis · Reciclaje · Agentes",
     text: "Analiza tu contenido, recicla lo que mejor funciona y apóyate en los agentes para decidir el siguiente paso.",
   },
 ];

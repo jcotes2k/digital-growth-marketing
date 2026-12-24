@@ -1,46 +1,48 @@
 import { STEPS, USE_CASES } from "./content";
+import { SectionSplit } from "./SectionSplit";
 import { useI18n } from "@/i18n/I18nProvider";
 
 export const HowItWorks = () => {
   const { tr } = useI18n();
   return (
-  <section id="como-funciona" className="scroll-mt-16 border-b">
-    <div className="mx-auto max-w-6xl px-4 py-16">
-      <h2 className="text-3xl font-bold tracking-tight">{tr("Cómo funciona")}</h2>
-      <p className="mt-2 max-w-2xl text-muted-foreground">
-        {tr("Un recorrido por etapas: cada paso alimenta al siguiente, así el contenido que generas habla de tu negocio y no de uno genérico.")}
-      </p>
-      <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <SectionSplit
+      id="como-funciona"
+      title={tr("Cómo funciona")}
+      intro={tr("Un recorrido por etapas: cada paso alimenta al siguiente, así el contenido que generas habla de tu negocio y no de uno genérico.")}
+    >
+      <ol className="border-t-2 border-foreground">
         {STEPS.map((step, index) => (
-          <li key={step.title} className="rounded-lg border bg-card p-6">
-            <span className="text-4xl font-bold text-primary/30" aria-hidden="true">
+          <li key={step.title} className="grid gap-x-6 gap-y-2 border-b py-7 sm:grid-cols-[5rem_1fr]">
+            <span className="font-mono text-4xl font-medium leading-none text-primary sm:text-5xl" aria-hidden="true">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <h3 className="mt-3 text-lg font-semibold">{tr(step.title)}</h3>
-            <p className="mt-2 text-sm text-muted-foreground">{tr(step.text)}</p>
+            <div>
+              <h3 className="text-2xl font-bold">{tr(step.title)}</h3>
+              <p className="mt-2 max-w-xl text-muted-foreground">{tr(step.text)}</p>
+              <p className="mt-4 font-mono text-xs text-foreground">
+                <span className="text-muted-foreground">{tr("Sale de aquí")} → </span>
+                {tr(step.output)}
+              </p>
+            </div>
           </li>
         ))}
       </ol>
-    </div>
-  </section>
+    </SectionSplit>
   );
 };
 
 export const UseCases = () => {
   const { tr } = useI18n();
   return (
-  <section className="border-b bg-muted/40">
-    <div className="mx-auto max-w-6xl px-4 py-16">
-      <h2 className="text-3xl font-bold tracking-tight">{tr("Para quién es")}</h2>
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
+    <SectionSplit title={tr("Para quién es")} className="bg-muted/40">
+      <ul className="border-t-2 border-foreground">
         {USE_CASES.map((useCase) => (
-          <article key={useCase.title} className="rounded-lg border bg-card p-6">
-            <h3 className="text-lg font-semibold">{tr(useCase.title)}</h3>
-            <p className="mt-2 text-sm text-muted-foreground">{tr(useCase.text)}</p>
-          </article>
+          <li key={useCase.title} className="grid gap-2 border-b py-6 md:grid-cols-[2fr_3fr] md:gap-8">
+            <h3 className="text-xl font-bold">{tr(useCase.title)}</h3>
+            <p className="text-muted-foreground">{tr(useCase.text)}</p>
+          </li>
         ))}
-      </div>
-    </div>
-  </section>
+      </ul>
+    </SectionSplit>
   );
 };

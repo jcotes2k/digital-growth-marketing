@@ -116,7 +116,7 @@
   h1,
   h2,
   h3 {
-    @apply font-display;
+    @apply font-display tracking-tight;
   }
 
   .theme-ink {
@@ -125,17 +125,21 @@
 }
 
 @layer utilities {
-  .text-gradient-brand {
-    background-image: var(--gradient-brand);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* Retícula fina de taller sobre cualquier superficie. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.7) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.7) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 
-  .bg-hero-glow {
-    background-image:
-      radial-gradient(60% 70% at 85% 20%, hsl(var(--primary-glow) / 0.28), transparent 70%),
-      radial-gradient(40% 50% at 10% 100%, hsl(var(--gold) / 0.14), transparent 70%);
+  /* Sombra sólida desplazada, sin difuminado. */
+  .shadow-hard {
+    box-shadow: 6px 6px 0 0 hsl(var(--primary));
+  }
+
+  .shadow-hard-gold {
+    box-shadow: 6px 6px 0 0 hsl(var(--gold));
   }
 
   .shadow-glow {

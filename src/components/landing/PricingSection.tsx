@@ -10,9 +10,9 @@ export const PricingSection = () => {
   const { tr } = useI18n();
   return (
   <section id="planes" className="scroll-mt-16 border-b">
-    <div className="mx-auto max-w-6xl px-4 py-16">
-      <h2 className="text-3xl font-bold tracking-tight">{tr("Herramientas y planes")}</h2>
-      <p className="mt-2 max-w-2xl text-muted-foreground">
+    <div className="mx-auto max-w-6xl px-4 py-16 lg:py-24">
+      <h2 className="text-4xl font-extrabold leading-none md:text-5xl">{tr("Herramientas y planes")}</h2>
+      <p className="mt-5 max-w-2xl text-muted-foreground">
         {tr("Cuatro niveles que crecen contigo. Cada plan incluye todo lo del anterior y se paga mes a mes en USD.")}
       </p>
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -20,8 +20,8 @@ export const PricingSection = () => {
           <article
             key={plan.id}
             className={cn(
-              "flex flex-col overflow-hidden rounded-lg border bg-card",
-              plan.featured && "border-2 border-primary shadow-glow",
+              "flex flex-col overflow-hidden border bg-card",
+              plan.featured && "border-2 border-primary shadow-hard",
               plan.id === "gold" && "border-2 border-gold",
             )}
           >
@@ -44,10 +44,10 @@ export const PricingSection = () => {
             <div className="flex flex-1 flex-col p-6">
             <plan.icon className={cn("h-6 w-6", plan.id === "gold" ? "text-gold" : "text-primary")} aria-hidden="true" />
             <h3 className="mt-4 text-xl font-bold">Plan {tr(plan.name)}</h3>
-            <p className="text-sm font-medium text-muted-foreground">{tr(plan.section)}</p>
+            <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">{tr(plan.section)}</p>
             <p className="mt-4">
-              <span className="text-4xl font-bold">{plan.price}</span>
-              <span className="text-sm text-muted-foreground"> {tr("USD/mes")}</span>
+              <span className="font-mono text-4xl font-bold tracking-tight">{plan.price}</span>
+              <span className="font-mono text-xs text-muted-foreground"> {tr("USD/mes")}</span>
             </p>
             <p className="mt-3 text-sm text-muted-foreground">{tr(plan.summary)}</p>
             <ul className="mt-5 flex-1 space-y-2 text-sm">

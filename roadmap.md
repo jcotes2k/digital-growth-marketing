@@ -24,3 +24,7 @@
 - [ ] Traducir al inglés el interior de cada herramienta, el blog, las páginas de herramientas y las legales (hoy solo portada, acceso y menú).
 - [ ] Envío de invitaciones por correo (necesita configurar el dominio de correo).
 - [ ] Confirmar con dos cuentas reales el recorrido completo de invitación (se probó con reglas simuladas en la base de datos).
+
+## Rediseño «estudio creativo» (24 dic 2026)
+- Hecho: tipografías Bricolage Grotesque, Manrope y JetBrains Mono en toda la app; portada rediseñada (apertura en dos columnas con vista previa del producto, «Cómo funciona» y «Para quién es» en filas editoriales, herramientas con tarjeta destacada, planes y cierre).
+- [ ] Llevar el mismo lenguaje visual a las páginas de herramientas, blog, nosotros y acceso (hoy solo heredan las tipografías).
